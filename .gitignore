@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+/.yarn/*
+!/.yarn/patches/
+!/.yarn/plugins/
+!/.yarn/releases/
+!/.yarn/versions/
+
+# Build output and cache
+/dist/
+/build/
+/.next/
+/.vinext/
+/out/
+/.turbo/
+/.cache/
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+/coverage/
+/playwright-report/
+/test-results/
+
+# Logs
+*.log
+
+# Environment and secrets
+.env*
+.dev.vars*
+*.pem
+*.key
+
+# Hosting and runtime
+.openai/
+/.wrangler/
+/.sites-runtime/
+/.vercel/
+/.netlify/
+
+# AI workspace and generated artifacts
+/.agents/
+/.codex/
+/outputs/
+/work/
+
+# Editors
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db

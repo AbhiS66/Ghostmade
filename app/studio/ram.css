@@ -1,0 +1,194 @@
+/* One size for Byte and the clearance above the footer rule. */
+:root{--byte-width:clamp(5.55rem,7.9vw,7.65rem)}
+@media(max-width:740px){
+  :root{--byte-width:clamp(4.25rem,19.5vw,5rem)}
+}
+.byte-seat[data-docked]:not([data-moving]){clip-path:inset(-20rem -26rem 0)}
+.byte-seat{
+  --leave:124%;
+  position:fixed;z-index:16;bottom:var(--raise,0);
+  right:max(.88rem,env(safe-area-inset-right));
+  width:var(--byte-width);aspect-ratio:180/159;
+  transform:translate(var(--drag-x,0),var(--drag-y,0));isolation:isolate;
+  user-select:none;-webkit-user-select:none;pointer-events:none;
+}
+.byte-seat[data-side=left]{right:auto;left:max(.88rem,env(safe-area-inset-left))}
+.byte-seat[data-edge=top]{
+  top:0;bottom:auto;--leave:-124%;
+}
+.byte-seat[data-edge=top] .byte-feed{transform:rotate(180deg)}
+@media(min-width:1101px){
+  .byte-seat[data-edge=top]{width:clamp(3.25rem,4.75vw,6rem)}
+  .byte-seat[data-edge=top][data-side=left]{left:max(.33vw,env(safe-area-inset-left))}
+  .byte-seat[data-edge=top][data-side=right]{right:max(.33vw,env(safe-area-inset-right))}
+}
+.byte-dock{position:absolute;inset:0;transition:transform .25s var(--ease),visibility .25s;animation:byte-peek .68s var(--spring) backwards}
+.byte-seat[data-parked=true] .byte-dock,
+body:has(dialog[open],.ready-note,.main-nav.open) .byte-dock{
+  visibility:hidden;transform:translateY(var(--leave));pointer-events:none
+}
+@keyframes byte-peek{from{transform:translateY(var(--leave))}}
+.byte-feed{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;pointer-events:auto;cursor:grab;border-radius:50% 50% .2rem .2rem;outline-offset:1px}
+.byte-feed:active{cursor:grabbing}
+.byte-drawing{clip-path:inset(-9rem -8rem 0);display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 .18rem .12rem #130c2033)}
+.byte-body{transform-origin:90px 159px;transition:transform .34s var(--spring)}
+.byte-body,.byte-eye,.byte-head,.byte-snack,.byte-gaze,.byte-blush,.byte-stars{transform-box:view-box}
+.byte-feed:focus-visible .byte-body{transform:scale(1.07)}
+@media(hover:hover){
+  .byte-feed:hover .byte-body{transform:scale(1.07) rotate(-3deg)}
+}
+.byte-seat[data-moving] .byte-body{transform:translateY(-.68rem) rotate(6deg)}
+.byte-seat[data-moving] .byte-hide,.byte-seat[data-moving] .byte-note{display:none}
+.byte-hide{
+  position:absolute;z-index:1;top:-.45rem;right:-.46rem;
+  width:1.72rem;height:1.72rem;display:grid;place-items:center;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:50%;
+  opacity:0;pointer-events:none;transform:translateY(.3rem);transition:opacity .18s,transform .24s var(--ease)
+}
+[data-side=left] .byte-hide{left:-.46rem;right:auto}
+.byte-dock:focus-within .byte-hide,.byte-dock:hover .byte-hide{opacity:1;pointer-events:auto;transform:none}
+.byte-hide:hover{background:var(--ink);color:var(--paper)}
+.byte-eye{transform-origin:center;transform-box:fill-box;animation:byte-blink 5.4s linear infinite}
+@keyframes byte-blink{0%,49%,53%,55%,58%,100%{transform:scaleY(1)}51%,56.5%{transform:scaleY(.07)}}
+.byte-head{transform-origin:90px 110px;animation:byte-breathe 3.1s ease-in-out infinite alternate}
+@keyframes byte-breathe{from{transform:translateY(1.2px)}to{transform:translateY(-2.2px) rotate(-2.2deg)}}
+.byte-farewell,.byte-squint,.byte-cheeks,.byte-yum,.byte-crumbs path,.byte-stars{opacity:0}
+.byte-snack{transform-origin:90px 120px}
+.byte-stars{transform-origin:90px 88px}
+[data-meal=chew] .byte-head{animation:byte-bite 1.1s ease-in-out both}
+[data-meal=chew] .byte-snack{animation:byte-lift 1.1s ease-in-out both}
+[data-meal=chew] .byte-yum{animation:byte-yum 1.1s steps(1) both}
+[data-meal=chew] .byte-cheeks{animation:byte-chew 1.1s steps(1) both}
+[data-meal=chew] .byte-smile{animation:byte-no-smile 1.1s steps(1) both}
+[data-meal=chew] .byte-squint{animation:byte-squint 1.1s steps(1) both}
+[data-meal=chew] .byte-eye{animation:byte-shut 1.1s steps(1) both}
+[data-meal=chew] .byte-crumbs path{transform-origin:center;transform-box:fill-box;animation:byte-crumb .54s .305s ease-out both}
+[data-meal=chew] .byte-stars{animation:byte-pop .55s .38s var(--spring) both}
+[data-meal=refill] .byte-snack{animation:byte-restock .63s var(--ease) both}
+.crumb-left{--x:-66px;--y:-30px}
+.crumb-right{--x:62px;--y:-43px}
+.crumb-jump{--x:31px;--y:-58px}
+@keyframes byte-bite{
+  0%,100%{transform:none}
+  16%{transform:rotate(-4deg) translateY(-4px)}
+  29%{transform:translateY(7px) scale(1.025,.94)}
+  45%{transform:translateY(-4px)}
+  56%,76%{transform:translateY(2px) scale(1.045,.97)}
+  65%,86%{transform:translateY(-2px) scale(.99,1.015)}
+}
+@keyframes byte-lift{
+  0%,100%{transform:none}
+  15%{transform:translateY(2px) rotate(3deg)}
+  27%,34%{transform:translateY(-14px) rotate(-3deg)}
+  51%{transform:translateY(2px) rotate(3deg)}
+  66%,89%{transform:translateY(-2px)}
+}
+@keyframes byte-chew{0%,100%{opacity:0}34%{opacity:1}}
+@keyframes byte-yum{0%,34%,100%{opacity:0}10%{opacity:1}}
+@keyframes byte-no-smile{0%,100%{opacity:1}10%{opacity:0}}
+@keyframes byte-squint{0%,86%,100%{opacity:0}24%{opacity:1}}
+@keyframes byte-shut{0%,86%,100%{opacity:1}24%{opacity:0}}
+@keyframes byte-crumb{
+  0%{opacity:0;transform:scale(.6)}
+  9%{opacity:1}
+  52%{opacity:1;transform:translate(calc(var(--x)*.76),var(--y)) rotate(146deg)}
+  100%{opacity:0;transform:translate(var(--x),13px) rotate(314deg) scale(.5)}
+}
+@keyframes byte-pop{
+  0%{opacity:0;transform:scale(.58)}
+  30%,60%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.06)}
+}
+@keyframes byte-restock{
+  0%,100%{transform:none}
+  29%,43%{transform:translateY(56px)}
+  76%{transform:translateY(-4px)}
+}
+.byte-note{
+  position:absolute;right:70%;bottom:99%;pointer-events:none;
+  text-align:center;color:#241e25;font-size:.95rem;font-weight:670;letter-spacing:-.02em
+}
+.byte-note>span{
+  display:block;width:max-content;max-width:min(60vw,13rem);text-wrap:balance;
+  padding:.55rem .9rem;border-radius:1.2rem 1.2rem .28rem 1.2rem;
+  border:2px solid #271f28;background:#fffef8;box-shadow:0 2px 0 #271f28;
+  transform-origin:bottom right;animation:byte-say .37s var(--spring)
+}
+[data-side=left] .byte-note{left:70%;right:auto}
+[data-side=left] .byte-note>span{transform-origin:bottom left;border-radius:1.2rem 1.2rem 1.2rem .28rem}
+/* When perched at the footer the speech bubble fits beside the button. */
+.byte-seat[data-docked][data-side=left] .byte-note{left:calc(100% + .5rem);bottom:.55rem}
+@keyframes byte-say{from{opacity:.1;transform:scale(.65) rotate(-6deg)}}
+@media(max-width:740px){
+  .byte-seat{right:max(.68rem,env(safe-area-inset-right))}
+  .byte-seat[data-side=left]{left:max(.68rem,env(safe-area-inset-left))}
+  .byte-note{font-size:.9rem}
+  .byte-note>span{padding:.48rem .78rem}
+}
+@media(hover:none){
+ .byte-hide{opacity:1;pointer-events:auto;transform:none;top:-.64rem;right:-.58rem}
+}
+[data-edge=top] .byte-hide{top:auto;bottom:-.4rem}
+[data-edge=top][data-side=right] .byte-hide{right:-.22rem}
+[data-edge=top][data-side=left] .byte-hide{left:-.22rem}
+[data-edge=top] .byte-note{top:calc(100% + .4rem);bottom:auto}
+[data-edge=top][data-side=right] .byte-note>span{transform-origin:top right;border-radius:1.2rem .28rem 1.2rem 1.2rem}
+[data-edge=top][data-side=left] .byte-note>span{transform-origin:top left;border-radius:.28rem 1.2rem 1.2rem 1.2rem}
+
+/* Touch and keyboard users get the same little gold cross at the close button. */
+.byte-blessing{
+  position:absolute;top:.4rem;right:.4rem;translate:50% -50%;pointer-events:none;
+  width:24px;height:30px;background:url("/images/holy-cross.svg") center / contain no-repeat;
+  filter:drop-shadow(0 0 6px #ffca36);animation:byte-blessing .45s var(--spring) both;
+}
+[data-side=left] .byte-blessing{left:.4rem;right:auto;translate:-50% -50%}
+[data-edge=top] .byte-blessing{bottom:.45rem;top:auto;translate:50% 50%}
+[data-edge=top][data-side=left] .byte-blessing{translate:-50% 50%}
+@media(min-width:1101px){
+  [data-edge=top] .byte-note{top:max(calc(100% + .4rem),calc(clamp(2.7rem,3.7vw,3.625rem) + 1.92rem))}
+  [data-edge=top] .byte-note>span{font-size:.91rem;max-width:21rem;padding:.36rem .73rem}
+  [data-edge=top][data-side=left] .byte-blessing{left:.78rem}
+  [data-edge=top][data-side=right] .byte-blessing{right:.78rem}
+}
+@keyframes byte-blessing{from{transform:scale(.2) rotate(-23deg)}}
+@media(pointer:fine){
+  .byte-hide:hover svg{opacity:0}
+  .byte-seat:not([data-keyboard]) .byte-blessing{display:none}
+  .byte-hide:hover,html:has(.byte-seat[data-bye]),html:has(.byte-seat[data-bye]) *{
+    cursor:url("/images/holy-cross.svg") 12 10,url("/images/holy-cross.png") 12 10,auto!important;
+  }
+}
+.byte-seat[data-bye] .byte-dock{animation:byte-out .55s 2s cubic-bezier(.44,.03,.8,.42) both}
+.byte-seat[data-bye] button{pointer-events:none}
+.byte-seat[data-bye] .byte-hide{opacity:0;transform:scale(.3)}
+.byte-seat[data-bye] .byte-head{animation:byte-sulk .43s var(--spring) both}
+.byte-seat[data-bye] .byte-eye,.byte-seat[data-bye] .byte-smile{display:none}
+.byte-seat[data-bye] .byte-farewell{opacity:1}
+.byte-seat[data-bye] .byte-wave{
+  transform-box:fill-box;transform-origin:50% 85%;
+  animation:byte-wave 1.7s .13s ease-in-out both;
+}
+.byte-seat[data-bye] .byte-note{animation:byte-quiet .22s 1.96s both}
+@keyframes byte-quiet{to{opacity:0}}
+@keyframes byte-sulk{
+  0%{transform:translateY(-2px)}
+  30%{transform:translateY(5px) scale(1.04,.94)}
+  100%{transform:rotate(-6deg)}
+}
+@keyframes byte-wave{
+  0%,100%{transform:none}
+  17%,48%,79%{transform:translate(-9px,-21px) rotate(-28deg)}
+  32%,63%{transform:translate(-9px,-19px) rotate(13deg)}
+}
+@keyframes byte-out{
+  0%{opacity:1;transform:none}
+  30%{opacity:1;transform:translateY(calc(var(--leave) * -.08)) rotate(4deg)}
+  100%{opacity:0;transform:translateY(var(--leave)) rotate(-10deg)}
+}
+@media(max-width:560px){
+ .footer-bar{flex-wrap:wrap;gap:.95rem}
+ .footer-bar .logo{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .byte-seat *, .byte-seat *::before{animation:none!important;transition:none!important}
+}

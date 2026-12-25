@@ -1,0 +1,94 @@
+.modal{
+  position:fixed;background:none;
+  padding:0;border:none;color:var(--ink);margin:auto;max-width:none;
+  width:min(36.5rem,calc(100% - 2rem));max-height:calc(100dvh - 3rem);
+  overflow:auto;scroll-padding-top:5.5rem;scroll-padding-bottom:1rem;scrollbar-width:thin;border-radius:1.85rem;overscroll-behavior:contain;
+  box-shadow:0 2rem 9rem #0004;
+}
+.modal[open]{animation:popup .44s var(--ease)}
+.modal::backdrop{background:#0e0d0ba8;backdrop-filter:blur(7px);animation:fade .24s ease-out}
+@keyframes popup{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes fade{from{opacity:0}}
+.modal-content{background:var(--paper);padding:0 2.25rem 2.25rem;position:relative;min-height:100%}
+.modal-top{position:sticky;top:0;background:var(--paper);z-index:4;margin-inline:-2.25rem;padding:1.55rem 2.25rem 1.1rem;min-height:4.4rem}
+.concept-modal .modal-top{margin:0;padding:0;min-height:0}
+.modal h2{letter-spacing:-.034em;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.09}
+.close{
+  position:absolute;right:1.25rem;top:1.25rem;z-index:4;
+  display:grid;place-items:center;width:2.7rem;height:2.7rem;
+  background:var(--soft);border-radius:100%;transition:transform .35s var(--ease),background .25s;
+}
+.close:hover{transform:rotate(12deg);background:var(--line)}
+.form-ghost{width:2.65rem;color:var(--orange);--eyes:#191917;transform:rotate(-8deg)}
+.privacy-modal p{font-size:1.05rem;letter-spacing:-.02em;color:var(--copy);margin:1.3rem 0}
+.privacy-modal .button{margin-top:.5rem}
+.brief-modal fieldset{border:none;min-width:0}
+.brief-modal label,.attached strong,.extra-block strong{
+  display:block;margin-top:1.37rem;font-size:1rem;line-height:1.4;letter-spacing:-.025em;font-weight:670
+}
+.brief-modal .trap{display:none}
+.brief-modal :is(select,input,textarea){
+  display:block;width:100%;min-width:0;
+  padding:.9rem 1.05rem;border-radius:.85rem;margin:.5rem 0 0;
+  background:var(--panel);border:1px solid var(--line);
+  font-size:1rem;font-weight:470;letter-spacing:-.015em;line-height:1.43;
+}
+.brief-modal textarea{resize:vertical;min-height:6.5rem}
+.brief-modal :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.brief-modal :is(select,input,textarea):focus-visible{outline-color:var(--orange);outline-width:2px;outline-offset:1px}
+.select-field{position:relative;display:block}
+.select-field select{appearance:none;padding-right:2.7rem;cursor:pointer}
+.select-field svg{position:absolute;top:calc(50% - .6rem);right:1rem;pointer-events:none}
+.brief-modal .option-info{font-size:.96rem;color:var(--copy);margin:.65rem 0 .3rem;line-height:1.38}
+.attached{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.58rem}
+.attached strong{margin:0 .2rem 0 0}
+.attached button{
+  display:flex;align-items:center;gap:.48rem;font-size:.94rem;font-weight:570;
+  padding:.45rem .75rem;background:var(--soft);border:1px solid var(--line);border-radius:4rem;
+}
+.attached button:hover{border-color:var(--orange)}
+.brief-modal form .button{margin-top:1.55rem;width:100%}
+.privacy-line{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.9rem}
+.form-error{padding:.8rem 1rem;background:#ffd6c8;color:#811902;font-size:1rem;margin-top:1rem;border-radius:.75rem}
+.spinner{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.brief-modal .done{text-align:center;padding:.55rem 0 1.5rem;outline:none!important}
+.brief-modal .done>svg{margin:0 auto 2rem;width:4.5rem;color:var(--orange)}
+.brief-modal .done :is(circle,path){stroke-dasharray:1;stroke-dashoffset:1;animation:check-draw .58s ease forwards}
+.brief-modal .done path{animation-delay:.46s;animation-duration:.38s}
+@keyframes check-draw{to{stroke-dashoffset:0}}
+.brief-modal .done p{margin:1.2rem auto;max-width:23rem;overflow-wrap:anywhere}
+.brief-modal .done .receipt-id{font-size:.95rem;color:var(--copy)}
+.brief-modal .done button{margin-top:1rem}
+@media(max-width:650px){
+  .modal{width:calc(100% - 1.2rem);max-height:calc(100dvh - 1.5rem);border-radius:1.45rem}
+  .modal-content{padding:0 1.5rem 1.5rem}
+  .modal-top{margin-inline:-1.5rem;padding:1.35rem 1.5rem 1.05rem;min-height:3.9rem}
+  .close{right:1rem;top:1rem}
+  .form-ghost{width:2.3rem}
+  .modal h2{font-size:clamp(1.8rem,7vw,2.65rem)}
+  .brief-modal label{margin-top:1.12rem}
+  .brief-modal textarea{height:7rem}
+}
+
+.budget{margin-top:.95rem;background:var(--soft);border-radius:1rem;padding:1rem 1.2rem}
+.budget>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:550;letter-spacing:-.024em}
+.rolling-total{font-size:1.7rem;letter-spacing:-.04em}
+.digits{display:flex;align-items:center;line-height:1.15}
+.reel{height:1.15em;overflow:hidden;font-variant-numeric:tabular-nums}
+.reel>span{display:flex;flex-direction:column;transition:transform .54s var(--ease)}
+.reel i{line-height:1.15em;height:1.15em;font-style:normal}
+.brief-modal .budget input{padding:0;margin:0;accent-color:#df4611;cursor:pointer}
+.brief-modal .budget input[type=range]{height:2.4rem}
+.brief-modal .budget label{cursor:pointer;display:flex;align-items:center;gap:.58rem;font-size:.93rem;font-weight:520;margin:.18rem 0 0}
+.brief-modal .budget input[type=checkbox]{width:1.1rem;height:1.1rem}
+@media(max-width:500px){
+  .budget{padding:.86rem}
+  .budget>div{font-size:.95rem}
+  .rolling-total{font-size:1.44rem}
+}
+@media(max-width:365px){
+  .budget>div{flex-wrap:wrap}
+  .select-field select{padding-inline:.76rem 2.05rem}
+  .select-field svg{right:.72rem}
+}

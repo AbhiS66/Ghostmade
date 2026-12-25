@@ -1,0 +1,1 @@
+ALTER TABLE `project_briefs` ADD `cap_hours` integer;
