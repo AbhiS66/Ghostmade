@@ -3,85 +3,114 @@
 
 ---
 
-## The internet deserves to be less ordinary.
+## ✳ The internet deserves to be less ordinary.
 
-Ghostmade is an independent digital studio operating at the intersection of design, technology and imagination.
+Ghostmade is an independent digital studio operating at the intersection of design, engineering and imagination.
 
-We craft distinctive digital experiences for businesses that refuse to blend in. Combining creative direction with modern engineering, we transform ideas into experiences that feel intentional, expressive and memorable.
+We craft distinctive digital experiences for businesses that refuse to blend in. Combining creative direction with modern technology, we transform ideas into experiences that feel intentional, expressive and memorable.
+
+We don't just build websites. We build digital identities.
 
 **Less template. More personality.**
 
 ---
 
-## What We Do
+## 01 / Selected Visuals
 
-|                                  |                                                                      |
-| :------------------------------- | :------------------------------------------------------------------- |
-| **Web Design**             | Distinctive digital identities built around your brand.              |
-| **Web Development**        | Modern, responsive and thoughtfully engineered websites.             |
-| **Creative Direction**     | Visual storytelling through typography, composition and interaction. |
-| **Digital Experiences**    | Immersive interfaces that go beyond conventional websites.           |
-| **Interactive Design**     | Meaningful motion, playful interactions and expressive interfaces.   |
-| **Digital Transformation** | Reimagining how businesses present themselves online.                |
+<div align="center">
 
 ---
 
-## The Ghostmade Experience
+## 02 / What We Do
 
-Ghostmade is more than a studio website. It is a living exploration of what the web can become.
+| Discipline                        | Our Approach                                                               |
+| :-------------------------------- | :------------------------------------------------------------------------- |
+| **Web Design**              | Distinctive visual identities that make businesses impossible to overlook. |
+| **Web Development**         | Modern, responsive and thoughtfully engineered digital experiences.        |
+| **Creative Direction**      | Typography, composition and visual storytelling with purpose.              |
+| **Interactive Experiences** | Expressive interfaces that go beyond conventional websites.                |
+| **Business Websites**       | Professional digital presences built around real business needs.           |
+| **Digital Transformation**  | Reimagining how businesses present themselves to the world.                |
+
+---
+
+## 03 / Beyond the Ordinary
+
+<div align="center">
+
+Ghostmade is more than a studio. It is an ongoing exploration of the creative possibilities of the web.
 
 ### The Studio
 
-A curated expression of our design language, creative philosophy and engineering capabilities.
+A curated expression of our visual language, creative philosophy and engineering capabilities.
 
 ### The Playground
 
-An experimental space where physics, motion, perception and interaction meet. A reminder that the browser is a creative medium with possibilities far beyond static pages.
+An experimental space where motion, physics, perception and interaction come together.
+
+From particles and gravity to interactive scenes and visual experiments, the Playground explores the browser as a creative medium.
 
 ### The Artboard
 
-A canvas for ideas, visual exploration and unconventional creative direction.
+A space for ideas, unconventional concepts and visual exploration.
 
 ### The Press
 
-An exploration of editorial design, typography and visual storytelling.
+An exploration of editorial composition, typography and visual storytelling.
+
+<div align="center">
 
 ---
 
-## Our Philosophy
+## 04 / Our Philosophy
 
 > Ordinary is easy. Memorable takes intention.
 
-**01 — Identity over imitation.**
+### Identity over imitation.
+
 Every business deserves a digital presence that feels unmistakably its own.
 
-**02 — Purpose over decoration.**
+### Purpose over decoration.
+
 Every element should have a reason to exist.
 
-**03 — Experience over convention.**
+### Experience over convention.
+
 Technology should expand creative possibilities, not restrict them.
 
-**04 — Craftsmanship over shortcuts.**
+### Craftsmanship over shortcuts.
+
 Quality lives in the details, including the ones nobody notices.
 
-**05 — Simplicity without compromise.**
+### Simplicity without compromise.
+
 Complex engineering. Effortless experiences.
 
 ---
 
-## Engineered with Intent
+## 05 / Engineered with Intent
 
 <div align="center">
 
-Thoughtful architecture. Responsive experiences. Expressive interfaces. Modern engineering.
+Exceptional design deserves equally exceptional technology.
 
-Because exceptional design deserves equally exceptional technology.
+Our approach brings visual craftsmanship and modern engineering together, creating digital experiences designed to look, feel and function beautifully.
+
+---
+
+## 06 / Let's Make Something Different.
+
+Have an idea? A business? A brand that deserves a better digital presence?
+
+Whether it's a new website, a complete redesign or something that doesn't quite fit into a conventional category, Ghostmade exists to bring ambitious ideas to life.
+
+**Your vision. Our craft. Something distinctly yours.**
 
 ---
 
 ## Intellectual Property
 
-© 2026 Ghostmade. All rights reserved.
+Copyright © 2026 Ghostmade. All rights reserved.
 
 Ghostmade's original source code, branding, visual identity, designs and creative assets are proprietary.
 
@@ -90,7 +119,5 @@ Unauthorized reproduction, redistribution, modification or commercial use is pro
 Third-party libraries, typefaces and assets remain subject to their respective licenses.
 
 ---
-
-<div align="center">
 
 <div align="center">
