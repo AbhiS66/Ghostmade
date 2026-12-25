@@ -1,5 +1,28 @@
-
 <div align="center">
+
+<img src="./public/favicon.svg" width="100" alt="Ghostmade Logo" />
+
+# G H O S T M A D E
+
+**INDEPENDENT DIGITAL STUDIO**
+
+*Built differently. Designed deliberately.*
+
+<br />
+
+<img src="./public/images/share.jpg" width="100%" alt="Ghostmade Studio" />
+
+<br />
+
+**DESIGN ✳ ENGINEERING ✳ IMAGINATION**
+
+<br />
+
+![Design](https://img.shields.io/badge/DESIGN-Crafted_with_intent-111111?style=flat-square)
+![Engineering](https://img.shields.io/badge/ENGINEERING-Built_with_precision-111111?style=flat-square)
+![Studio](https://img.shields.io/badge/STUDIO-Independent-111111?style=flat-square)
+
+</div>
 
 ---
 
@@ -19,24 +42,56 @@ We don't just build websites. We build digital identities.
 
 <div align="center">
 
+<table>
+<tr>
+<td width="50%">
+<img src="./public/images/croissant.webp" width="100%" alt="Croissant visual concept" />
+</td>
+<td width="50%">
+<img src="./public/images/gulp.webp" width="100%" alt="Gulp visual concept" />
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="./public/images/ridge.webp" width="100%" alt="Ridge visual concept" />
+</td>
+<td width="50%">
+<img src="./public/images/stride.webp" width="100%" alt="Stride visual concept" />
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<img src="./public/images/phones.webp" width="100%" alt="Mobile digital experiences" />
+</td>
+</tr>
+</table>
+
+*Different identities. Different stories. The same attention to detail.*
+
+</div>
+
 ---
 
 ## 02 / What We Do
 
-| Discipline                        | Our Approach                                                               |
-| :-------------------------------- | :------------------------------------------------------------------------- |
-| **Web Design**              | Distinctive visual identities that make businesses impossible to overlook. |
-| **Web Development**         | Modern, responsive and thoughtfully engineered digital experiences.        |
-| **Creative Direction**      | Typography, composition and visual storytelling with purpose.              |
-| **Interactive Experiences** | Expressive interfaces that go beyond conventional websites.                |
-| **Business Websites**       | Professional digital presences built around real business needs.           |
-| **Digital Transformation**  | Reimagining how businesses present themselves to the world.                |
+| Discipline | Our Approach |
+| :--- | :--- |
+| **Web Design** | Distinctive visual identities that make businesses impossible to overlook. |
+| **Web Development** | Modern, responsive and thoughtfully engineered digital experiences. |
+| **Creative Direction** | Typography, composition and visual storytelling with purpose. |
+| **Interactive Experiences** | Expressive interfaces that go beyond conventional websites. |
+| **Business Websites** | Professional digital presences built around real business needs. |
+| **Digital Transformation** | Reimagining how businesses present themselves to the world. |
 
 ---
 
 ## 03 / Beyond the Ordinary
 
 <div align="center">
+
+<img src="./public/images/ghost.webp" width="75%" alt="Ghostmade creative identity" />
+
+</div>
 
 Ghostmade is more than a studio. It is an ongoing exploration of the creative possibilities of the web.
 
@@ -59,6 +114,22 @@ A space for ideas, unconventional concepts and visual exploration.
 An exploration of editorial composition, typography and visual storytelling.
 
 <div align="center">
+
+<table>
+<tr>
+<td width="33%">
+<img src="./public/press/sample-0.webp" width="100%" alt="Editorial exploration 01" />
+</td>
+<td width="33%">
+<img src="./public/press/sample-1.webp" width="100%" alt="Editorial exploration 02" />
+</td>
+<td width="33%">
+<img src="./public/press/sample-2.webp" width="100%" alt="Editorial exploration 03" />
+</td>
+</tr>
+</table>
+
+</div>
 
 ---
 
@@ -92,6 +163,21 @@ Complex engineering. Effortless experiences.
 
 <div align="center">
 
+![React](https://img.shields.io/badge/React-111111?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-111111?style=for-the-badge&logo=typescript&logoColor=3178C6)
+![Next.js](https://img.shields.io/badge/Next.js-111111?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-111111?style=for-the-badge&logo=vite&logoColor=646CFF)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-111111?style=for-the-badge&logo=cloudflare&logoColor=F38020)
+![Drizzle](https://img.shields.io/badge/Drizzle-111111?style=for-the-badge&logo=drizzle&logoColor=C5F74F)
+
+<br />
+
+**Modern Architecture · Responsive Design · Creative Engineering**
+
+**Performance-Conscious · Accessibility-Conscious · Detail-Oriented**
+
+</div>
+
 Exceptional design deserves equally exceptional technology.
 
 Our approach brings visual craftsmanship and modern engineering together, creating digital experiences designed to look, feel and function beautifully.
@@ -121,3 +207,25 @@ Third-party libraries, typefaces and assets remain subject to their respective l
 ---
 
 <div align="center">
+
+<br />
+
+<img src="./public/favicon.svg" width="64" alt="Ghostmade" />
+
+# G H O S T M A D E
+
+**Make something worth remembering.**
+
+*Designed with intent. Engineered with care.*
+
+<br />
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**INDEPENDENT BY DESIGN.**
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<sub>© 2026 GHOSTMADE — INDEPENDENT DIGITAL STUDIO</sub>
+
+</div>
