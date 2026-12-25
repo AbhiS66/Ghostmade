@@ -1,0 +1,75 @@
+.service-page > header, .service-page > footer, .service-page nav, .service-page nav a {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.service-page > header { padding-block: 1.5rem }
+.service-page .logo { margin-right: auto }
+.service-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem);
+}
+.service-hero h1 {
+  font-size: clamp(2.75rem, 5.6vw, 5.3rem);
+  letter-spacing: -.035em;
+  line-height: .98;
+  text-wrap: balance;
+}
+.service-hero p { max-width: 40ch; color: var(--copy); font-size: clamp(1.1rem, 1.5vw, 1.35rem) }
+.service-hero .service-price {
+  font-size: clamp(1.85rem, 3.3vw, 3.2rem);
+  letter-spacing: -.034em;
+  font-weight: 720;
+  color: var(--ink);
+  margin-block: .3em;
+}
+.service-hero .button { margin-top: 1.7rem }
+.service-demo { display: block; transform: rotate(3deg); transition: transform .36s var(--ease) }
+.service-demo:is(:hover,:focus-visible) { transform: rotate(0) translateY(-.3rem) }
+.service-demo .mini {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.56;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.3rem 2.4rem -1.7rem #21150e55;
+}
+.service-demo > span:last-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .3em;
+  margin-top: .55em;
+  font: 650 clamp(1.6rem, 2.3vw, 2.2rem)/1.1 var(--hand);
+}
+.service-answer {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 7%;
+  padding-block: clamp(2rem, 4vw, 3.6rem);
+}
+.service-answer h2 { font-size: clamp(1.6rem, 2.35vw, 2.12rem); letter-spacing: -.043em; line-height: 1.12 }
+.service-answer p { color: var(--copy); line-height: 1.65; max-width: 60ch }
+.service-page > footer { flex-wrap: wrap; justify-content: space-between; padding-block: 2rem 3rem; border-top: 1px solid var(--line) }
+.service-page nav { flex-wrap: wrap }
+.service-page nav a { gap: .25rem; font-weight: 650; letter-spacing: -.022em }
+.service-page nav a:hover { text-decoration: underline; text-underline-offset: .25em }
+@media(max-width: 840px) {
+  .service-page > header { gap: .65rem; padding-block: 1rem }
+  .service-page > header .text-link { font-size: .94rem }
+  .service-hero, .service-answer { grid-template-columns: 1fr; gap: 1rem }
+  .service-hero { gap: 3rem; padding-top: 2rem }
+  .service-hero h1 { font-size: clamp(2.3rem, 10vw, 4rem) }
+  .service-demo { margin: auto; width: min(96%, 30rem) }
+  .service-answer p { font-size: 1.05rem }
+  .service-page nav { flex-direction: column; align-items: start; gap: 1rem }
+}
+@media(max-width: 400px) {
+  .service-page > header { gap: .25rem }
+  .service-page .logo { font-size: 1.2rem }
+  .service-page > header .text-link { font-size: .84rem }
+  .service-page .theme { width: 2.2rem }
+}

@@ -50,6 +50,7 @@
 .brief-modal form .button{margin-top:1.55rem;width:100%}
 .privacy-line{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.9rem}
 .form-error{padding:.8rem 1rem;background:#ffd6c8;color:#811902;font-size:1rem;margin-top:1rem;border-radius:.75rem}
+.form-error a,.privacy-modal a{text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
 .spinner{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .brief-modal .done{text-align:center;padding:.55rem 0 1.5rem;outline:none!important}

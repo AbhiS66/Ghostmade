@@ -1,5 +1,7 @@
 import { and, count, eq, gt } from "drizzle-orm";
 import { z } from "zod";
+import { briefFields, type BriefFields } from "@/lib/brief";
+import { allowEmailAttempt, sendBrief } from "./mail";
 import { getDb } from "@/db";
 import { projectBriefs } from "@/db/schema";
 import { plans, concepts, effects, directions } from "@/app/studio/data";
@@ -21,7 +23,10 @@ const response = (status: number, message?: string) =>
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if ((origin && origin !== new URL(request.url).origin) || request.headers.get("sec-fetch-site") === "cross-site") {
+  // Next can normalize loopback addresses in request.url. Match the browser's original host and port.
+  const url = new URL(request.url);
+  const host = request.headers.get("host") || url.host;
+  if ((origin && origin !== `${url.protocol}//${host}`) || request.headers.get("sec-fetch-site") === "cross-site") {
     return response(403, "Please send your brief from the Ghostmade site.");
   }
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
@@ -53,36 +58,62 @@ export async function POST(request: Request) {
 
   const result = schema.safeParse(payload);
   if (!result.success) return response(400, "Check your email and add a little more detail about the project.");
-  const { id, email, plan, project, example, extras } = result.data;
-  try {
-    const db = getDb();
-    const fields = {
-      id, email, project,
-      capHours: plan==="custom"?result.data.capHours ?? null:null,
-      plan: plans.find(p => p.id === plan)!.label,
-      example: [concepts.find(c=>c.id===example)?.name,result.data.stylePick&&directions.find(d=>d.id===result.data.stylePick)?.name+" style"].filter(Boolean).join(" · ")||null,
-      extras: effects.filter(e => extras.includes(e.id)).map(e => e.title),
-    };
-    // A retry of an acknowledged write must never produce a second lead.
-    async function acknowledgeRetry() {
-      const [saved] = await db.select().from(projectBriefs).where(eq(projectBriefs.id, id)).limit(1);
-      if(!saved)return null;
-      if (saved.capHours !== fields.capHours || saved.email !== fields.email || saved.project !== fields.project || saved.plan !== fields.plan ||
-        saved.example !== fields.example || saved.extras.join() !== fields.extras.join()) {
-        return response(409, "The brief changed. Please send it again.");
-      }
-      return response(200);
+  const { id, email } = result.data;
+  const fields = briefFields(result.data);
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const db = getDb();
+  if (!apiKey && !db) return unavailable();
+
+  let status = 201;
+  if (db) {
+    try {
+      status = await saveBrief(db, id, fields);
+      if (status === 409) return conflict();
+      if (status === 429) return rateLimited();
+    } catch {
+      console.error("Could not store project brief");
+      return unavailable();
     }
-    const existing=await acknowledgeRetry();
-    if(existing)return existing;
-    const [recent] = await db.select({ total: count() }).from(projectBriefs)
-      .where(and(eq(projectBriefs.email, email), gt(projectBriefs.receivedAt, new Date(Date.now() - 3600000))));
-    if (recent.total >= 5) return response(429, "Too many briefs in a short time. Please try again in an hour.");
-    const [added]=await db.insert(projectBriefs).values({ ...fields, receivedAt: new Date() }).onConflictDoNothing().returning({id:projectBriefs.id});
-    // Simultaneous requests with the same ID can both finish the initial read first.
-    if (!added) return (await acknowledgeRetry()) ?? response(503, "We couldn’t confirm the save. Please retry.");
-    return response(201);
-  } catch {
-    return response(503, "We couldn’t save your brief. Your details are still here. Please try again.");
+  } else if (!allowEmailAttempt(email, id)) {
+    return rateLimited();
   }
+
+  if (apiKey) {
+    try {
+      // Retry after an interrupted send even if the database write succeeded.
+      // Resend deduplicates identical requests with the same brief ID.
+      if (await sendBrief(apiKey, id, fields) === "conflict") return conflict();
+    } catch {
+      return unavailable();
+    }
+  }
+  return response(status);
+}
+
+const unavailable = () => response(503, "We couldn’t confirm delivery. Your details are still here. Try again or send by email.");
+const conflict = () => response(409, "The brief changed. Please send it again.");
+const rateLimited = () => response(429, "Too many briefs in a short time. Please try again in an hour.");
+
+async function saveBrief(db: NonNullable<ReturnType<typeof getDb>>, id: string, fields: BriefFields) {
+  async function checkExisting() {
+    const [saved] = await db.select().from(projectBriefs).where(eq(projectBriefs.id, id)).limit(1);
+    if (!saved) return null;
+    return saved.capHours === fields.capHours && saved.email === fields.email &&
+      saved.project === fields.project && saved.plan === fields.plan &&
+      saved.example === fields.example && saved.extras.join() === fields.extras.join() ? 200 : 409;
+  }
+  const existing = await checkExisting();
+  if (existing) return existing;
+
+  const [recent] = await db.select({ total: count() }).from(projectBriefs)
+    .where(and(eq(projectBriefs.email, fields.email), gt(projectBriefs.receivedAt, new Date(Date.now() - 3600000))));
+  if (recent.total >= 5) return 429;
+
+  const [added] = await db.insert(projectBriefs).values({ id, ...fields, receivedAt: new Date() })
+    .onConflictDoNothing().returning({ id: projectBriefs.id });
+  if (added) return 201;
+  // A concurrent submission can win the insert after the initial read.
+  const concurrent = await checkExisting();
+  if (!concurrent) throw new Error("Could not confirm brief insert.");
+  return concurrent;
 }

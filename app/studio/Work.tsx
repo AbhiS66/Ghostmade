@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect, useLayoutEffect, type PointerEvent as ReactPointerEvent, type CSSProperties } from "react";
-import { ChevronLeft, ChevronRight, Mountain, Menu, Plus, ShoppingBag, Hand, AudioLines } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Mountain, Menu, Plus, ShoppingBag, Hand, AudioLines } from "lucide-react";
+import Link from "next/link";
 import { concepts, type Concept, type Example } from "./data";
 import { Spark, Rays } from "./marks";
 
@@ -64,7 +65,7 @@ function Photo({site,full,initial,backup}:{site:Concept,full:boolean,initial:str
   return <img ref={photo} src={src} alt={full?site.alt:""} className="sample-image"
     style={ready?undefined:{backgroundImage:'url("'+(full&&src===initial?backup:shape)+'")'}}
     data-pending={!ready||undefined} draggable="false" width={width} height={height}
-    decoding="async" fetchPriority={full?"high":"low"}/>;
+    loading={full?"eager":"lazy"} decoding="async" fetchPriority={full?"high":"low"}/>;
 }
 
 export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {
@@ -198,6 +199,10 @@ export function Work({preview}:{preview:(id:Example)=>void}) {
     </div>
     <div className="work-controls wrap">
       <span className="hint"><Hand size={18} aria-hidden="true"/> <span className="hint-desktop">Drag to explore · Click a concept to try it</span><span className="hint-mobile">Swipe · Tap to try</span></span>
+      <Link className="client-link" href="/portfolio">
+        <span className="client-stack" aria-hidden="true"><i/><i/><i/></span>
+        See client work <ArrowRight size={19} aria-hidden="true"/>
+      </Link>
       <div className="pager">
         <button aria-label="Previous concept" onClick={()=>change(-1)}><ChevronLeft/></button>
         <div className="work-dots" aria-hidden="true">{concepts.map((site,i)=><i key={site.id} className={current===i?"current":""}/>)}</div>

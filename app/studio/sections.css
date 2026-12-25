@@ -15,6 +15,9 @@
 .plan-drawing{width:4.35rem;height:auto;margin-bottom:1.6rem;transition:transform .54s var(--spring)}
 .offer:hover .plan-drawing{transform:rotate(-10deg) translateY(-3px)}
 .offer h3{font-size:clamp(1.32rem,1.72vw,1.65rem);letter-spacing:-.033em;font-weight:670}
+.offer h3 a{display:inline-flex;align-items:center;gap:.24em}
+.offer h3 a:hover{text-decoration:underline;text-underline-offset:.16em}
+.offer h3 svg{flex-shrink:0}
 .amount{
   font-size:clamp(3.25rem,4.45vw,4.6rem);letter-spacing:-.035em;
   font-weight:770;line-height:1.08;white-space:nowrap;margin-block:.36rem .95rem;
@@ -66,6 +69,7 @@
   overflow:clip;
 }
 .footer-cta{display:grid;position:relative;grid-template-columns:64% 36%}
+.footer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.6rem}
 .footer-cta>div:first-child{
   padding-block-start:clamp(4rem,6.7vw,6.9rem);
   /* Keep the corner pet and its close button clear of the CTA. */
@@ -142,6 +146,8 @@
   .faq h3 button{font-size:1.125rem;padding-block:1.4rem}
   .faq .answer p{padding-right:0;font-size:1rem}
   .footer-cta{display:block}
+  .footer-actions{flex-direction:column;align-items:flex-start;position:relative;z-index:1}
+  .footer-actions .text-link{font-size:1rem}
   .footer-cta>div:first-child{padding-block-start:4rem}
   .footer .section-title{font-size:clamp(2.8rem,12.5vw,4.5rem)}
   .footer p{max-width:16.5rem;font-size:1.06rem}

@@ -110,7 +110,7 @@ body:has(dialog[open]){overflow:hidden}
 .main-nav{gap:clamp(1.5rem,3vw,3.2rem)}
 .main-nav a{gap:.35em;position:relative;font-size:1.0625rem;font-weight:580;letter-spacing:-.03em;padding-block:.6rem}
 .main-nav a::after{transform:scaleX(0);background:var(--orange);height:2.5px;border-radius:1rem}
-.main-nav a:hover::after,.main-nav a:focus-visible::after{transform:scaleX(1)}
+.main-nav a:hover::after,.main-nav a:focus-visible::after,.main-nav a[aria-current=page]::after{transform:scaleX(1)}
 .main-nav svg{transition:transform .38s var(--spring)}
 .main-nav a:hover svg{transform:rotate(20deg)}
 .header-tools{justify-content:flex-end;gap:clamp(.6rem,1.3vw,1.4rem)}

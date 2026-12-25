@@ -8,9 +8,9 @@ import {Artboard} from "./Artboard";
 import type {Direction} from "./data";
 import type { StartBrief } from "./data";
 
-const links = [["work","Work"],["pricing","Pricing"],["playground","Playground"],["faq","FAQ"]];
+const links = [["portfolio","Portfolio"],["pricing","Pricing"],["playground","Playground"],["faq","FAQ"]];
 
-function ThemeSwitch() {
+export function ThemeSwitch() {
   const [dark, setDark] = useState(false);
   useEffect(() => { setDark(document.documentElement.dataset.theme === "night") }, []);
 
@@ -43,7 +43,7 @@ function ThemeSwitch() {
   </button>
 }
 
-export function Header({ start, saved }: { start: StartBrief, saved:number }) {
+export function Header({ start, saved, portfolio = false }: { start: StartBrief, saved:number, portfolio?:boolean }) {
   const [expanded, setExpanded] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -71,9 +71,10 @@ export function Header({ start, saved }: { start: StartBrief, saved:number }) {
   }, [expanded]);
 
   return <header className="site-header" ref={header}>
-    <div onClick={()=>setExpanded(false)}><Logo/></div>
+    <div onClick={()=>setExpanded(false)}><Logo href={portfolio ? "/" : "#top"}/></div>
     <nav className={expanded?"main-nav open":"main-nav"} id="site-links" aria-label="Main">
-      {links.map(([url, label]) => <a key={url} href={"#"+url} onClick={()=>setExpanded(false)}>
+      {links.map(([url, label]) => <a key={url} href={url==="portfolio" ? "/portfolio" : (portfolio ? "/#" : "#")+url}
+        aria-current={portfolio && url==="portfolio" ? "page" : undefined} onClick={()=>setExpanded(false)}>
         {label}{url==="playground" && <Gamepad2 aria-hidden="true" strokeWidth={2.25} size={20}/>}
       </a>)}
     </nav>

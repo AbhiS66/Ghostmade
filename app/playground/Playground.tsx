@@ -17,9 +17,12 @@ const warm = (id: Effect) => {
   if ((navigator as Navigator & {connection?:{saveData:boolean}}).connection?.saveData) return;
   if (id==="explode"||id==="type") void fetchDemos[id]().catch(()=>{});
   if (id==="liquid"||id==="handoff") {const image=new Image();image.src="/images/gulp-sm.webp"}
-  if (id==="paint"||id==="torch"||id==="compare") {
+  if (id==="compare") {
+    for (const name of ["alpine", "alpine-sketch"]) new Image().src="/images/"+name+".webp";
+  }
+  if (id==="paint"||id==="torch") {
     const picture = new Image();
-    picture.src="/images/"+(id==="paint"?"phones":id==="torch"?"ridge":"croissant")+".webp";
+    picture.src="/images/"+(id==="paint"?"phones":"ridge")+".webp";
   }
 };
 

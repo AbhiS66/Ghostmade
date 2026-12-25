@@ -1,0 +1,215 @@
+.portfolio {
+  width: min(87%, 85rem);
+  margin: clamp(1rem, 4vh, 3rem) auto 4rem;
+  display: grid;
+  grid-template-columns: 34% 62%;
+  column-gap: 4%;
+  grid-template-areas: "headline monitor" "list monitor";
+  align-content: center;
+  min-height: min(78svh, 49rem);
+}
+.portfolio h1 {
+  grid-area: headline;
+  font-size: clamp(5rem, 9.9vw, 9.75rem);
+  font-weight: 820;
+  line-height: .85;
+  letter-spacing: -.038em;
+  align-self: end;
+  margin: 0 0 .44em -.042em;
+}
+.portfolio h1 > span { position: relative; display: table }
+.portfolio h1 span span { color: var(--orange) }
+.portfolio h1 svg { position: absolute; width: 98%; top: 104%; left: 2%; color: var(--orange); transform: rotate(-2deg) }
+.project-index { grid-area: list; align-self: start }
+.project-choice { display: flex; align-items: center; border-bottom: 1px solid var(--line) }
+.project-choice:first-child { border-top: 1px solid var(--line) }
+.project-choice button, .project-choice a { display: flex; align-items: center; min-height: 3rem }
+.project-choice button {
+  padding-block: .74em;
+  flex: 1;
+  gap: .65em;
+  text-align: left;
+  letter-spacing: -.042em;
+  font-weight: 620;
+  font-size: clamp(1.05rem, 1.65vw, 1.6rem);
+  color: var(--muted);
+  transition: color .2s;
+}
+.project-light {
+  display: block;
+  height: .58em;
+  width: .58em;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background .3s, box-shadow .3s;
+}
+.project-choice button[aria-pressed=true] .project-light {
+  background: var(--project);
+  box-shadow: 0 0 0 .19em color-mix(in srgb, var(--project) 20%, transparent);
+}
+.project-choice button:is([aria-pressed=true],:hover), .project-choice a:hover { color: var(--ink) }
+.project-choice button[aria-pressed=true] { font-weight: 760 }
+.project-choice a { width: 3rem; justify-content: center; color: var(--muted); margin-right: -.5rem }
+.project-choice a svg { transition: transform .3s var(--spring) }
+.project-choice a:hover svg { transform: translate(.16em,-.16em); color: var(--orange) }
+.project-detail { margin-top: 1.45rem; min-height: 8.1rem }
+.project-detail p { color: var(--copy); font-size: clamp(1rem, 1.24vw, 1.2rem); max-width: 38ch }
+.project-detail .text-link { display: inline-flex; align-items: center; gap: .2em; margin-top: .6rem }
+.project-station { grid-area: monitor; align-self: center; position: relative; isolation: isolate }
+.project-station::before {
+  content: ""; position: absolute; inset: -5% -9% -12%; z-index: -2;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--project) 27%, transparent), transparent 65%);
+  transition: background .6s;
+}
+.station-flare, .station-glint { position: absolute; width: 6%; left: 12%; top: 9%; transform: rotate(-13deg) }
+.station-glint { width: 3.2%; left: 18.5%; top: 6%; color: var(--orange); transform: rotate(13deg) }
+.client-monitor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.client-monitor::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 99%; height: 9%; top: 93%; left: .5%;
+  background: radial-gradient(ellipse, #3b211e52 15%, #492a1325 57%, transparent 72%);
+  filter: blur(.7cqw);
+}
+.monitor-shell { width: 100%; pointer-events: none; filter: drop-shadow(0 1.25cqw .95cqw #51331927) }
+.monitor-screen {
+  position: absolute; left: 7.17%; top: 32.1%; width: 85.58%; height: 47.2%;
+  border-radius: 3.1cqw; overflow: hidden; isolation: isolate; cursor: zoom-in;
+  background: #161515;
+  touch-action: pan-y pinch-zoom;
+}
+.monitor-screen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(122deg, #ffffff24, transparent 48%, #fff1);
+  box-shadow: inset 0 0 .65cqw #03050766;
+}
+.monitor-content, .monitor-content canvas, .monitor-content img { position: absolute; inset: 0; width: 100%; height: 100% }
+.monitor-content {
+  display: block;
+  transform: translateX(var(--pull,0)); transition: transform .36s var(--ease), filter .38s, opacity .32s;
+}
+.monitor-content img { object-fit: cover; object-position: 50% var(--pan,0%); transition: object-position .55s var(--ease) }
+.client-monitor[data-view=phone] .monitor-content { filter: blur(.3cqw) saturate(.75); opacity: .68 }
+.monitor-phone {
+  width: 24%; top: 18%; left: 48%; position: absolute;
+  padding: .66%; background: #161615; border-radius: 3.2cqw;
+  border: .19cqw solid #888; cursor: zoom-in; transform: rotate(6deg);
+  box-shadow: inset 0 0 0 .1cqw #fff7, 0 .15cqw .28cqw #0008, -1cqw 2cqw 3cqw #0004;
+}
+.monitor-phone img { width: 100%; border-radius: 2.4cqw }
+.monitor-phone::before {
+  content: ""; width: 20%; height: 1.6%; border-radius: 2rem; top: 2.4%; left: 40%; position: absolute;
+  background: #121212;
+}
+.power { position: absolute; width: 6.7%; aspect-ratio: 1; right: 10.14%; top: 84%; border-radius: 50% }
+.power:active { background: radial-gradient(#a3330360 50%, transparent 62%) }
+.power:hover { box-shadow: 0 0 1.5cqw #ff703279 }
+.client-monitor[data-sleep=true] .monitor-content { transform: scaleY(.008) scaleX(.2); opacity: 0 }
+.client-monitor[data-sleep=true] .monitor-screen { cursor: pointer }
+.sleep-ghost { position: absolute; top: 30%; left: 42%; width: 14%; --eyes: #181817; color: var(--project) }
+.view-keys {
+  display: flex; align-items: center; gap: .36rem;
+  border-radius: .85rem; padding: .38rem .4rem .55rem;
+  background: linear-gradient(140deg, #b0a697, #877765 68%, #645c52);
+  box-shadow: inset 0 .12rem .22rem #34200c78, 0 .11rem .08rem #fff7;
+}
+.client-monitor > .view-keys {
+  position: absolute; left: 50%; top: 88.6%; transform: translate(-50%,-50%);
+  gap: .48cqw; padding: .42cqw .5cqw .75cqw; border-radius: 1.35cqw;
+}
+.view-keys button {
+  width: 2.85rem; height: 2.5rem; position: relative;
+  border-radius: .54rem;
+  display: grid; place-items: center; color: #29271f;
+  background: linear-gradient(#fffef4,#e7dfd0);
+  box-shadow: inset 0 .08em .11em #fff9, 0 .14em 0 #b3a692, 0 .21em .17em #2919099c;
+  transition: transform .19s var(--spring), box-shadow .18s;
+}
+.client-monitor .view-keys button { width: 6.4cqw; height: 4.9cqw; border-radius: .86cqw; font-size: 2cqw }
+.view-keys button:nth-child(3), .view-keys button:last-child { margin-left: .35em }
+.view-keys svg { width: 1.3em; height: 1.3em; stroke-width: 2.2 }
+.view-keys button:last-child { background: linear-gradient(#ff8a4e,#fa5d1c); box-shadow: inset 0 .09em .08em #ffcb91,0 .14em #ad3d05,0 .22em .2em #311a0880 }
+.view-keys button:active, .view-keys button[aria-pressed=true] {
+  transform: translateY(.15em); box-shadow: inset 0 .14em .25em #08080861, 0 .08em .09em #fff6;
+}
+.view-keys button[aria-pressed=true] { background: #332f2a; color: #fff8e3 }
+.view-keys button:hover { filter: brightness(1.08) }
+.station-note {
+  position: absolute; top: 101%; left: 54%; display: flex; align-items: center; gap: .3em;
+  font: 650 clamp(1.35rem, 2vw, 1.9rem) var(--hand); transform: rotate(-5deg);
+}
+.station-note svg { width: 1em; transform: rotate(180deg); color: var(--orange) }
+.client-monitor:is([data-view=phone],[data-sleep=true]) .station-note { visibility: hidden }
+.large-preview {
+  border: 0; padding: 0; background: transparent; overflow: visible;
+  width: 94vw; max-width: 90rem; max-height: 96dvh; color: #fffdf6;
+}
+.large-preview::backdrop { background: rgb(13 12 10 / .91); backdrop-filter: blur(12px) }
+.large-preview img { max-height: calc(94dvh - 6rem); margin: auto; border-radius: 1rem; object-fit: contain }
+.preview-bar, .preview-bar a { display: flex; align-items: center; justify-content: center; gap: 1.8rem }
+.preview-bar { margin-top: 1rem }
+@media(min-width: 601px) {
+  .preview-bar { display: grid; grid-template-columns: 14rem max-content; gap: min(3vw,1.8rem) }
+  .preview-bar a { justify-self: end }
+}
+.preview-bar a { gap: .35rem; font-weight: 650; letter-spacing: -.018em }
+.preview-bar a:hover { text-decoration: underline; text-underline-offset: .2em }
+@media(prefers-reduced-motion:no-preference) {
+  .project-detail > div { animation: detail-in .4s var(--ease) both }
+  .monitor-phone { animation: phone-in .62s var(--spring) both }
+  .project-station { animation: dock-in .85s var(--ease) both }
+  .portfolio h1 svg path { stroke-dasharray: 450; animation: draw-mark .7s var(--ease) .22s both }
+  .sleep-ghost { animation: drift-x 4s linear infinite alternate, drift-y 2.65s linear infinite alternate }
+  .large-preview[open] img { animation: detail-in .32s var(--ease) }
+  @keyframes dock-in { from { opacity: 0; transform: translateY(1.7rem) rotate(2deg) } }
+  @keyframes phone-in { from { transform: translate(-45%,35%) rotate(-14deg) scale(.6); opacity: 0 } }
+  @keyframes detail-in { from { opacity: 0; transform: translateY(.55rem) } }
+  @keyframes draw-mark { from { stroke-dashoffset: 450 } to { stroke-dashoffset: 0 } }
+  @keyframes drift-x { from { left: 0 } to { left: 86% } }
+  @keyframes drift-y { from { top: 0 } to { top: 65% } }
+}
+@media(max-width: 1120px) {
+  .portfolio { width: 91%; column-gap: 3%; grid-template-columns: 35% 62% }
+  .project-detail { margin-top: 1rem }
+  .project-choice button { font-size: clamp(1rem, 1.9vw, 1.35rem) }
+}
+@media(max-width: 840px) {
+  .portfolio {
+    width: min(90%, 36rem); margin-block: 2rem 3rem;
+    grid-template-columns: 100%;
+    grid-template-areas: "headline" "monitor" "list";
+    min-height: auto;
+  }
+  .portfolio h1 { font-size: clamp(3.4rem, 14.8vw, 5.8rem); margin: 0; text-align: center }
+  .portfolio h1 > span { display: inline-block }
+  .project-station { margin: 1.35rem 0 5.4rem }
+  .station-note { display: none }
+  .station-flare { left: 8%; top: 6% }
+  .station-glint { left: 15%; top: 2% }
+  .client-monitor > .view-keys {
+    top: calc(100% + .45rem); transform: translateX(-50%);
+    gap: .4rem; padding: .38rem .45rem .56rem; border-radius: .95rem;
+    background: #dfd5c4;
+    box-shadow: inset 0 .1rem .16rem #857763, 0 .12rem 0 #aaa08e, 0 .35rem .5rem #44372329;
+  }
+  .client-monitor .view-keys button { width: clamp(2.75rem, 12vw, 3.4rem); height: 2.7rem; border-radius: .58rem; font-size: 1rem }
+  .power { width: 12%; right: 7.5%; top: 80.5% }
+  .monitor-phone { width: 28%; left: 36%; top: 16% }
+  .project-choice button { font-size: 1.15rem; min-height: 3.3rem }
+  .project-detail { min-height: 7rem }
+}
+@media(max-width: 600px) {
+  .preview-bar { flex-direction: column; gap: .9rem }
+  .large-preview img { max-height: calc(94dvh - 8rem) }
+  .large-preview .view-keys button { width: 2.75rem; height: 2.75rem }
+}
+@media(max-width: 360px) {
+  .portfolio h1 { font-size: 14.9vw }
+  .project-choice button { font-size: 1.04rem }
+}

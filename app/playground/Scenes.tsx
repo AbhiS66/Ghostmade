@@ -1,31 +1,43 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type PointerEvent, useEffect } from "react";
-import { ChevronsLeftRight, RotateCcw } from "lucide-react";
-import { MiniSite, Picture } from "../studio/Work";
+import { ArrowUpRight, ChevronsLeftRight, Menu, MountainSnow, Palette, Pencil, RotateCcw } from "lucide-react";
+import { Picture } from "../studio/Work";
 import { Ghost } from "../studio/marks";
 import { concepts } from "../studio/data";
 import { Swatches } from "../studio/Concepts";
 
+function AlpinePage({ sketch = false }: { sketch?: boolean }) {
+  return <div className={sketch ? "alpine-page alpine-sketch" : "alpine-page"} aria-hidden="true">
+    <div className="alpine-nav">
+      <b><MountainSnow />Roam</b>
+      <span>Cabins</span><span>Trails</span>
+      <Menu />
+    </div>
+    <div className="alpine-title">Stay a<br/><em>little wild.</em></div>
+    <div className="alpine-cta">Find a cabin <ArrowUpRight /></div>
+  </div>;
+}
+
 export function Compare(){
-  const [split,setSplit]=useState(40);
-  return <div className="comparison" style={{"--split":split+"%"} as CSSProperties}>
+  const [split,setSplit]=useState(46);
+  const [animate,setAnimate]=useState(false);
+  function show(value: number) {
+    setAnimate(true);
+    setSplit(split === value ? 46 : value);
+  }
+  return <div className="comparison" data-animate={animate} style={{"--split":split+"%"} as CSSProperties}>
     <div className="split-panel">
-      <MiniSite site={concepts[1]} full/>
-      <div className="old-site" aria-hidden="true">
-        <div>Crumb Bakery</div>
-        <span>Home　 |　 Our menu　 |　 About us　 |　 Visit</span>
-        <b>Welcome to Crumb.</b>
-        <p>We have been making fresh bread and pastries since 2006. Open every day from 7 am.</p>
-        <i>Click for menu</i>
-        <Picture site={concepts[1]}/>
-      </div>
+      <AlpinePage />
+      <AlpinePage sketch />
       <div className="split-guide"><span><ChevronsLeftRight size={24}/></span></div>
-      <input type="range" min="0" max="100" value={split} aria-label="How much of the original site to show" aria-valuetext={split+"% original design"} onChange={e=>setSplit(e.target.valueAsNumber)}/>
+      <input type="range" min="0" max="100" value={split} aria-label="Sketch and colour comparison"
+        aria-valuetext={split+"% sketch, "+(100-split)+"% colour"}
+        onChange={e=>{ setAnimate(false); setSplit(e.target.valueAsNumber) }}/>
     </div>
     <div className="compare-actions">
-      <button className="stage-action" aria-pressed={split===100} onClick={()=>setSplit(split===100?50:100)}>Before</button>
-      <button className="stage-action" aria-pressed={split===0} onClick={()=>setSplit(split===0?50:0)}>After</button>
+      <button className="stage-action" aria-pressed={split===100} onClick={()=>show(100)}><Pencil size={16}/>Sketch</button>
+      <button className="stage-action" aria-pressed={split===0} onClick={()=>show(0)}><Palette size={17}/>Colour</button>
     </div>
   </div>
 }

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "rea
 import { X, ChevronDown, Send, LoaderCircle } from "lucide-react";
 import { directions, type Direction, hourlyRate, rupees, concepts, plans, effects, type Effect, type Example, type Plan } from "./data";
 import { Ghost } from "./marks";
+import { briefFields, briefText } from "@/lib/brief";
+import { salesEmail } from "@/lib/site";
 
 type ModalProps = {close:()=>void,children:ReactNode,label:string,className?:string,heading?:ReactNode};
 export function Modal({close,children,label,className="",heading=<Ghost className="form-ghost"/>}:ModalProps) {
@@ -82,6 +84,10 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
   const eventRef=useRef<HTMLDivElement>(null);
   const reference=concepts.find(c=>c.id===example);
   const free=plan==="website";
+  const draft = {
+    stylePick: stylePick ?? undefined, capHours: plan === "custom" && includeCap ? hours : undefined,
+    email: email.trim(), project: project.trim(), plan, example, extras,
+  };
 
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -94,7 +100,7 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
     }
     setError("");
     setPending(true);
-    const data={stylePick:stylePick??undefined,capHours:plan==="custom"&&includeCap?hours:undefined,email:email.trim(),project:project.trim(),plan,example,extras,fax:new FormData(form).get("fax")};
+    const data={...draft, fax:new FormData(form).get("fax")};
     const details=JSON.stringify(data);
     const controller=new AbortController();
     inFlight.current=controller;
@@ -109,7 +115,7 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
       if(inFlight.current!==controller)return;
       if(!res.ok||reply.ok!==true) {
         if(res.status===409)attempt.current.details="";
-        setError(reply.message || "Your brief wasn’t saved. Please try again.");
+        setError(reply.message || "We couldn’t confirm delivery. Please try again.");
         return;
       }
       setReceipt(attempt.current.id.slice(0,8).toUpperCase());
@@ -120,7 +126,7 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
       reset();
       requestAnimationFrame(()=>eventRef.current?.focus());
     }catch{
-      if(inFlight.current===controller)setError("We didn’t get confirmation. Check your connection and try again. A retry won’t send this brief twice.");
+      if(inFlight.current===controller)setError("We didn’t get confirmation. Check your connection and try again.");
     }finally{
       window.clearTimeout(timer);
       if(inFlight.current===controller){
@@ -189,9 +195,13 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
             <input value={email} type="email" name="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} onChange={e=>{setEmail(e.target.value);setError("")}}/>
           </label>
           <label aria-hidden="true" className="trap">Leave this blank<input name="fax" autoComplete="off" tabIndex={-1}/></label>
-          {error&&<p className="form-error" role="alert">{error}</p>}
+          {error&&<p className="form-error" role="alert">{error}{" "}
+            <a href={`mailto:${salesEmail}?subject=Ghostmade%20project%20brief&body=${encodeURIComponent(briefText(briefFields(draft)))}`}>
+              Open your email app to send the brief to {salesEmail}
+            </a>
+          </p>}
           <button type="submit" className="button orange">
-            {pending?<><LoaderCircle className="spinner" size={21} aria-hidden="true"/>Saving brief…</>:<>{free?"Request my preview":"Send my brief"}<Send size={18} aria-hidden="true"/></>}
+            {pending?<><LoaderCircle className="spinner" size={21} aria-hidden="true"/>Sending brief…</>:<>{free?"Request my preview":"Send my brief"}<Send size={18} aria-hidden="true"/></>}
           </button>
           <p className="privacy-line">We’ll use these details only to discuss your project.</p>
         </fieldset>
@@ -203,7 +213,7 @@ export function Privacy({close}:{close:()=>void}) {
   return <Modal label="Privacy" close={close} className="privacy-modal">
     <h2>Privacy</h2>
     <p>When you send a brief, we store your email, project details, selected plan, any design references and the time of your request. We use them to discuss your project. Please leave passwords and sensitive information out of your message.</p>
-    <p>Only the studio can read submitted briefs through the hosting account. To ask us to update or delete a brief, reply to our email or send a request through the same form with your reference.</p>
+    <p>Briefs go to the studio’s sales inbox. We use Resend for email delivery and may keep a copy in our project database. To update or delete a brief, email <a href={"mailto:"+salesEmail}>{salesEmail}</a> with your reference.</p>
     <p>Your theme and pet preferences stay in this browser. Saved effects stay for this tab’s session. The concept demos and print maker work on your device and don’t place orders or make real bookings.</p>
     <button className="button ink" onClick={close}>Got it</button>
   </Modal>

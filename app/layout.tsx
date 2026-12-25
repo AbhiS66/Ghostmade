@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./studio/artboard.css";
 import "./studio/work.css";
@@ -12,17 +13,16 @@ import "./studio/concepts.css";
 import "./studio/press.css";
 import "./studio/ram.css";
 
-const title="Ghostmade – Websites for ₹999";
-const description="A custom 1–4 page website for ₹999. See your preview first and pay only if you like it. Explore small dashboards and custom software from Ghostmade.";
-const shareImage="https://ghostmade-studio.well-coot-3307.chatgpt.site/images/share.jpg";
-
 export const metadata: Metadata = {
-  title, description, icons: { icon: "/favicon.svg" },
-  openGraph: {
-    title, description, type:"website", siteName:"Ghostmade", locale:"en_IN",
-    images:[{url:shareImage,width:1200,height:630,alt:"Ghostmade. Websites for ₹999. See it first and pay only if you love it."}],
+  metadataBase: new URL(siteUrl),
+  title: "Ghostmade",
+  icons: {
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/icon-180.png", sizes: "180x180" },
   },
-  twitter:{card:"summary_large_image",title,description,images:[shareImage]},
+  robots: process.env.VERCEL_ENV === "preview"
+    ? { index: false, follow: false }
+    : { googleBot: { "max-image-preview": "large" } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

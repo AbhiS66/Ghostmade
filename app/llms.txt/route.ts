@@ -1,0 +1,34 @@
+import { salesEmail, siteUrl } from "@/lib/site";
+import { services } from "../services/content";
+import { projects } from "../portfolio/projects";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const links = services.map(s => `- [${s.heading}](${siteUrl}${s.path}): ${s.description}`);
+  const content = `# Ghostmade
+
+> Ghostmade is an independent web design and development studio. Prices are in Indian rupees (INR).
+
+The free private preview applies to the ₹999 website only. Pay if you approve the preview. Connecting an existing domain is free. New domain fees and premium interactive effects are separate.
+
+## Services
+
+${links.join("\n")}
+
+## Studio
+
+- [Ghostmade](${siteUrl}/): Explore the studio and start a project.
+- [Client portfolio](${siteUrl}/portfolio): Live business websites for ${projects.map(project => project.name).join(", ")}.
+- [Compare prices](${siteUrl}/#pricing): Package scope and exclusions.
+- [Interactive website concepts](${siteUrl}/#work): Sample designs. The demos do not take live orders or bookings.
+- [Playground](${siteUrl}/#playground): Optional effects you can add to a brief for a separate quote.
+- [Common questions](${siteUrl}/#faq): Preview, domain, hosting and billing details.
+- [Project enquiries](${siteUrl}/#contact): Send a project brief or email ${salesEmail}.
+
+## Optional
+
+- [Full service details and client work](${siteUrl}/llms-full.txt): Plain text with project examples, scope and pricing.
+`;
+  return new Response(content, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

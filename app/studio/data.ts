@@ -6,10 +6,13 @@ export const directions=[
 ] as const;
 export type Direction=typeof directions[number]["id"];
 export const hourlyRate = 1200;
+export const servicePlans = [
+  { id: "website", slug: "website-design", label: "1–4 page website", amount: 999, action: "Get a free preview" },
+  { id: "dashboard", slug: "website-dashboard", label: "Site + dashboard", amount: 4999, action: "Plan my dashboard" },
+  { id: "custom", slug: "custom-software", label: "Custom system", amount: hourlyRate, action: "Get an estimate" },
+] as const;
 export const plans = [
-  { id: "website", label: "1–4 page website", price: "₹999", action: "Get a free preview" },
-  { id: "dashboard", label: "Site + dashboard", price: "₹4,999", action: "Plan my dashboard" },
-  { id: "custom", label: "Custom system", price: rupees(hourlyRate), action: "Get an estimate" },
+  ...servicePlans.map(plan => ({ ...plan, price: rupees(plan.amount) })),
   { id: "unsure", label: "Help me decide", price: "", action: "Start a project" },
 ] as const;
 export type Plan = typeof plans[number]["id"];
@@ -26,8 +29,8 @@ export type Example = Concept["id"];
 
 export const effects = [
   { id:"particles", title:"Particle portrait", short:"Particles", note:"Stir the dots, or type a word to turn the ghost into a tiny billboard." },
-  { id:"explode", title:"Exploded view", short:"Layers", note:"Turn one object into a guided tour. Pull the camera apart, piece by piece." },
-  { id:"compare", title:"Before & after", short:"Reveal", note:"Slide across a redesign. Handy for makeovers, renovations and dramatic haircuts." },
+  { id:"explode", title:"Exploded view", short:"Layers", note:"Drag to pull the camera apart. Tap a label to inspect the part up close." },
+  { id:"compare", title:"Sketch to colour", short:"Reveal", note:"Slide across the mountains to turn a pencil sketch into a full-colour travel site." },
   { id:"type", title:"Gravity type", short:"Gravity", note:"Grab a letter, toss it around or flip gravity. Yes, the letters are insured." },
   { id:"paint", title:"Colour sweep", short:"Colour", note:"Switch finishes with a splash. Your customer can try them all without losing their place." },
   { id:"torch", title:"Spotlight reveal", short:"Spotlight", note:"Find three ghosts hidden in the hills. Move the beam, then tap each one." },

@@ -2,7 +2,7 @@ import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-// The exploded view uses four independent assemblies, all sharing one optical axis.
+// The five assemblies travel along the same optical axis.
 export function constructCamera(renderer:T.WebGLRenderer) {
   const world=new T.Scene();
   const room=new RoomEnvironment();
@@ -21,9 +21,11 @@ export function constructCamera(renderer:T.WebGLRenderer) {
   const root=new T.Group();
   const body=new T.Group();
   const sensor=new T.Group();
+  const iris=new T.Group();
   const barrel=new T.Group();
   const lens=new T.Group();
-  root.add(body,sensor,barrel,lens);
+  const parts=[body,sensor,iris,barrel,lens];
+  root.add(...parts);
   world.add(root);
 
   const textures:T.Texture[]=[];
@@ -57,7 +59,7 @@ export function constructCamera(renderer:T.WebGLRenderer) {
   const chrome=new T.MeshStandardMaterial({color:0xf8f8f7,metalness:1,roughness:.17});
   const coal=new T.MeshStandardMaterial({color:0x1f2024,roughness:.32,metalness:.54});
   const leather=new T.MeshStandardMaterial({color:0x212225,bumpMap:pebble,bumpScale:.36,roughness:.78});
-  const ribbed=new T.MeshStandardMaterial({color:0x27262a,bumpMap:knurl,bumpScale:1.2,roughness:.43,metalness:.65});
+  const ribbed=new T.MeshStandardMaterial({color:0x29292d,bumpMap:knurl,bumpScale:.55,roughness:.43,metalness:.65});
   const grooves=new T.MeshStandardMaterial({color:0xbfbfc2,bumpMap:knurl,bumpScale:1,roughness:.32,metalness:.9});
   const ink=new T.MeshStandardMaterial({color:0x0c0c0d,roughness:.56});
   const orange=new T.MeshStandardMaterial({color:0xff3c03,roughness:.37});
@@ -146,12 +148,81 @@ export function constructCamera(renderer:T.WebGLRenderer) {
   });
   object(sensor,new T.PlaneGeometry(1.12,.736),new T.MeshBasicMaterial({map:chip}),0,0,.162);
   for(let n=0;n<8;n++)block(sensor,gold,.063,.073,.018,.005,-.38+n*.11,-.51,.099);
+  for (const x of [-.68,.68]) for (const y of [-.485,.485]) {
+    cylinder(sensor,chrome,.034,.014,.097,x,y);
+    block(sensor,ink,.05,.009,.003,0,x,y,.105).rotation.z=.8;
+  }
+  // A hollow machined mount and nine overlapping diaphragm blades.
+  const collar=new T.Shape();
+  collar.absarc(0,0,.81,0,Math.PI*2,false);
+  const hole=new T.Path();
+  hole.absarc(0,0,.61,0,Math.PI*2,true);
+  collar.holes.push(hole);
+  object(iris,new T.ExtrudeGeometry(collar,{depth:.11,bevelSegments:2,bevelSize:.012,bevelThickness:.012,curveSegments:48}),steel,0,0,-.055);
+  torus(iris,gold,.76,.024,.066);
+  torus(iris,ink,.615,.032,.065);
+  // Shared fan segments keep the blade tips inside the mount at every aperture.
+  const leaf=new T.BufferGeometry();
+  const edges=new T.BufferAttribute(new Float32Array(12),3);
+  leaf.setAttribute("position",edges);
+  leaf.setIndex([0,1,2,0,2,3]);
+  const graphite=new T.MeshStandardMaterial({color:0x444955,metalness:.68,roughness:.46,side:T.DoubleSide});
+  const bladeSeam=new T.BufferGeometry();
+  const seamPoints=new T.BufferAttribute(new Float32Array(9),3);
+  bladeSeam.setAttribute("position",seamPoints);
+  const bevel=new T.LineBasicMaterial({color:0x10141b});
+  const angle=Math.PI*2/9;
+  for(let n=0;n<9;n++){
+    const pivot=new T.Group();
+    pivot.rotation.z=n*angle;
+    iris.add(pivot);
+    cylinder(pivot,coal,.031,.025,.07,0,.687);
+    object(pivot,leaf,graphite,0,0,0);
+    const line=new T.Line(bladeSeam,bevel);
+    line.position.z=.003;
+    pivot.add(line);
+  }
+  const setPoint=(i:number,r:number,a:number)=>edges.setXYZ(i,r*Math.cos(a),r*Math.sin(a),0);
+  setPoint(0,.664,0);
+  setPoint(1,.664,angle);
+  let previousRadius=0;
+  function aperture(radius:number){
+    if(previousRadius===radius)return;
+    previousRadius=radius;
+    const twist=1.12-radius;
+    setPoint(2,radius,angle+twist);
+    setPoint(3,radius,twist);
+    edges.needsUpdate=true;
+    leaf.computeVertexNormals();
+    seamPoints.copyAt(0,edges,0);
+    seamPoints.copyAt(1,edges,3);
+    seamPoints.copyAt(2,edges,2);
+    seamPoints.needsUpdate=true;
+  }
+  const trace=new T.LineDashedMaterial({color:0xffc17b,dashSize:.078,gapSize:.07,transparent:true,opacity:.9});
+  const axis=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3(0,0,1)]),trace);
+  axis.computeLineDistances();
+  root.add(axis);
+
   // Focusing barrel with knurled rings.
   cylinder(barrel,steel,.90,.30,.13);
   cylinder(barrel,coal,.955,.19,.28);
   cylinder(barrel,orange,.956,.051,.36);
   cylinder(barrel,ink,1.02,.70,.70);
   cylinder(barrel,ribbed,1.041,.49,.70);
+  const ridges=new T.InstancedMesh(new T.BoxGeometry(.026,.03,.435),coal,96);
+  const ridge=new T.Object3D();
+  for(let n=0;n<ridges.count;n++){
+    const a=n*Math.PI*2/ridges.count;
+    ridge.rotation.z=a;
+    ridge.position.set(-1.043*Math.sin(a),1.043*Math.cos(a),.70);
+    ridge.updateMatrix();
+    ridges.setMatrixAt(n,ridge.matrix);
+  }
+  barrel.add(ridges);
+  torus(barrel,orange,1.011,.034,.39);
+  torus(barrel,chrome,1.011,.012,.445);
+  torus(barrel,coal,1.014,.016,.948);
   torus(barrel,chrome,1.01,.017,1.003);
   cylinder(barrel,coal,.997,.08,1.064);
   cylinder(barrel,ink,.895,.035,1.10);
@@ -184,18 +255,41 @@ export function constructCamera(renderer:T.WebGLRenderer) {
   });
   object(lens,new T.PlaneGeometry(1.222,1.222),new T.MeshBasicMaterial({map:sheen,transparent:true}),0,0,.564);
 
-  function pose(open:number,turn:number){
-    const yaw=.59+open*.39+turn;
-    root.rotation.set(.35+.1*open,yaw,-.035,"ZXY");
-    root.position.set(.15-open*2.05,.1+open*.45,0);
-    sensor.position.z=.455+1.75*open;
-    barrel.position.z=.686+2.97*open;
-    lens.position.z=1.806+3.96*open;
-    lens.rotation.z=.21*open;
-    barrel.rotation.z=-.15*open;
+  const offsets=[new T.Vector3(-.28,.2,0), new T.Vector3(), new T.Vector3(), new T.Vector3(0,0,.56), new T.Vector3(0,0,.22)];
+  function pose(open:number,turn:number,focus:number,pitch:number){
+    const detail=focus>=0;
+    parts.forEach((part,i)=>{part.visible=!detail||focus===i});
+    const travel=(delay:number)=>{
+      const t=T.MathUtils.clamp((open-delay)/(1-delay),0,1);
+      return t*t*(3-2*t);
+    };
+    const spread=travel(0);
+    const yaw=(detail ? .32 : .56+spread*.44)+turn;
+    root.rotation.set((detail ? .19 : .31+spread*.076)+pitch,yaw,-.035,"ZXY");
+    sensor.position.z=.455+2.02*travel(.20);
+    iris.position.z=.645+3.29*travel(.13);
+    barrel.position.z=.71+4.39*travel(.07);
+    lens.position.z=1.83+5.88*spread;
+    lens.rotation.z=.63*spread;
+    barrel.rotation.z=-.34*spread;
+    aperture(.47-.25*spread+(focus===2 ? .13*Math.sin(turn*2) : 0));
+    axis.visible=!detail&&open>.15;
+    if(axis.visible){
+      trace.scale=axis.scale.z=lens.position.z;
+    }
+    if(detail){
+      root.position.copy(offsets[focus]).add(parts[focus].position).applyQuaternion(root.quaternion).negate();
+    }else{
+      root.position.set(.12-2.83*spread,.1+.61*spread,0);
+    }
     root.updateMatrixWorld(true);
   }
   function dispose(){
+    axis.geometry.dispose();
+    trace.dispose();
+    bevel.dispose();
+    bladeSeam.dispose();
+    ridges.dispose();
     world.traverse(o=>{
       if(o instanceof T.Mesh){
         o.geometry.dispose();
@@ -206,5 +300,5 @@ export function constructCamera(renderer:T.WebGLRenderer) {
     textures.forEach(t=>t.dispose());
     world.clear();
   }
-  return {world,pose,dispose,parts:[body,sensor,barrel,lens]};
+  return {world,pose,dispose,parts};
 }

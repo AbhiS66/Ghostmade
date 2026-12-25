@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, Plus, Globe, Eye, MessageCircle } from "lucide-react";
-import { plans, type StartBrief, type Example } from "./data";
+import { ArrowUpRight, Check, Plus, Globe, Eye, MessageCircle } from "lucide-react";
+import { rupees, servicePlans, type StartBrief, type Example } from "./data";
+import { salesEmail } from "@/lib/site";
 import { Ghost, Logo, Rays, Spark } from "./marks";
 import {RamPet} from "./RamPet";
 
@@ -54,12 +55,12 @@ export function Pricing({start,preview}:{start:StartBrief,preview:(id:Example)=>
     </div>
     <div className="price-cards">
       {packages.map(({blurb,points,demo},i)=>{
-        const plan=plans[i];
+        const plan=servicePlans[i];
         return <article className={"offer "+plan.id} key={plan.id}>
           <div>
             <PlanDrawing index={i}/>
-            <h3>{plan.label}</h3>
-            <div className="amount">{plan.price}{i===2 && <span> / hour</span>}</div>
+            <h3><a href={"/services/"+plan.slug}>{plan.label} <ArrowUpRight aria-hidden="true" size={20}/></a></h3>
+            <div className="amount">{rupees(plan.amount)}{i===2 && <span> / hour</span>}</div>
             <p>{blurb} <button className="demo-link" onClick={()=>i===2?start("custom"):preview(i===0?"croissant":"ridge")}>{demo}</button></p>
           </div>
           <ul>{points.map(point=><li key={point}><Check size={18} aria-hidden="true" strokeWidth={2.8}/>{point}</li>)}</ul>
@@ -105,7 +106,7 @@ export function FAQ({start}:{start:StartBrief}) {
 
 export function Footer({start,privacy}:{start:StartBrief,privacy:()=>void}) {
   const figure = useRef<HTMLDivElement>(null);
-  return <footer className="footer" onPointerMove={e=>{
+  return <footer id="contact" className="footer" onPointerMove={e=>{
     if(!figure.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = figure.current.getBoundingClientRect();
     const x=e.clientX-(r.x+r.width*.5), y=e.clientY-(r.y+r.height*.5);
@@ -118,7 +119,10 @@ export function Footer({start,privacy}:{start:StartBrief,privacy:()=>void}) {
         <div>
           <h2 className="section-title">Got an idea?</h2>
           <p>Tell us the messy version. We speak messy.</p>
-          <button className="button dark" onClick={()=>start()}>Start a project <MessageCircle size={21} aria-hidden="true"/></button>
+          <div className="footer-actions">
+            <button className="button dark" onClick={()=>start()}>Start a project <MessageCircle size={21} aria-hidden="true"/></button>
+            <a className="text-link" href={"mailto:"+salesEmail}>{salesEmail}</a>
+          </div>
         </div>
         <div className="footer-art" aria-hidden="true" ref={figure}>
           <Spark className="footer-spark"/><Spark className="footer-spark2"/>
