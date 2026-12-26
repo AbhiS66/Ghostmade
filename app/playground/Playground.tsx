@@ -32,14 +32,13 @@ function Simulation({id}:{id:keyof typeof fetchDemos}) {
   const [attempt,setAttempt]=useState(0);
   useEffect(()=>{
     let active = true;
-    setFailed(false);
     fetchDemos[id]().then(d=>{if(active)setDemo(()=>d.default)}).catch(()=>{if(active)setFailed(true)});
     return ()=>{active=false};
   },[id,attempt]);
   if(Demo)return <Demo/>;
   return <div className="loading-scene" role="status">
     <Ghost/>
-    {failed?<><span>Couldn’t load this effect.</span><button className="stage-action" onClick={()=>setAttempt(prev=>prev+1)}>Try again</button></>:"Loading the demo…"}
+    {failed?<><span>Couldn’t load this effect.</span><button className="stage-action" onClick={()=>{setFailed(false);setAttempt(prev=>prev+1)}}>Try again</button></>:"Loading the demo…"}
   </div>
 }
 function Dots(){

@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit --pretty false",
     "test": "node --test tests/landscape.test.mjs",
+    "test:seo": "node --test tests/seo.test.mjs",
     "test:api": "node --test tests/briefs.test.mjs"
   },
   "dependencies": {

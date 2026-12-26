@@ -125,7 +125,7 @@ export function Press() {
         <div className="tray">
           <div className="paper" style={{"--feed":(sample?1:amount/height)*100+"%"} as CSSProperties}>
             <div className="sheet">
-              <img ref={preview} src={"/press/sample-"+hue+".webp"} decoding="async" fetchPriority="low" alt="" width={432} height={768} hidden={!sample}/>
+              <img ref={preview} src={"/press/sample-"+hue+".webp"} loading="lazy" decoding="async" fetchPriority="low" alt="" width={432} height={768} hidden={!sample}/>
               <canvas ref={canvas} width="1" height="1" hidden={sample}/>
             </div>
             <div className="stamp">{colours[hue]}<i>Ghostmade</i></div>

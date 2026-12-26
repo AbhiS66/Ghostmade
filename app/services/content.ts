@@ -12,8 +12,8 @@ type ServiceCopy = {
 
 const copy: Record<typeof servicePlans[number]["id"], ServiceCopy> = {
   website: {
-    title: "Small Business Website Design for ₹999",
-    heading: "Small business websites",
+    title: "Custom 1–4 Page Website Design for ₹999",
+    heading: "Custom 1–4 page websites",
     description: "Get a custom 1–4 page website for ₹999. See a private preview before paying, with mobile layouts, maps and WhatsApp links included.",
     intro: "Give customers one place to see your work, find your shop and get in touch. Preview the whole site before you decide to pay.",
     demo: "croissant",

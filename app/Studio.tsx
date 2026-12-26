@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Playground } from "./playground/Playground";
 import { Press } from "./studio/Press";
 import { Header, Hero } from "./studio/Hero";
@@ -8,7 +8,7 @@ import { Pricing, FAQ, Footer } from "./studio/Sections";
 import { Privacy } from "./studio/Modal";
 import { useProject } from "./studio/useProject";
 
-export default function Studio() {
+export default function Studio({ children }: { children: ReactNode }) {
   const [privacy,setPrivacy]=useState(false);
   const { start, setStyle, setPreview, toggle, extras, dialogs } = useProject();
   return <>
@@ -19,6 +19,7 @@ export default function Studio() {
       <Hero start={start} like={setStyle}/>
       <Work preview={setPreview}/>
       <Pricing start={start} preview={setPreview}/>
+      {children}
       <Playground start={start} toggle={toggle} extras={extras}/>
       <Press/>
       <FAQ start={start}/>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type MouseEvent } from "react";
 import { Eye, Gamepad2, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
 import { Logo, Rays, Spark } from "./marks";
 import {GhostPhoto} from "./GhostPhoto";
@@ -8,18 +8,22 @@ import {Artboard} from "./Artboard";
 import type {Direction} from "./data";
 import type { StartBrief } from "./data";
 
-const links = [["portfolio","Portfolio"],["pricing","Pricing"],["playground","Playground"],["faq","FAQ"]];
+const links = [["portfolio","Portfolio"],["pricing","Pricing"],["businesses","Industries"],["playground","Playground"],["faq","FAQ"]];
+
+function observeTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
 export function ThemeSwitch() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => { setDark(document.documentElement.dataset.theme === "night") }, []);
+  const dark = useSyncExternalStore(observeTheme, () => document.documentElement.dataset.theme === "night", () => false);
 
   function switchTheme(event: MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const night = root.dataset.theme !== "night";
     const swap = () => {
       root.dataset.theme = night ? "night" : "day";
-      setDark(night);
       try {localStorage.setItem("ghostmade-theme", root.dataset.theme)} catch {}
     };
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {

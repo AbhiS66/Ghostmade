@@ -1,6 +1,7 @@
 import { salesEmail, siteUrl } from "@/lib/site";
 import { services } from "../services/content";
 import { projects } from "../portfolio/projects";
+import { guides } from "../guides/content";
 
 export const dynamic = "force-static";
 
@@ -15,6 +16,10 @@ The free private preview applies to the ₹999 website only. Pay if you approve 
 ## Services
 
 ${links.join("\n")}
+
+## Website planning guides
+
+${guides.map(g => `- [${g.headline.join(" ")}](${siteUrl}${g.path}): ${g.description}`).join("\n")}
 
 ## Studio
 

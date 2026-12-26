@@ -1,0 +1,71 @@
+.guide-index {
+  margin-block: clamp(5rem,8vw,8rem);
+  text-align: center;
+  container-type: inline-size;
+}
+.guide-index h2 { margin-bottom: .75em }
+.guide-index h2 span { color: var(--orange) }
+.guide-index nav {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: clamp(1rem,2.5cqw,2rem) 2cqw;
+}
+.guide-index a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  padding: .55em .95em .55em .64em;
+  font-size: clamp(1rem,2.16cqw,1.68rem);
+  font-weight: 720;
+  letter-spacing: -.035em;
+  color: #171914;
+  background: var(--sticker);
+  border-radius: 3em;
+  transform: rotate(var(--angle));
+  transition: transform .42s var(--spring),box-shadow .4s;
+}
+.guide-index [data-business="physio"] { --sticker: #d6f679; --angle: -3deg }
+.guide-index [data-business="doctors"] { --sticker: #b8ddff; --angle: 2deg }
+.guide-index [data-business="dentists"] { --sticker: #dfceff; --angle: -2deg }
+.guide-index [data-business="restaurants"] { --sticker: #ffb495; --angle: 2.5deg }
+.guide-index [data-business="salons"] { --sticker: #ffcadb; --angle: -2deg }
+.guide-index [data-business="business"] { --sticker: #ffdc79; --angle: 2deg }
+.guide-index img {
+  width: 2.65em;
+  height: 2.65em;
+  object-fit: contain;
+  filter: drop-shadow(0 .1em .1em #3726112e);
+  transform: rotate(calc(-2 * var(--angle)));
+  transition: transform .5s var(--spring);
+}
+.guide-index [data-business="salons"] img { border-radius: 50% }
+.guide-index a svg { width: 1.05em; height: auto; flex-shrink: 0; transition: transform .38s var(--ease) }
+.guide-index [data-business="budget"] {
+  grid-column: 1/-1;
+  justify-self: center;
+  padding: .65em 0;
+  margin-top: .5em;
+  font-size: clamp(1rem,1.75cqw,1.2rem);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1px;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .guide-index a:has(img):is(:hover,:focus-visible) { z-index:1; transform: translateY(-.2em) scale(1.04); box-shadow: 0 .75em 1em -.6em #2d180f42 }
+  .guide-index a:is(:hover,:focus-visible) img { transform: scale(1.56) rotate(calc(7 * var(--angle))) }
+  .guide-index a:hover svg:last-child { transform: translate(.11em,-.13em) }
+}
+@container (max-width: 49rem) {
+  .guide-index nav { grid-template-columns: 1fr 1fr; gap: 1rem 3cqw }
+  .guide-index a { font-size: clamp(1rem,3.3cqw,1.4rem) }
+}
+@container (max-width: 31rem) {
+  .guide-index nav { grid-template-columns: min(100%,22rem); justify-content: center; gap: .88rem }
+  .guide-index a { font-size: 1.2rem; justify-content: start; gap: .6em; padding-block: .38em }
+  .guide-index img { width: 2.45em; height: 2.45em }
+  .guide-index a svg:last-child { margin-left: auto }
+  .guide-index h2 { font-size: clamp(2.25rem,11.8cqw,3.25rem) }
+}

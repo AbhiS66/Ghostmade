@@ -109,15 +109,19 @@
  .showroom .spark-a{left:-3%}
 }
 @media(max-width:740px){
- .poster-wrap{width:min(90%,29rem);aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding-block:1.85rem 3rem}
- .lockup{position:relative;left:auto;top:auto;width:100%;font-size:25cqw;height:45cqw;line-height:.88}
+ .poster-wrap{
+   width:min(90%,29rem);aspect-ratio:auto;padding-block:1.85rem 3rem;
+   display:grid;grid-template-columns:61% 39%;align-items:center;justify-items:center
+ }
+ .lockup{grid-area:1/1/2/-1;position:relative;left:auto;top:auto;width:100%;font-size:25cqw;height:45cqw;line-height:.88}
  .letter-run{flex-direction:column;gap:.035em;align-items:center}
- .showroom .mascot{position:relative;inset:auto;width:68%;margin:-2.4cqw 0 0 -18%}
+ .showroom .mascot{grid-area:2/1;position:relative;inset:auto;width:97%;margin:2.5cqw 0 0}
+ .showroom .ghost-bubble{right:1%;top:6%;max-width:96%;font-size:clamp(.85rem,4cqw,1.05rem);padding:.7em 1em}
  .showroom .mascot .annotation{display:none}
  .showroom .mascot .spark-b{display:none}
  .showroom .mascot .ghost-rays{width:12%;top:13%;left:0}
- .showroom .mascot .spark-a{left:-10%;top:46%}
- .look-controls{--unit:2.28cqw;top:calc(1.85rem + 90cqw);right:-.4%;translate:0 -50%;transform:rotate(8deg)}
+ .showroom .mascot .spark-a{left:-6%;top:46%}
+ .look-controls{grid-area:2/2;--unit:2.28cqw;position:relative;inset:auto;translate:none;margin-block:13cqw 1cqw;transform:rotate(7deg)}
  .style-rack{display:grid;grid-template-columns:repeat(2,1fr);gap:.78em;padding:.91em .67em .7em}
  .style-rack button{width:5.5em;height:5.18em}
  .tuning{margin:0 .33em .97em;gap:.56em}
@@ -127,9 +131,9 @@
  .style-rack button>span:before{font-size:2.88em}
  .try-font{right:15%;bottom:calc(100% + 1em);font-size:2.36em;transform:rotate(-15deg)}
  .try-font svg{width:1.6em;top:104%;right:18%;transform:rotateY(180deg)}
- .showroom .hero-copy{position:relative;inset:auto;translate:none;width:100%;margin-top:8cqw}
+ .showroom .hero-copy{grid-area:3/1/4/-1;position:relative;inset:auto;translate:none;width:100%;margin-top:6.75cqw}
  .showroom .hero-copy p{font-size:clamp(1.035rem,5.17cqw,1.31rem);line-height:1.42}
- .showroom .hero-buttons{margin-top:1.26rem;gap:1.35rem}
+ .showroom .hero-buttons{margin-top:1.26rem;flex-wrap:wrap;gap:.75rem min(5cqw,1.35rem)}
  .showroom .hero-buttons .button{padding-inline:1.24em;min-height:3.35rem}
 }
 @media(max-width:366px){
@@ -205,7 +209,7 @@
 .pixel-clouds,.sky-blocks{position:absolute;right:-1%;width:20%;height:12%;top:52%;background:#fff;filter:drop-shadow(0 4px 0 #a390e8);clip-path:polygon(0 55%,20% 55%,20% 22%,40% 22%,40% 0,70% 0,70% 25%,85% 25%,85% 48%,100% 48%,100% 100%,0 100%)}
 .sky-blocks{left:0;top:66%;width:15%;height:9%}
 @media(max-width:740px){
-  .set{top:calc(1.85rem + 42cqw);left:6%;width:70%;height:70cqw}
+  .set{grid-area:2/1;position:relative;inset:auto;width:100%;margin-top:2.5cqw}
   [data-look="volt"] .lockup{font-size:21cqw;line-height:1;left:0}
   [data-look="volt"] .hero-buttons .button{font-size:.94rem}
   [data-look="arcade"] .letter-run{gap:3cqw;filter:drop-shadow(0 1.3cqw 0 #9483fa)}
@@ -216,10 +220,11 @@
   .garden-arch{outline-offset:1.2cqw}
 }
 .ghost-shell{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero-ghost[data-loading="initial"]+.ghost-shell,.hero-ghost[data-loading="waiting"]+.ghost-shell{
+.ghost-portrait{display:contents}
+.ghost-portrait:has([data-loading="initial"],[data-loading="waiting"])+.ghost-shell{
  mask-image:linear-gradient(105deg,#000c 38%,#0004 50%,#000c 62%);mask-size:260% 100%;animation:ghost-wait 1.28s linear infinite;
 }
 .hero-ghost[data-loading="waiting"],.hero-ghost[data-loading="offline"]{opacity:0}
 .hero-ghost[data-loading="reveal"]{mask-image:linear-gradient(105deg,#000 calc(var(--arrival,-14%) - 8%),transparent var(--arrival,-14%))}
-.hero-ghost[data-loading="reveal"]+.ghost-shell{mask-image:linear-gradient(105deg,transparent var(--arrival,-14%),#000c calc(var(--arrival,-14%) + 9%))}
+.ghost-portrait:has([data-loading="reveal"])+.ghost-shell{mask-image:linear-gradient(105deg,transparent var(--arrival,-14%),#000c calc(var(--arrival,-14%) + 9%))}
 @keyframes ghost-wait{from{mask-position:100% 0}to{mask-position:0 0}}

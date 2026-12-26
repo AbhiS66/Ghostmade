@@ -3,15 +3,8 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./studio/artboard.css";
 import "./studio/work.css";
-import "./studio/sections.css";
-import "./playground/playground.css";
-import "./playground/scenes.css";
-import "./playground/handoff.css";
-import "./playground/lens.css";
 import "./studio/modal.css";
 import "./studio/concepts.css";
-import "./studio/press.css";
-import "./studio/ram.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

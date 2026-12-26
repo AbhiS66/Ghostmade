@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent } from "react";
 import { X } from "lucide-react";
 import { ByteDrawing } from "./ByteDrawing";
 
@@ -48,7 +48,8 @@ function roomAbove(){
 // Only reserve the small corner when it's clear. Leave the CTA, examples,
 // gallery navigation and the print notification usable at every scroll offset.
 const keepClear=[
- ".site-header .logo", ".header-tools", ".hero-buttons", ".style-deck", ".work-controls", ".offer .button",
+ ".site-header .logo", ".header-tools", ".showroom .hero-copy", ".lockup", ".look-controls", ".showroom .mascot",
+ ".work-controls", ".offer .button", ".guide-index", ".play-intro",
  ".demo-link", ".domain-note", ".keypad", ".deck-actions", ".monitor", ".press-controls",
  ".questions button", ".faq .text-link", ".footer-cta .button",
 ].join(",");
@@ -196,6 +197,9 @@ function Byte({corner,change,farewell,close,keyboard}:{keyboard:boolean;corner:C
      after(630,finish);
    })
  }
+ const snack=useEffectEvent(()=>{
+   if(!grip.current&&!document.hidden&&!document.querySelector("dialog[open], .ready-note, .main-nav.open"))feed(false);
+ });
  useEffect(()=>{
    if(farewell){
      tasks.current.forEach(t=>window.clearTimeout(t));
@@ -203,9 +207,6 @@ function Byte({corner,change,farewell,close,keyboard}:{keyboard:boolean;corner:C
      return;
    }
    if(parked||reduced||meal!=="rest")return;
-   const snack=()=>{
-     if(!grip.current&&!document.hidden&&!document.querySelector("dialog[open], .ready-note, .main-nav.open"))feed(false);
-   };
    const first=window.setTimeout(snack,bites===0?3200:7000);
    const again=window.setInterval(snack,9800);
    return ()=>{window.clearInterval(again);window.clearTimeout(first)}
@@ -272,7 +273,8 @@ function Byte({corner,change,farewell,close,keyboard}:{keyboard:boolean;corner:C
         <ByteDrawing bites={bites}/>
       </button>
       <span className="sr-only" id="byte-hint">Tap for a bite. Drag or use the arrow keys to switch corners. Escape hides Byte.</span>
-      <button type="button" className="byte-hide" aria-label="Hide Byte" aria-description="You can bring Byte back in the footer." disabled={!!farewell} onClick={close}><X size={15} strokeWidth={2.6} aria-hidden="true"/></button>
+      <button type="button" className="byte-hide" aria-label="Hide Byte" aria-describedby="byte-restore" disabled={!!farewell} onClick={close}><X size={15} strokeWidth={2.6} aria-hidden="true"/></button>
+      <span id="byte-restore" className="sr-only">You can bring Byte back in the footer.</span>
       {farewell&&<span className="byte-blessing" aria-hidden="true"/>}
       <span className="byte-note" aria-live="polite">{line&&<span key={line}>{line}</span>}</span>
     </div>
@@ -283,13 +285,11 @@ export function RamPet(){
  const [corner,setCorner]=useState<Corner|null>(null);
  const [farewell,setFarewell]=useState("");
  const [keyboard,setKeyboard]=useState(false);
- const initialized=useRef(false);
 
  useEffect(()=>{
-   if(initialized.current)return;
-   initialized.current=true;
    try{if(localStorage.getItem(key)==="hidden")return}catch{}
-   setCorner(arrive());
+   const frame=requestAnimationFrame(()=>setCorner(arrive()));
+   return ()=>cancelAnimationFrame(frame);
  },[]);
 
  useEffect(()=>{

@@ -1,4 +1,3 @@
-.dark {color:#fffdf7;background:#191917}
 .outline {border:1.5px solid var(--ink);color:var(--ink)}
 .outline:hover {background-color:var(--ink);color:var(--paper)}
 .pricing {margin-block:clamp(6rem,9.8vw,10rem) clamp(6rem,9.25vw,9.5rem)}

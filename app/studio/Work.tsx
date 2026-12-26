@@ -62,10 +62,17 @@ function Photo({site,full,initial,backup}:{site:Concept,full:boolean,initial:str
       image.removeEventListener("error",retry);
     };
   },[src,shape,initial,backup]);
-  return <img ref={photo} src={src} alt={full?site.alt:""} className="sample-image"
-    style={ready?undefined:{backgroundImage:'url("'+(full&&src===initial?backup:shape)+'")'}}
-    data-pending={!ready||undefined} draggable="false" width={width} height={height}
-    loading={full?"eager":"lazy"} decoding="async" fetchPriority={full?"high":"low"}/>;
+  const imageProps = {
+    ref: photo, src, alt: full ? site.alt : "", className: "sample-image", width, height,
+    loading: full ? "eager" : "lazy", decoding: "async", fetchPriority: full ? "high" : "low",
+    draggable: false, "data-pending": !ready || undefined,
+    style: ready ? undefined : { backgroundImage: 'url("' + (full && src === initial ? backup : shape) + '")' },
+  } as const;
+  if (!full && site.id === "croissant") return <picture>
+    {src === initial && <source type="image/avif" media="(max-width: 740px)" srcSet="/images/croissant-mobile.avif"/>}
+    <img {...imageProps} alt="" />
+  </picture>;
+  return <img {...imageProps} alt={imageProps.alt} />;
 }
 
 export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {

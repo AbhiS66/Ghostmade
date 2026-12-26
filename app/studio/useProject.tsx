@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Brief } from "./Modal";
+import { Brief, type BriefDefaults } from "./Modal";
 import { Concepts } from "./Concepts";
 import { effects, type Example, type Plan, type Effect, type StartBrief, type Direction } from "./data";
 
@@ -18,7 +18,7 @@ function savedEffects() {
   return "";
 }
 
-export function useProject(initialPlan: Plan = "unsure") {
+export function useProject(initialPlan: Plan = "unsure", defaults?: BriefDefaults) {
   const [preview,setPreview]=useState<Example|null>(null);
   const [active,setActive]=useState(false);
   const [plan,setPlan]=useState<Plan>(initialPlan);
@@ -42,7 +42,7 @@ export function useProject(initialPlan: Plan = "unsure") {
   };
   const dialogs = <>
     {preview&&<Concepts example={preview} close={()=>setPreview(null)} browse={setPreview} start={start}/>}
-    <Brief stylePick={style} clearStyle={()=>setStyle(null)} open={active} close={()=>setActive(false)} plan={plan} choose={setPlan} example={reference}
+    <Brief defaults={defaults} stylePick={style} clearStyle={()=>setStyle(null)} open={active} close={()=>setActive(false)} plan={plan} choose={setPlan} example={reference}
       extras={extras} toggle={toggle} clearExample={()=>setReference(null)}
       reset={()=>{save([]);setStyle(null);setReference(null);setPlan(initialPlan)}}/>
   </>;

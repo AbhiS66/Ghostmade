@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { GhostPortrait } from "../studio/GhostPhoto";
 import { RotateCcw, WandSparkles } from "lucide-react";
 
 interface Point {
@@ -208,8 +209,7 @@ export function Particles({active:inRange}:{active:boolean}){
   return <div className="particles">
     <div className="cloud-frame">
     <canvas ref={canvas} role="img" aria-label={morphed?"Dots forming "+(text.trim()||"BOO!"):"A moving point cloud of the Ghostmade mascot"}/>
-    {!presented&&<img className="cloud-poster" alt="" width="1080" height="1080" draggable="false"
-      src="/images/ghost.webp" srcSet="/images/ghost-sm.webp 720w, /images/ghost.webp 1080w" sizes="(max-width: 740px) 63vw, (max-width: 1500px) 31vw, 460px"/>}
+    {!presented&&<GhostPortrait className="cloud-poster" loading="lazy"/>}
     </div>
     <form className="particle-tools" onSubmit={e=>{e.preventDefault();morph.current(text.trim()||"BOO!")}}>
       {!morphed&&<input aria-label="Word for the particle portrait" placeholder="Type a word" value={text} onChange={e=>setText(e.target.value)} maxLength={10}/>}

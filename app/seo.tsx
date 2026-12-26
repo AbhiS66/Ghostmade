@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { services, type Service } from "./services/content";
+import type { Guide } from "./guides/content";
 
 export function pageMetadata(path: string, title: string, description: string, image = "/images/share.jpg"): Metadata {
   const url = siteUrl + path;
@@ -46,6 +47,16 @@ export function websiteGraph() {
   ];
 }
 
+function breadcrumbs(url: string, name: string) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: studio.name, item: studio.url },
+      { "@type": "ListItem", position: 2, name, item: url },
+    ],
+  };
+}
+
 export function serviceGraph(service: Service) {
   const url = siteUrl + service.path;
   return [
@@ -55,13 +66,33 @@ export function serviceGraph(service: Service) {
       name: service.heading, description: service.description,
       provider: { "@id": studio["@id"] }, offers: offer(service),
     },
+    breadcrumbs(url, service.heading),
+  ];
+}
+
+export function guideGraph(guide: Guide) {
+  const url = siteUrl + guide.path;
+  const name = guide.headline.join(" ");
+  const website = services.find(service => service.id === "website")!;
+  return [
+    studio,
     {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: studio.name, item: studio.url },
-        { "@type": "ListItem", position: 2, name: service.heading, item: url },
-      ],
+      "@type": "WebPage", "@id": url, url, name, inLanguage: "en-IN",
+      description: guide.description, publisher: { "@id": studio["@id"] },
+      image: siteUrl + "/guides/" + guide.id + ".jpg",
+      mainEntity: guide.id === "budget" ? {
+        "@type": "ItemList", name: "Website design prices",
+        itemListElement: services.map((service, index) => ({
+          "@type": "ListItem", position: index + 1,
+          item: { "@type": "Service", "@id": siteUrl + service.path + "#service", name: service.heading, offers: offer(service) },
+        })),
+      } : {
+        "@type": "Service", name, url, serviceType: "Website design",
+        provider: { "@id": studio["@id"] }, offers: offer(website),
+        audience: { "@type": "BusinessAudience", audienceType: guide.label },
+      },
     },
+    breadcrumbs(url, name),
   ];
 }
 

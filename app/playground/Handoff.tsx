@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { RotateCcw, Shuffle } from "lucide-react";
 import { Ghost, Rays, Spark } from "../studio/marks";
 
@@ -48,8 +48,9 @@ export function Handoff() {
 
   function replay() {
     scrub(0);
-    const start = performance.now();
+    let start = 0;
     function tick(now: number) {
+      if (!start) start = now;
       const t = Math.max(0, Math.min(1, (now - start - 700) / 1900));
       draw(t * t * (3 - 2 * t));
       if (t < 1) frame.current = requestAnimationFrame(tick);
@@ -58,21 +59,19 @@ export function Handoff() {
     frame.current = requestAnimationFrame(tick);
   }
 
+  const onMotionChange = useEffectEvent((matches: boolean) => {
+    setReduced(matches);
+    if (matches && phase === "ready") scrub(1);
+  });
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      setReduced(media.matches);
-      if (media.matches && phase === "ready") scrub(1);
-    };
-    update();
-    if (phase === "loading") scrub(0);
-    if (phase === "ready" && !media.matches) replay();
+    const update = () => onMotionChange(media.matches);
     media.addEventListener("change", update);
     return () => {
       media.removeEventListener("change", update);
       cancelAnimationFrame(frame.current);
     };
-  }, [index, phase]);
+  }, []);
 
   function nextDrop() {
     scrub(0);
@@ -109,7 +108,12 @@ export function Handoff() {
                         onLoad={async (event) => {
                           const img = event.currentTarget;
                           await img.decode?.().catch(() => {});
-                          if (img.isConnected) setPhase("ready");
+                          if (!img.isConnected) return;
+                          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                          setReduced(reduce);
+                          setPhase("ready");
+                          if (reduce) scrub(1);
+                          else replay();
                         }}
                         onError={() => setPhase("error")}
                       />

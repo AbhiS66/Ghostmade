@@ -36,7 +36,10 @@ export function Modal({close,children,label,className="",heading=<Ghost classNam
   </dialog>
 }
 
+export type BriefDefaults = { project?: string, capHours?: number };
+
 type BriefProps = {
+  defaults?: BriefDefaults,
   stylePick:Direction|null, clearStyle:()=>void,open:boolean, close:()=>void,
   plan:Plan, choose:(p:Plan)=>void,
   example:Example|null, clearExample:()=>void, extras:Effect[], toggle:(effect:Effect)=>void, reset:()=>void,
@@ -71,11 +74,14 @@ function RollingTotal({hours}:{hours:number}){
   </strong>
 }
 
-export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clearExample,extras,toggle,reset}:BriefProps) {
-  const [hours,setHours]=useState(5);
-  const [includeCap,setCap]=useState(false);
+export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,example,clearExample,extras,toggle,reset}:BriefProps) {
+  const [editedHours,setHours]=useState<number | null>(null);
+  const [editedCap,setCap]=useState<boolean | null>(null);
+  const hours=editedHours ?? defaults?.capHours ?? 5;
+  const includeCap=editedCap ?? (defaults?.capHours !== undefined);
   const [email,setEmail]=useState("");
-  const [project,setProject]=useState("");
+  const [editedProject,setProject]=useState<string | null>(null);
+  const project=editedProject ?? defaults?.project ?? "";
   const [pending,setPending]=useState(false);
   const [error,setError]=useState("");
   const [receipt,setReceipt]=useState("");
@@ -119,9 +125,9 @@ export function Brief({stylePick,clearStyle,open,close,plan,choose,example,clear
         return;
       }
       setReceipt(attempt.current.id.slice(0,8).toUpperCase());
-      setProject("");
-      setHours(5);
-      setCap(false);
+      setProject(null);
+      setHours(null);
+      setCap(null);
       attempt.current.details="";
       reset();
       requestAnimationFrame(()=>eventRef.current?.focus());

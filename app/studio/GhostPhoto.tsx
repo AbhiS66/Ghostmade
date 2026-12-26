@@ -1,5 +1,15 @@
 "use client";
-import {useLayoutEffect, useRef, useState} from "react";
+import {useLayoutEffect, useRef, useState, type ComponentProps} from "react";
+
+// The hero and the particle poster share a resource at every viewport size.
+export function GhostPortrait(props: ComponentProps<"img">) {
+  return <picture className="ghost-portrait">
+    <source type="image/avif" media="(max-width: 740px)" srcSet="/images/ghost-mobile.avif" />
+    <img width="1080" height="1080" draggable={false} alt="" {...props}
+      src="/images/ghost.webp" srcSet="/images/ghost-sm.webp 720w, /images/ghost.webp 1080w"
+      sizes="(max-width: 740px) min(54vw, 275px), (max-width: 1500px) 31vw, 460px"/>
+  </picture>
+}
 
 // Keep a cached mascot immediately visible. For a slow response, let the
 // shimmer's leading edge become the image mask after the browser has decoded it.
@@ -24,7 +34,7 @@ export function GhostPhoto(){
       const time=performance.now();
       function reveal(now:number){
         const t=Math.max(0,Math.min(1,(now-time)/490));
-        el.parentElement?.style.setProperty("--arrival",(t*(2-t)*128-14)+"%");
+        el.closest<HTMLElement>(".floater")?.style.setProperty("--arrival",(t*(2-t)*128-14)+"%");
         if(t<1)frame=requestAnimationFrame(reveal);
         else if(active)setPhase("done");
       }
@@ -41,8 +51,7 @@ export function GhostPhoto(){
     }
   },[]);
   return <>
-    <img ref={image} className="hero-ghost" data-loading={phase} width="1080" height="1080" draggable={false} alt="" fetchPriority="high"
-      src="/images/ghost.webp" srcSet="/images/ghost-sm.webp 720w, /images/ghost.webp 1080w" sizes="(max-width: 740px) 63vw, (max-width: 1500px) 31vw, 460px"/>
+    <GhostPortrait ref={image} className="hero-ghost" data-loading={phase} fetchPriority="high"/>
     {phase!=="done"&&<svg className="ghost-shell" aria-hidden="true" viewBox="0 0 500 500">
       <path d="M122 248Q115 48 272 48T428 196Q432 278 474 289Q486 337 439 341Q421 401 383 381Q339 451 287 409Q238 453 180 404L119 330Z" fill="#e4dfd5"/>
       <g fill="#ffc4a7" stroke="#ffc4a7">

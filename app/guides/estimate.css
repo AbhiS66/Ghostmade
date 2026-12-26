@@ -1,0 +1,56 @@
+.estimate-desk {
+  color: #221f1d;
+  color-scheme: light;
+  border-radius: 5cqw;
+  background: radial-gradient(#a53c201f 1px, transparent 1px) 0 0 / 1.55cqw 1.55cqw,#ffaf83;
+  padding: 7cqw 6cqw 6cqw;
+  position: relative;
+  isolation: isolate;
+}
+.estimate-machine {
+  padding: 4cqw 5.25cqw 5cqw;
+  border-radius: 5cqw;
+  background: linear-gradient(162deg,#f6f4ec,#d5d3ca);
+  box-shadow: inset 0 .4cqw .7cqw #fff,0 1.25cqw #c3bfb5,0 2.15cqw #979489,0 5cqw 4cqw -1cqw #632b1945;
+}
+.estimate-label { display:flex; align-items:center; font-size: 4.15cqw; line-height: 1; font-weight: 840; letter-spacing: -.055em }
+.estimate-label svg { margin-right: .2em; width: 1.2em; height: 1.2em; --eyes: #faf6e7 }
+.estimate-label i { width: 2cqw; height: 2cqw; background: #44902e; border-radius: 50%; margin-left: auto; box-shadow: 0 0 0 .4cqw #aaa698, inset 0 .5cqw .5cqw #244712, 0 .25cqw .8cqw .42cqw #a9fa6680 }
+.estimate-label:after { content: ""; margin-left: 2.5cqw; width: 12cqw; height: 3cqw; background: repeating-linear-gradient(90deg,#49443f 0 .6cqw,#fff8 .75cqw,transparent .85cqw 1.4cqw) }
+.estimate-keys {
+  display: grid; grid-template-columns: 1fr 1.28fr 1fr; gap: 1.7cqw;
+  background: #918f84; box-shadow: inset 0 .4cqw .95cqw #453d34a0,inset 0 -.2cqw .25cqw #fff;
+  padding: 1.2cqw 1.45cqw 2.65cqw; margin-block: 3.2cqw 4.5cqw; border-radius: 2.4cqw;
+}
+.estimate-keys button {
+  min-width: 0; min-height: max(2.65rem,10cqw); border-radius: 1.65cqw;
+  background: #faf9f5; font-weight: 750; font-size: max(.735rem,3.25cqw); letter-spacing: -.038em;
+  box-shadow: 0 .96cqw #c1bcb4, 0 1.25cqw .4cqw #4f403b;
+  transition: translate .22s var(--spring),box-shadow .2s,background .2s;
+}
+.estimate-keys button:active,.estimate-keys button[aria-pressed=true] { translate: 0 .8cqw; background: #ff703f; box-shadow: inset 0 .6cqw 1cqw -.6cqw #ac3a14,0 .45cqw #ad431d }
+.estimate-slot { height: 2.65cqw; border-radius: 2cqw; background: #221f1d; box-shadow: 0 .4cqw .25cqw #fffa, inset 0 .5cqw .6cqw #150f09 }
+.estimate-output { overflow: hidden; position: relative; margin: -6.35cqw -6cqw -6cqw; padding-bottom: 6cqw; filter: drop-shadow(0 2cqw 1.5cqw #6836203b) }
+.estimate-receipt {
+  margin-inline: auto; width: 71cqw; padding: 5.5cqw 4.2cqw 6cqw;
+  background: linear-gradient(#918b80,#f2ede4 5%,#fffdf3 20%,#f5f3ec 71%,#fcfbf3);
+  mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1.4cqw) no-repeat, conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/2.9cqw 1.55cqw repeat-x;
+  font: 600 max(.76rem,3.12cqw)/1.23 ui-monospace,"Courier New",monospace;
+  letter-spacing: -.045em;
+  animation: receipt-print .52s var(--ease) both;
+}
+.estimate-receipt > strong { display: block; text-align: center; font-size: 1.34em; padding-bottom: 2.4cqw; margin-bottom: 3.5cqw; border-bottom: .28cqw dashed; text-transform: uppercase }
+.estimate-receipt > div,.estimate-receipt label { display:flex; justify-content: space-between; align-items: baseline; margin-top: 2.2cqw; gap: .2em; flex-wrap: wrap }
+.estimate-receipt label { cursor: pointer; margin-bottom: -1cqw }
+.estimate-receipt input { width: 100%; cursor: grab; accent-color: #ac3b12; margin: 0; height: max(1.5rem,4.5cqw) }
+.estimate-receipt input:active { cursor: grabbing }
+.estimate-receipt .estimate-total { border-top: .29cqw dashed; margin-top: 3.2cqw; padding-top: 2.15cqw; align-items: center; text-transform: uppercase }
+.estimate-total b { font: 800 1.8em/1.2 var(--display); letter-spacing: -.05em }
+.estimate-receipt p { margin-top: 2.1cqw; text-align: center; font-size: max(.68rem,2.7cqw); line-height: 1.26; letter-spacing: -.035em }
+.estimate-receipt i { display:block; height: 6cqw; width: 64%; margin: 4cqw auto 0; background: repeating-linear-gradient(90deg,currentColor 0 .4cqw,transparent .4cqw .9cqw,currentColor .9cqw 1.8cqw,transparent 1.8cqw 2.4cqw,currentColor 2.4cqw 2.6cqw,transparent 2.6cqw 2.9cqw) }
+@keyframes receipt-print { from { translate: 0 -65% } }
+@container(max-width: 22rem) {
+  .estimate-machine { padding-inline: 3.4cqw }
+  .estimate-keys { gap: 1.05cqw }
+  .estimate-receipt { width: 75cqw; padding-inline: 3cqw }
+}
