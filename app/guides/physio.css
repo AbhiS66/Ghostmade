@@ -1,0 +1,124 @@
+[data-guide=physio] {
+  --sheet:#0d251d; --print:#fafdf0; --speed:#d1fb44; --run:#eff3e9; --track:#152a21;
+  background-image:url(/guides/grain.svg);
+}
+[data-theme=night] [data-guide=physio] { --sheet:#091713; --run:#132a21; --track:#f4ffed }
+[data-guide=physio] .guide-bar { border-bottom:1px solid #eff3e945 }
+[data-guide=physio] .guide-bar nav a:hover { color:var(--speed) }
+.track-start {
+  position:relative; isolation:isolate; display:grid; align-items:center; grid-template-columns:49% 44%; gap:7%;
+  padding:clamp(2.6rem,4.5vw,5.6rem) var(--edge) clamp(4.75rem,8vw,8rem);
+  background:radial-gradient(ellipse 45% 80% at 85% 65%,#65933255,transparent);
+}
+.track-lanes { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; stroke:#d1fb4452; stroke-width:1.25 }
+.track-lanes .track-streak { stroke:var(--speed); stroke-width:4; stroke-dasharray:.115 1; stroke-dashoffset:-1; animation:relay 2s .4s var(--ease) 2 backwards }
+@keyframes relay { from { stroke-dashoffset:.12 } }
+.track-title { container-type:inline-size }
+.track-mark { display:flex; align-items:center; gap:.65em; text-transform:uppercase; font-size:clamp(.75rem,1.05vw,.96rem); font-weight:740; letter-spacing:.09em }
+.track-mark i { display:block; margin-left:.28em; transform:skew(-23deg); width:2.1em; height:1em; background:repeating-linear-gradient(90deg,currentColor 0 .5em,transparent .5em .8em) }
+.track-title .track-mark { color:var(--speed) }
+.track-title h1,.track-clients h2,.track-plan h2,.track-finish h2 {
+  text-transform:uppercase; font:400 clamp(3rem,6.8vw,6.5rem)/1.02 var(--narrow);
+  transform:skew(-8deg); transform-origin:bottom left; letter-spacing:-.018em;
+}
+.track-title h1 { font-size:27.2cqw; line-height:.99; margin-block:.18em .19em }
+.track-title h1 em { display:block; font-style:normal; color:var(--speed); font-size:.94em; animation:sprint .8s var(--ease) backwards }
+@keyframes sprint { from { translate:-.35em; opacity:0; text-shadow: -.1em 0 #d1fb4460,-.25em 0 #d1fb4430 } }
+.track-title p { font-size:clamp(1.08rem,3.65cqw,1.45rem); line-height:1.43; max-width:36ch; font-weight:480 }
+.track-title > div { display:flex; align-items:center; gap:1rem 1.8rem; margin-block:clamp(1.55rem,5cqw,2.3rem) 1rem; flex-wrap:wrap }
+.track-start-button,.track-title a,.track-clients a:not(.clinic-screen a) {
+  display:inline-flex; align-items:center; gap:.6em; font-weight:740; letter-spacing:-.025em; min-height:2.75rem;
+}
+.track-start-button { font-size:1.07rem; background:var(--speed); color:#0a2314; padding:1em 1.8em 1em 1.45em; border-radius:.35rem; clip-path:polygon(0 0,100% 0,93% 100%,0 100%) }
+.guide-page .track-start-button:focus-visible { clip-path:none }
+.track-start-button:hover { background:#fff }
+.track-title small { color:#dae8d8; font-size:.95rem }
+.track-title a:hover,.track-clients a:hover { text-decoration:underline; text-underline-offset:.2em }
+.track-start .guide-art { transform:rotate(2.4deg); transition:transform .55s var(--ease) }
+.track-start .guide-art:focus-within,.track-start .guide-art:hover { transform:rotate(0deg) }
+.track-start .guide-sample { border:1px solid #fcffcf70; box-shadow:0 1.9rem 4rem -1rem #011910bb }
+.track-start figcaption { font:670 clamp(.93rem,3.2cqw,1.15rem)/1.3 var(--display); letter-spacing:-.02em }
+.track-start figcaption span { color:var(--speed); text-transform:uppercase }
+
+.track-clients,.track-plan,.track-finish { padding:clamp(4.4rem,8vw,8rem) var(--edge) }
+.track-clients { background:url(/guides/grain.svg),var(--run); color:var(--track) }
+.track-clients header { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; column-gap:1em }
+.track-clients h2 span { color:#ef572a }
+.track-clients > p { font-size:clamp(1.1rem,1.68vw,1.55rem); margin-top:.65em }
+.track-gallery { margin-top:clamp(2.1rem,4vw,4rem); display:grid; grid-template-columns: 35% 57%; column-gap:8%; align-items:center }
+.track-roster { align-self:end; border-top:1px solid var(--fine) }
+.track-roster button {
+  display:flex; align-items:center; width:100%; gap:.8em; font-weight:760; font-size:clamp(1.1rem,2.05vw,1.95rem); text-align:left;
+  padding:1em 0; letter-spacing:-.04em; border-bottom:1px solid var(--fine); transition:background .25s,padding .36s var(--ease);
+}
+.track-roster button[aria-pressed=true] { padding-left:.7em; background:var(--speed); color:#122c1c }
+.track-roster button:hover { padding-left:.7em }
+.track-roster span { font:400 .95em var(--narrow); transform:skew(-9deg) }
+.track-report { align-self:start; margin-top:1.7rem }
+.track-report p { min-height:4.6em; font-size:clamp(1rem,1.24vw,1.15rem) }
+.track-report a { margin-top:.7rem; overflow-wrap:anywhere }
+.clinic-screen { grid-area:1/2/3/3; display:grid }
+.clinic-screen a { grid-area:1/1; position:relative; padding-bottom:5%; perspective:1100px; visibility:hidden }
+.clinic-screen a[data-chosen=true] { visibility:visible }
+.clinic-screen img { width:92%; border-radius:1.1vw; border:.32vw solid #111d18; box-shadow:0 1.7rem 2.8rem -1.5rem #081b1580; transition:transform .55s var(--ease) }
+.clinic-screen img+img { position:absolute; width:25%; right:0; bottom:0; border-radius:14% / 7%; box-shadow:0 .8rem 1.75rem #0c231e55 }
+.clinic-screen [data-chosen=true] img { animation:relay-screen .7s var(--ease) backwards }
+.clinic-screen [data-chosen=true] img+img { animation-delay:.09s }
+.clinic-screen a:hover img:first-child { transform:rotateY(4deg) rotateX(3deg) }
+.clinic-screen a:hover img+img { transform:translateY(-5%) }
+@keyframes relay-screen { from { opacity:0; translate:9% 0 } }
+
+.track-plan { background:url(/guides/grain.svg),var(--speed); color:#132719 }
+.track-plan h2 { margin:.36em 0 .68em }
+.track-plan ol { list-style:none; border-bottom:2px solid }
+.track-plan li { padding-block:clamp(1.5rem,3vw,3rem); border-top:2px solid; display:grid; grid-template-columns:9% 30% 1fr; gap:4%; align-items:center }
+.track-plan li span { font:400 clamp(2.9rem,5.7vw,5.6rem)/1 var(--narrow); transform:skew(-8deg); color:transparent; -webkit-text-stroke:.025em #132719; transition:color .33s,translate .55s var(--ease) }
+.track-plan li:hover span { color:#132719; translate:12% }
+.track-plan h3 { font-size:clamp(1.65rem,2.95vw,2.8rem); letter-spacing:-.048em; line-height:1.06 }
+.track-finish { display:grid; align-items:center; grid-template-columns:52% 37%; gap:11%; position:relative }
+.track-finish:before { content:""; position:absolute; inset:0 0 auto; height:2rem; background:conic-gradient(var(--speed) 25%,transparent 25% 50%,var(--speed) 50% 75%,transparent 75%) 0 0/2rem 2rem }
+.track-finish h2 { margin-bottom:.52em }
+.track-finish details { border-top:1px solid var(--fine) }
+.track-finish summary { display:flex; align-items:center; justify-content:space-between; gap:1.3em; font-weight:650; letter-spacing:-.025em; font-size:clamp(1.1rem,1.45vw,1.4rem); padding-block:1.05em }
+.track-finish summary svg { color:var(--speed) }
+.track-finish details > :is(p,div) { margin-bottom:1.3rem; color:#e1eddc }
+.track-bib { color:#10291f; padding:10% 5%; text-align:center; background:url(/guides/grain.svg),#f9fbeb; transform:rotate(4deg); border-block:.82em solid #ff6432; box-shadow:0 1.5em 2em #0003 }
+.track-bib .track-mark { justify-content:center }
+.track-bib strong { display:block; font-size:clamp(4.5rem,8.7vw,8rem); letter-spacing:-.065em; font-weight:900; line-height:1.2 }
+.track-bib .track-start-button { margin-top:1.4rem; background:#112e20; color:var(--speed) }
+@media (max-width:58rem) {
+  .track-start { grid-template-columns:48% 47%; gap:5% }
+  .track-start-button { font-size:1rem; padding:.95em 1.3em .95em 1em; gap:.35em }
+  .track-title > div { gap:.7rem 1rem }
+  .track-title a { gap:.18rem }
+  .track-gallery { grid-template-columns:40% 56%; column-gap:4% }
+  .track-finish { grid-template-columns:54% 40%; gap:6% }
+}
+@media (max-width:48rem) {
+  .track-start,.track-finish,.track-gallery { grid-template-columns:minmax(0,1fr); gap:2rem }
+  .track-start { padding-inline:max(var(--edge), (100% - 33rem) / 2); padding-block:2rem 4rem }
+  .track-start .guide-art { transform:none }
+  .track-title h1 { width:fit-content; font-size:26.8cqw; margin:.23em 0 }
+  .track-lanes { top:40%; height:60% }
+  .track-title > div { margin-bottom:.6em }
+  .track-title .track-start-button { font-size:.96rem }
+  .track-title small { font-size:.9rem }
+  .track-clients header { align-items:start; flex-direction:column; gap:.6rem }
+  .track-clients > p { margin-top:.25em }
+  .track-gallery { gap:1.55rem }
+  .track-roster { display:flex; border:1px solid var(--fine) }
+  .track-roster button,.track-roster button:hover,.track-roster button[aria-pressed] {
+    flex:1; padding:.85em .15em; flex-direction:column; text-align:center; font-size:clamp(.82rem,3.75vw,1.15rem); gap:.4em; line-height:1.25;
+    border:0; overflow-wrap:anywhere
+  }
+  .clinic-screen { grid-area:auto }
+  .clinic-screen img { border-width:3px; border-radius:.65rem }
+  .track-report { margin:0 }
+  .track-plan h2 { width:93%; font-size:clamp(2.4rem,10.6vw,3.8rem) }
+  .track-plan li { grid-template-columns:auto 1fr; gap:1em 1.4em }
+  .track-plan li p { grid-column:1/-1 }
+  .track-plan li span { color:#132719 }
+  .track-finish { padding-top:5.5rem }
+  .track-bib { width:min(94%,24rem); margin:auto; padding:2.5rem 1rem }
+  .track-plan p,.track-finish p { font-size:1.04rem }
+}

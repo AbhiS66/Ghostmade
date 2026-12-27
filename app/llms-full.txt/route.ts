@@ -1,3 +1,4 @@
+import { effectPricing } from "@/lib/effects";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { projects, projectUrl } from "../portfolio/projects";
 import { services } from "../services/content";
@@ -23,7 +24,7 @@ export function GET() {
       guide.intro,
       ...[...guide.steps, ...guide.questions].map(([heading, text]) => `### ${heading}\n\n${text}`),
     ]),
-    `The interactive concepts at ${siteUrl}/#work are demonstrations. The effects at ${siteUrl}/#playground are quoted separately.`,
+    `The interactive concepts at ${siteUrl}/#work are demonstrations. Explore ${siteUrl}/#playground. ${effectPricing}`,
   ].join("\n\n");
   return new Response(content, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

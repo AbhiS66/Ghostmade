@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Clock3, Flower2, MapPin, Sun } from "lucide-reac
 import { Spark } from "../studio/marks";
 import { rupees } from "../studio/data";
 import type { GuideId } from "./directory";
+import { dishes, looks } from "./gallery";
 import "./samples.css";
 
 function Illustration({ name, width, height }: { name: string; width: number; height: number }) {
@@ -106,18 +107,6 @@ function Dentists() {
     </div>
   </div>;
 }
-
-const dishes = [
-  { image: "margherita", name: "Margherita", note: "Tomato, mozzarella & basil", price: 425 },
-  { image: "pasta", name: "Rigatoni", note: "Chilli, tomato cream & parmesan", price: 495 },
-  { image: "burrata", name: "Burrata", note: "Heirloom tomatoes & basil pesto", price: 545 },
-];
-
-const looks = [
-  { image: "bob", name: "The blunt bob", note: "Cut & finish · 45 min", price: 1200 },
-  { image: "waves", name: "Copper waves", note: "Balayage · 3 hours", price: 4800 },
-  { image: "curl", name: "Curly layers", note: "Dry cut · 75 min", price: 1800 },
-];
 
 function Gallery({ salon = false }: { salon?: boolean }) {
   const items = salon ? looks : dishes;

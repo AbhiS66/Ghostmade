@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { salesEmail } from "@/lib/site";
+import { servicePage } from "../../search";
 import { JsonLd, pageMetadata, serviceGraph } from "../../seo";
 import { ThemeSwitch } from "../../studio/Hero";
 import { Logo } from "../../studio/marks";
@@ -10,6 +11,8 @@ import { ServiceHero } from "./ServiceHero";
 import "./service.css";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
@@ -22,7 +25,7 @@ async function getService({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const service = await getService(props);
-  return pageMetadata(service.path, service.title + " | Ghostmade", service.description, "/images/" + service.slug + ".jpg");
+  return pageMetadata(servicePage(service));
 }
 
 export default async function ServicePage(props: Props) {

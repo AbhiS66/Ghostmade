@@ -1,3 +1,4 @@
+import { effectPricing } from "@/lib/effects";
 import { servicePlans, type Example } from "../studio/data";
 
 type ServiceCopy = {
@@ -22,7 +23,8 @@ const copy: Record<typeof servicePlans[number]["id"], ServiceCopy> = {
       ["What does ₹999 cover?", "The price covers the whole site, from one to four pages. A bakery could use Home for its bestsellers, Menu for prices, About for its story and Visit for opening hours, directions and a WhatsApp link. A photographer might use the same space for a portfolio and an enquiry page."],
       ["What do I send?", "Start with your business name, a few lines about what you do and the action you want visitors to take. Send the photos, text and contact details you want on the site. We’ll design the pages for phones and larger screens and share a private preview."],
       ["When do I pay?", "Pay ₹999 if you like the preview. If you pass, the preview stays private and you owe nothing. We’ll connect a domain you already own for free. New domain registration and renewals cost extra, and we’ll discuss hosting costs before you commit."],
-      ["What if I need orders or bookings?", "A menu with a WhatsApp link fits this plan. If you want to store orders, approve requests or edit stock behind a login, look at the site and dashboard plan. We quote interactive effects separately."],
+      ["What if I need orders or bookings?", "A menu with a WhatsApp link fits this plan. If you want to store orders, approve requests or edit stock behind a login, look at the site and dashboard plan."],
+      ["Do premium effects cost extra?", effectPricing],
     ],
   },
   dashboard: {

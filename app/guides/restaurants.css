@@ -1,0 +1,130 @@
+[data-guide=restaurants] { --sheet:#971a14; --print:#fff1cc; --napkin:#fff1d7; --sauce:#a31d14; --basil:#1c523e; --type:#351913 }
+[data-theme=night] [data-guide=restaurants] { --sheet:#540e10; --napkin:#341618; --type:#fff4df; --sauce:#ffb489; --basil:#0c3326 }
+[data-guide=restaurants] .guide-bar { min-height:clamp(4.65rem,5.6vw,5.75rem) }
+.trattoria {
+  display:grid; grid-template-columns:51% 43%; gap:6%; align-items:center; isolation:isolate; position:relative;
+  padding:clamp(3rem,5.25vw,5.3rem) var(--edge) clamp(5.45rem,8.5vw,8.65rem);
+  background-color:#b3261b;
+  background-image:url(/guides/grain.svg),repeating-linear-gradient(90deg,#fff4d621 0 50%,transparent 50% 100%),repeating-linear-gradient(#fff4d621 0 50%,transparent 50% 100%);
+  background-size:auto,clamp(3.1rem,5.6vw,6rem) 100%,100% clamp(3.1rem,5.6vw,6rem);
+  box-shadow:inset 0 0 10rem #500d1999;
+}
+[data-theme=night] .trattoria { background-color:#691310 }
+.trattoria-paper {
+  container-type:inline-size; text-align:center; color:#a31d14; background:url(/guides/grain.svg),#fff2d3; position:relative;
+  padding:10% 5% 11%; transform:rotate(-3deg); border-radius:.33rem;
+  outline:.16rem solid; outline-offset:-.75rem; box-shadow:-.25rem .85rem 1.85rem -.3rem #36020080;
+}
+.trattoria-paper:before { content:""; position:absolute; inset:1.14rem; border:1px solid; border-radius:6.5cqw; pointer-events:none }
+.trattoria-mark { display:flex; align-items:center; justify-content:center; gap:1rem }
+.trattoria-mark svg { width:7.5cqw; height:7.5cqw; stroke-width:1.8 }
+.trattoria-mark i { width:22%; height:.26rem; border-block:1px solid }
+.trattoria-paper h1 { font:650 14.55cqw/.96 var(--curvy); margin-block:.35em; letter-spacing:-.07em }
+.trattoria-paper h1 em,.pass-note em { display:block; font-style:normal; transform:skew(-9deg) }
+.trattoria-paper h1 em { font-weight:860; letter-spacing:-.038em; word-spacing:.025em; font-size:1.055em }
+.trattoria-paper p { color:#321d16; margin:auto; max-width:30ch; text-wrap:balance; font-weight:530; line-height:1.43; font-size:clamp(1.05rem,4.1cqw,1.42rem) }
+.trattoria-paper button,.last-call button {
+  display:inline-flex; align-items:center; gap:.7em; padding:.88em 1.5em; border-radius:8rem; background:#a31d14; color:#fff8de;
+  font-size:clamp(1rem,3.7cqw,1.16rem); letter-spacing:-.03em; font-weight:710; margin-top:1.7em;
+}
+.trattoria-paper button:hover,.last-call button:hover { background:#123c28 }
+.trattoria-paper small { display:block; margin-top:1.2em; font-weight:650; line-height:1.3; font-size:clamp(.85rem,3.17cqw,1rem) }
+.trattoria .guide-art { transform:rotate(3deg); transition:transform .6s var(--ease) }
+.trattoria .guide-art:hover,.trattoria .guide-art:focus-within { transform:none }
+.trattoria .guide-sample { box-shadow:-.2rem 1.25rem 1.7rem -.6rem #48090099 }
+.trattoria figcaption { position:absolute; top:100%; width:100%; color:white; text-shadow:0 1px 3px #560202 }
+.trattoria figcaption span { border-color:#fffdac }
+.trattoria .vine { position:absolute; width:clamp(8rem,16vw,17rem); left:-3.2%; bottom:-9%; pointer-events:none; rotate:20deg; filter:drop-shadow(.6rem 1rem .5rem #43070172) }
+
+.pass { display:grid; grid-template-columns:43% 44%; column-gap:13%; align-items:center; padding:clamp(5rem,8.75vw,9rem) var(--edge); background:url(/guides/grain.svg),var(--basil); color:#fff2d2 }
+.pass-note > span,.courses header > span { color:#ffdb8d; font:680 clamp(1.8rem,3vw,3rem)/1.15 var(--hand); display:inline-block; transform:rotate(-5deg) }
+.pass-note h2,.last-call h2,.courses h2 { font:670 clamp(3.25rem,7.2vw,7.25rem)/.94 var(--curvy); letter-spacing:-.037em; word-spacing:.035em; margin-block:.35em }
+.pass-note em { width:fit-content; color:#ffc462 }
+.pass-note p,.last-call p { font-size:clamp(1.1rem,1.65vw,1.45rem); line-height:1.52; max-width:35ch }
+.pass-note a { display:inline-flex; align-items:center; gap:.5rem; font-weight:700; margin-top:1.6em; padding-block:.65rem; border-bottom:1px solid }
+.pass-note a:hover { color:white }
+
+.kitchen-ticket {
+  position:relative; padding:clamp(2rem,3.8vw,3.8rem); color:#24241b; background:url(/guides/grain.svg),#fff6df;
+  font:650 clamp(1rem,1.36vw,1.32rem)/1.3 var(--mono); color-scheme:light;
+  transform:rotate(3deg); letter-spacing:-.045em; filter:drop-shadow(-.6rem 1.3rem 1.35rem #08150867);
+}
+.kitchen-ticket:before,.kitchen-ticket:after {
+  content:""; position:absolute; left:0; width:100%; height:.6rem; bottom:calc(100% - 1px); background:inherit;
+  mask:conic-gradient(from 135deg at 50% 0,#000 90deg,transparent 0) 0 0/1.1rem .6rem repeat-x;
+}
+.kitchen-ticket:after { top:calc(100% - 1px); bottom:auto; rotate:180deg }
+.ticket-meta,.ticket-quantity,.ticket-quantity div,.ticket-message > div { display:flex; align-items:center; justify-content:space-between; gap:.6rem }
+.ticket-meta { border-bottom:2px solid; padding-bottom:1em; color:#b02017; font:770 1.38em var(--curvy); letter-spacing:-.06em }
+.ticket-meta span { font:650 .57em/1.25 var(--mono); text-transform:uppercase; letter-spacing:.03em; text-align:right }
+.ticket-menu { padding-block:.75em; border-bottom:1px dashed }
+.ticket-menu button { width:100%; display:flex; align-items:baseline; gap:.6em; padding:.55em 0; min-height:2.75rem }
+.ticket-menu button:before { content:""; width:.68em; height:.68em; border:1.5px solid; border-radius:50% }
+.ticket-menu button[aria-pressed=true]:before { background:currentColor; box-shadow:inset 0 0 0 2px #fff6df }
+.ticket-menu button[aria-pressed=true],.ticket-menu button:hover { color:#b31e12 }
+.ticket-menu i,.courses li i { flex:1; border-bottom:2px dotted currentColor; opacity:.5 }
+.ticket-quantity { margin-block:1em }
+.ticket-quantity button { border:1px solid; border-radius:100%; width:2.65rem; height:2.65rem; display:grid; place-items:center }
+.ticket-quantity button:disabled { opacity:.35 }
+.ticket-quantity button:hover:enabled { color:#b02017 }
+.ticket-quantity output { min-width:1.6em; text-align:center }
+.ticket-slots { display:flex; gap:.45rem }
+.ticket-slots button { flex:1; min-height:2.8rem; border:1px solid; border-radius:.25em; font-size:.94em }
+.ticket-slots button[aria-pressed=true] { background:#1b4f3a; color:white }
+.ticket-message { margin-top:1.25em; border-top:2px dashed; padding-top:1.1em }
+.ticket-message strong { font:800 1.5em var(--display); letter-spacing:-.04em }
+.ticket-message p { margin-top:.5em; min-height:2.35em; color:#913027; font:650 clamp(1.55rem,2.4vw,2.15rem)/1.14 var(--hand); letter-spacing:0; animation:guide-ink .34s var(--ease) }
+.kitchen-ticket small { display:block; margin-top:1.75em; text-align:center; font-size:.78em; text-transform:uppercase; letter-spacing:0 }
+
+.courses { background:var(--napkin) url(/guides/grain.svg); color:var(--type); padding:clamp(4.3rem,7vw,7rem) var(--edge); border-block:.65rem solid var(--sauce) }
+.courses header { text-align:center }
+.courses h2 { color:var(--sauce); font-size:clamp(2.65rem,5.5vw,5.5rem); margin:.4em auto .8em; max-width:16ch }
+.courses header > span { color:var(--sauce); font-size:clamp(1.6rem,2.5vw,2.4rem) }
+.courses ol { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.95rem,3.8vw,3.7rem) 8%; list-style:none; border-block:4px double var(--sauce); padding-block:clamp(2rem,4.5vw,4.25rem) }
+.courses li h3 { display:flex; gap:.45em; align-items:baseline; margin-bottom:.5em; color:var(--sauce); font:680 clamp(1.55rem,2.5vw,2.4rem) var(--curvy); letter-spacing:-.033em }
+.courses p { line-height:1.66 }
+.table-talk { max-width:48rem; margin:clamp(3.2rem,6vw,6rem) auto 0 }
+.table-talk h3 { text-align:center; color:var(--sauce); font:690 clamp(2.75rem,4.5vw,4.5rem) var(--curvy); letter-spacing:-.036em; margin-bottom:.55em }
+.table-talk details { border-top:1px solid color-mix(in srgb,var(--sauce) 37%,transparent) }
+.table-talk summary { font-size:clamp(1.16rem,1.72vw,1.52rem); font-weight:680; letter-spacing:-.04em; padding-block:1em; display:flex; align-items:center; justify-content:space-between; gap:.8em }
+.table-talk details > :is(p,div) { margin-bottom:1.55em }
+.last-call { position:relative; display:grid; grid-template-columns:41% 48%; align-items:center; gap:11%; padding:clamp(3.5rem,6vw,6rem) var(--edge); overflow:clip }
+.last-call img { width:114%; max-width:none; filter:drop-shadow(.5rem 1rem .5rem #38030055); rotate:-13deg; transition:rotate 1.8s var(--ease) }
+.last-call:hover img { rotate:22deg }
+.last-call h2 { margin-top:0 }
+.last-call button { background:#fff0d0; color:#802417 }
+.last-call button:hover { color:white }
+@media (max-width:64rem) {
+  .trattoria { grid-template-columns:50% 45%; gap:5% }
+  .pass { grid-template-columns:42% 50%; column-gap:8% }
+  .kitchen-ticket { padding:2rem }
+}
+@media (max-width:49rem) {
+  .trattoria,.pass,.last-call {
+    grid-template-columns:minmax(0,1fr); gap:3.25rem; padding-inline:max(var(--edge), (100% - 30rem) / 2);
+  }
+  .trattoria { padding-block:2.4rem 7rem }
+  .trattoria-paper { padding:2.5rem 6.8%; transform:rotate(-1.7deg) }
+  .trattoria-paper h1 { font-size:15cqw; margin-block:.45em }
+  .trattoria-paper p { font-size:1rem }
+  .trattoria .guide-art { transform:rotate(1.7deg) }
+  .trattoria .vine { left:auto; right:-1.5rem; width:30vw; max-width:9rem; bottom:auto; top:calc(50% - 6rem); rotate:32deg }
+  .pass { padding-block:4rem 5rem }
+  .pass-note h2 { font-size:clamp(3.75rem,13vw,5rem) }
+  .pass-note a { margin-top:1em }
+  .kitchen-ticket { transform:rotate(1.65deg); padding:clamp(1.2rem,5.8vw,2rem) }
+  .ticket-slots button { font-size:.86em }
+  .courses ol { grid-template-columns:1fr }
+  .courses p { font-size:1.04rem }
+  .last-call { gap:1.8rem; text-align:center }
+  .last-call img { width:68%; margin:-29% auto 0 }
+}
+@media (max-width:23rem) {
+  .trattoria-paper h1 { font-size:14.6cqw }
+  .trattoria-paper:before { inset:.84rem }
+  .trattoria-paper { outline-offset:-.52rem; padding:2rem 6% }
+  .trattoria .vine { width:27vw; top:45% }
+  .kitchen-ticket { letter-spacing:-.05em }
+  .ticket-message p { font-size:1.35rem }
+  .ticket-quantity button { width:2.35rem; height:2.35rem }
+}

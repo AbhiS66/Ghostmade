@@ -21,14 +21,14 @@ const previews = concepts.map(({id})=>{
   return {id,width,height,shape:"data:image/svg+xml,"+encodeURIComponent(svg)};
 });
 
-export function Picture({site, full=false}: {site:Concept, full?:boolean}) {
+export function Picture({site, full=false, priority=false}: {site:Concept, full?:boolean, priority?:boolean}) {
   const source="/images/"+site.id;
   const small=source+"-sm.webp";
   const large=source+".webp";
-  return <Photo key={source+full} site={site} full={full} initial={full?large:small} backup={full?small:large}/>;
+  return <Photo key={source+full} site={site} full={full} priority={priority} initial={full?large:small} backup={full?small:large}/>;
 }
 
-function Photo({site,full,initial,backup}:{site:Concept,full:boolean,initial:string,backup:string}){
+function Photo({site,full,priority,initial,backup}:{site:Concept,full:boolean,priority:boolean,initial:string,backup:string}){
   const [src,setSrc]=useState(initial);
   const [ready,setReady]=useState(false);
   const photo=useRef<HTMLImageElement>(null);
@@ -63,19 +63,19 @@ function Photo({site,full,initial,backup}:{site:Concept,full:boolean,initial:str
     };
   },[src,shape,initial,backup]);
   const imageProps = {
-    ref: photo, src, alt: full ? site.alt : "", className: "sample-image", width, height,
-    loading: full ? "eager" : "lazy", decoding: "async", fetchPriority: full ? "high" : "low",
+    src, className: "sample-image", width, height,
+    loading: full || priority ? "eager" : "lazy", decoding: "async", fetchPriority: full || priority ? "high" : "low",
     draggable: false, "data-pending": !ready || undefined,
     style: ready ? undefined : { backgroundImage: 'url("' + (full && src === initial ? backup : shape) + '")' },
   } as const;
   if (!full && site.id === "croissant") return <picture>
     {src === initial && <source type="image/avif" media="(max-width: 740px)" srcSet="/images/croissant-mobile.avif"/>}
-    <img {...imageProps} alt="" />
+    <img ref={photo} {...imageProps} alt="" />
   </picture>;
-  return <img {...imageProps} alt={imageProps.alt} />;
+  return <img ref={photo} {...imageProps} alt={full ? site.alt : ""} />;
 }
 
-export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {
+export function MiniSite({site, full=false, priority=false}: {site: Concept, full?:boolean, priority?:boolean}) {
   const {id}=site;
   return <span className={"mini mini-"+id} aria-hidden="true">
     {id==="croissant" && <>
@@ -83,10 +83,10 @@ export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {
       <span className="crumb-title">Good<br/>morning<span>!</span></span>
       <span className="crumb-sub">Small batches. Big butter energy.</span>
       <span className="faux-cta">Today’s menu</span>
-      <Picture site={site} full={full}/><Rays className="crumb-rays"/><Spark className="crumb-spark"/>
+      <Picture site={site} full={full} priority={priority}/><Rays className="crumb-rays"/><Spark className="crumb-spark"/>
     </>}
     {id==="stride" && <>
-      <Picture site={site} full={full}/>
+      <Picture site={site} full={full} priority={priority}/>
       <span className="mini-nav"><b><i/> STRIDE</b><span>Run club　　 Training　　 About</span><Menu/></span>
       <span className="stride-title">MOVE<br/>FASTER<span>.</span></span>
       <span className="faux-cta">Join the club</span>
@@ -97,11 +97,11 @@ export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {
       <span className="phones-title">Pure<br/>sound.</span>
       <span className="phones-sub">Introducing Mono Air</span>
       <span className="faux-cta">Explore Air</span>
-      <Picture site={site} full={full}/>
+      <Picture site={site} full={full} priority={priority}/>
       <span className="phones-colours"><i/><i/><i/></span>
     </>}
     {id==="ridge" && <>
-      <Picture site={site} full={full}/>
+      <Picture site={site} full={full} priority={priority}/>
       <span className="mini-nav"><b><Mountain/>Offgrid</b><span>Stays　　 Experiences　　 About</span><Menu/></span>
       <span className="ridge-title">Get lost<br/>in nature.</span>
       <span className="faux-cta">Plan a stay</span>
@@ -110,7 +110,7 @@ export function MiniSite({site, full=false}: {site: Concept, full?:boolean}) {
       <span className="mini-nav"><b>Gulp!</b><span>Flavours　　Stockists　　Story</span><ShoppingBag/></span>
       <span className="gulp-title">MANGO<br/>MANIA</span>
       <span className="faux-cta">Get a pack</span>
-      <Picture site={site} full={full}/><Spark className="gulp-spark"/><Spark className="gulp-spark2"/>
+      <Picture site={site} full={full} priority={priority}/><Spark className="gulp-spark"/><Spark className="gulp-spark2"/>
     </>}
   </span>
 }

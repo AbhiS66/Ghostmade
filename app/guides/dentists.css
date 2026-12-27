@@ -1,0 +1,118 @@
+[data-guide=dentists] { --sheet:#f7f3ff; --print:#341776; --grape:#7341d8; --lilac:#e5dbff; --foam:#fffdf8 }
+[data-theme=night] [data-guide=dentists] { --sheet:#1d1136; --print:#faf6ff; --grape:#c5a9ff; --lilac:#391e63; --foam:#281548 }
+[data-guide=dentists] .guide-bar {
+  padding:.45rem 1rem .45rem 1.5rem; background:var(--foam); border-radius:5rem; min-height:auto; margin-top:1.35rem;
+  box-shadow:0 .4rem 1rem #4c00ad0e;
+}
+.grin-cover {
+  display:grid; grid-template-columns:47% 46%; align-items:center; gap:7%; position:relative;
+  padding:clamp(2.8rem,4.9vw,5rem) var(--edge) clamp(5rem,8vw,8rem);
+}
+.grin-cover:before { content:""; position:absolute; z-index:-1; width:63%; height:105%; left:50%; top:-9%; border-radius:50% 34% 60% 38%; rotate:-19deg; background:var(--lilac) }
+.grin-head { container-type:inline-size; position:relative }
+.grin-head h1 { font-size:22.25cqw; line-height:.87; font-weight:930; letter-spacing:-.063em; text-wrap:nowrap; margin-left:-.035em }
+.grin-head h1 span { position:relative; display:inline-flex; gap:.18em; align-items:center; margin-left:.52em; color:var(--grape) }
+.grin-head .grin { width:1.02em; rotate:14deg; transition:rotate .48s var(--spring); margin-right:.08em }
+.grin-head .grin:hover { rotate:-18deg }
+.grin-head h1 svg+svg { width:.32em; position:absolute; right:-.19em; top:.01em; color:#ff7c30; animation:floss-twinkle 1.8s ease-in-out 2 }
+@keyframes floss-twinkle { 50% { rotate:55deg; scale:.7 } }
+.grin-head h1 em { font-style:normal; font-size:1.1em }
+.grin-head p { font-size:clamp(1.08rem,3.9cqw,1.49rem); line-height:1.44; margin-block:1.35em; max-width:34ch; font-weight:500 }
+.grin-head > div { display:flex; align-items:center; flex-wrap:wrap; gap:1.4rem }
+.grin-head button,.grin-finish button {
+  display:inline-flex; align-items:center; gap:.5em; padding:.95em 1.5em; border-radius:8rem;
+  background:#ffe568; color:#31166c; font-size:1.07rem; font-weight:770; letter-spacing:-.035em;
+  border:2px solid #30176c; box-shadow:0 .23em #31166c;
+}
+.grin-head button:hover,.grin-finish button:hover { box-shadow:0 .43em #31166c }
+.grin-head a { font-weight:700; text-decoration:underline; text-underline-offset:.25em; padding-block:.75em }
+.grin-cover .guide-sample { border-radius:12cqw; box-shadow:0 3cqw 0 -1cqw #ae8ff2,0 5cqw 5cqw -2cqw #46278f52 }
+.grin-cover figcaption { margin-top:2.1rem }
+.grin-tour { text-align:center; position:relative; padding:clamp(4rem,7vw,7rem) var(--edge); background:#341676; color:white }
+.grin-tour:before,.grin-finish:before {
+  content:""; position:absolute; bottom:calc(100% - 1px); left:0; width:100%; height:clamp(1.25rem,2.45vw,2.8rem);
+  background:inherit; mask:radial-gradient(ellipse 50% 100% at 50% 100%,#000 97%,transparent 100%) 50% 0/auto 100% repeat-x;
+  mask-size:clamp(3rem,6vw,7rem) 100%;
+}
+.grin-tour h2,.grin-sign h2,.grin-finish h2 { font-size:clamp(3.1rem,7.3vw,7.25rem); letter-spacing:-.06em; font-weight:900; line-height:.91 }
+.grin-tour h2 span,.grin-sign h2 span { color:#ffdf57 }
+.grin-tour > p,.grin-finish > p { margin:1.35em auto 0; font-size:clamp(1.08rem,1.65vw,1.4rem); max-width:39ch; text-wrap:balance }
+.brush-demo { container-type:inline-size; max-width:55rem; margin:1.4rem auto 0 }
+.brush-sweep { cursor:grab; position:relative; padding-top:16cqw; margin-inline:12.5% }
+.brush-line { height:clamp(.85rem,2.2cqw,1.3rem); border-radius:2em; background:linear-gradient(90deg,#6fe3c7 var(--clean),#8b62d3 var(--clean)); box-shadow:inset 0 .2em .3em #14064499; position:relative }
+.brush-head { position:absolute; width:58%; left:var(--clean); bottom:60%; translate:-25% 0; pointer-events:none; transition:left .16s ease-out }
+.brush-head img { transform:rotate(-7deg) scaleY(-1); transform-origin:25% 50%; filter:drop-shadow(0 -1.5cqw 1cqw #23035b80); user-select:none }
+.brush-head svg { position:absolute; width:9%; bottom:8%; left:-12%; color:#ffe553 }
+.brush-head svg:nth-of-type(2) { left:-4%; bottom:51%; width:6%; color:white }
+.brush-head svg:nth-of-type(3) { left:-18%; bottom:57%; width:4%; color:#ff90db }
+.brush-sweep:active .brush-head svg { animation:floss-twinkle .42s alternate infinite }
+.brush-sweep input { position:absolute; inset:0 -1.25rem -1rem; width:calc(100% + 2.5rem); height:calc(100% + 1rem); opacity:0; margin:0; cursor:grab; touch-action:pan-y }
+.brush-sweep input::-webkit-slider-thumb { appearance:none; width:2.5rem; height:2.5rem }
+.brush-sweep input:active { cursor:grabbing }
+.brush-sweep:focus-within { outline:3px solid #ffe467; outline-offset:.5rem; border-radius:1rem }
+.brush-stops { display:grid; grid-template-columns:repeat(4,1fr); margin-block:1.65rem clamp(1.4rem,3.5vw,3rem); gap:.5rem }
+.brush-stops button { min-height:2.8rem; font-size:clamp(.88rem,2.55cqw,1.35rem); padding:.6em .2em; border:1.5px solid #d9ceff91; border-radius:4em; font-weight:710; letter-spacing:-.035em }
+.brush-stops button:hover { border-color:white }
+.brush-stops button[aria-pressed=true] { background:#ffe567; color:#341676; border-color:transparent }
+.brush-answer { display:grid; background:#e8dcff; color:#341676; border-radius:clamp(1.6rem,5cqw,3rem) }
+.brush-answer article { grid-area:1/1; display:flex; align-items:center; gap:6%; padding:5% 6.5%; text-align:left; animation:guide-ink .45s var(--ease) }
+.brush-answer article[aria-hidden=true] { visibility:hidden; animation:none }
+.brush-answer article > span { font-size:14cqw; letter-spacing:-.09em; color:#7446c2; font-weight:890; line-height:1 }
+.brush-answer h3 { font-size:clamp(1.55rem,4.1cqw,2.35rem); line-height:1.1; letter-spacing:-.05em; margin-bottom:.4em }
+.brush-answer p { font-size:clamp(1rem,2.3cqw,1.18rem) }
+
+.brush-sweep[data-reverse=true] .brush-head { scale:-1 1; transform-origin:25% 50% }
+.grin-chat { display:grid; grid-template-columns:32% 58%; gap:10%; align-items:start; margin:clamp(4rem,8.5vw,8.5rem) var(--edge) clamp(6rem,10vw,10rem) }
+.grin-sign { position:sticky; top:20vh; text-align:center }
+.grin-sign .grin { width:47%; margin:0 auto 1.5rem; rotate:-12deg }
+.grin-sign h2 { font-size:clamp(3.5rem,6vw,6rem) }
+.grin-sign h2 span { color:var(--grape) }
+.grin-bubbles article + article { margin-top:2.5rem }
+.grin-bubbles h3 { font-size:clamp(1.15rem,1.6vw,1.43rem); font-weight:660; padding:.8em 1.3em; color:#fff; background:#6636c6; width:fit-content; max-width:85%; margin-left:auto; border-radius:1.6em 1.6em .24em 1.6em; letter-spacing:-.025em }
+.grin-bubbles p { margin-top:.8em; max-width:87%; background:var(--lilac); border-radius:1.7em 1.7em 1.7em .24em; padding:1.15em 1.5em; font-size:clamp(1.04rem,1.36vw,1.22rem); font-weight:510 }
+.grin-finish { background:var(--lilac); padding:clamp(3rem,6vw,5.7rem) var(--edge); position:relative; text-align:center }
+.grin-finish > svg { color:#ff8443; width:clamp(2.1rem,6.5vw,6rem); left:16%; position:absolute; top:15%; transform:rotate(-14deg) }
+.grin-finish > svg+svg { left:auto; right:14%; top:31%; transform:rotate(20deg) }
+.grin-finish h2 span { color:var(--grape) }
+.grin-finish button { margin-block:1.75rem }
+.grin-finish summary { display:inline-flex; gap:.5em; padding-block:.75em; align-items:center; font-weight:680; font-size:1.04rem; letter-spacing:-.02em }
+.grin-finish .guide-offer { margin:1rem auto 0; max-width:64ch; text-align:left }
+@media(max-width:60rem) {
+  .grin-head button { font-size:1rem; padding:.9em 1.15em }
+  .grin-head > div { gap:.65rem 1rem }
+  .grin-cover { gap:5%; grid-template-columns:48% 47% }
+}
+@media(max-width:48rem) {
+  [data-guide=dentists] .guide-bar { margin-top:.85rem; padding:.2rem .4rem .2rem .92rem; gap:.35rem }
+  .grin-cover { grid-template-columns:1fr; gap:2.15rem; padding-inline:max(var(--edge), (100% - 31rem) / 2) }
+  .grin-cover:before { left:8%; width:108%; height:60%; top:42% }
+  .grin-head h1 { font-size:21.6cqw }
+  .grin-head h1 span { margin-left:.76em }
+  .grin-head > div { gap:.55rem 1.3rem }
+  .grin-head p { margin-block:1.25em }
+  .grin-cover figcaption { margin-top:1.7rem }
+  .grin-chat { display:block }
+  .grin-sign { display:flex; align-items:center; gap:1rem; position:static; justify-content:center; margin-bottom:2.3rem }
+  .grin-sign .grin { width:4.5rem; margin:0 }
+  .grin-sign h2 { font-size:clamp(2.6rem,10vw,4.15rem) }
+  .grin-finish > svg { left:6%; top:7% }
+  .grin-finish > svg+svg { right:5%; top:25% }
+  .brush-demo { margin-top:2rem }
+  .brush-stops { gap:.2rem }
+  .brush-stops button { letter-spacing:-.048em; font-size:clamp(.72rem,3.55vw,.95rem); border:0; border-radius:1rem; min-width:0 }
+  .brush-stops button[aria-pressed=true] { background:transparent; color:#ffe567; text-decoration:underline; text-underline-offset:.5em }
+}
+@media(max-width:32rem) {
+  .brush-answer article { display:block; position:relative; text-align:center; padding:1.65rem 1.1rem }
+  .brush-answer article > span { display:none }
+  .grin-bubbles p { padding:1em 1.2em; max-width:94% }
+  .grin-bubbles h3 { max-width:94% }
+  .grin-finish > svg+svg { top:9% }
+}
+@media(max-width:23rem) {
+  [data-guide=dentists] .guide-bar .logo { font-size:1.12rem }
+  [data-guide=dentists] .guide-bar nav a { font-size:.8rem }
+  .grin-head > div { gap:.6rem }
+  .grin-head a { font-size:.91rem }
+  .grin-head button { font-size:.91rem; padding:.95em .8em }
+}

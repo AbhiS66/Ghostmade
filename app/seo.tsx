@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { services, type Service } from "./services/content";
 import type { Guide } from "./guides/content";
+import { projects, projectUrl } from "./portfolio/projects";
+import { guidePage, home, planner, portfolio, servicePage, type SearchPage } from "./search";
 
-export function pageMetadata(path: string, title: string, description: string, image = "/images/share.jpg"): Metadata {
+export function pageMetadata({ path, title, description, image, imageAlt }: SearchPage): Metadata {
   const url = siteUrl + path;
-  const images = [{ url: siteUrl + image, width: 1200, height: 630, alt: title }];
+  const images = [{ url: siteUrl + image, width: 1200, height: 630, type: "image/jpeg", alt: imageAlt }];
   return {
     title, description,
     alternates: { canonical: url },
@@ -23,77 +25,104 @@ const studio = {
   email: salesEmail,
 };
 
+const publisher = { "@id": studio["@id"] };
+const site = {
+  "@type": "WebSite", "@id": siteUrl + "/#website",
+  name: studio.name, url: studio.url, inLanguage: "en-IN", publisher,
+};
+
 function offer(service: Service) {
   const price = { price: service.amount, priceCurrency: "INR" };
   return {
-    "@type": "Offer",
-    url: siteUrl + service.path,
+    "@type": "Offer", url: siteUrl + service.path, name: service.heading, seller: publisher,
     ...(service.id === "custom"
       ? { priceSpecification: { "@type": "UnitPriceSpecification", ...price, unitCode: "HUR", unitText: "hour" } }
       : price),
   };
 }
 
-export function websiteGraph() {
-  return [
-    { ...studio, makesOffer: services.map(service => ({
-      ...offer(service),
-      itemOffered: { "@type": "Service", name: service.heading, "@id": siteUrl + service.path + "#service" },
-    })) },
-    {
-      "@type": "WebSite", name: studio.name, url: studio.url,
-      inLanguage: "en-IN", publisher: { "@id": studio["@id"] },
-    },
-  ];
+function serviceNode(service: Service) {
+  const url = siteUrl + service.path;
+  return {
+    "@type": "Service", "@id": url + "#service", url,
+    name: service.heading, description: service.description, provider: publisher, offers: offer(service),
+  };
 }
 
-function breadcrumbs(url: string, name: string) {
-  return {
-    "@type": "BreadcrumbList",
+// Keep the page, studio, service and image identities consistent across every entry point.
+function pageGraph(page: SearchPage, name: string, mainEntity: object, type = "WebPage") {
+  const url = siteUrl + page.path;
+  const image = {
+    "@type": "ImageObject", "@id": url + "#primaryimage", contentUrl: siteUrl + page.image,
+    width: 1200, height: 630, caption: page.imageAlt,
+  };
+  const breadcrumb = page.path === "/" ? undefined : {
+    "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: studio.name, item: studio.url },
       { "@type": "ListItem", position: 2, name, item: url },
     ],
   };
+  return [
+    studio, site, image,
+    {
+      "@type": type, "@id": url + "#webpage", url, name, inLanguage: "en-IN",
+      description: page.description, publisher, isPartOf: { "@id": site["@id"] },
+      primaryImageOfPage: { "@id": image["@id"] }, mainEntity, breadcrumb,
+    },
+  ];
+}
+
+export function websiteGraph() {
+  return pageGraph(home, home.title, {
+    "@type": "OfferCatalog", name: "Ghostmade services",
+    itemListElement: services.map(service => ({
+      ...offer(service),
+      itemOffered: { "@type": "Service", name: service.heading, "@id": siteUrl + service.path + "#service" },
+    })),
+  });
+}
+
+export function portfolioGraph() {
+  return pageGraph(portfolio, "Web design portfolio", {
+    "@type": "ItemList", name: "Mumbai physiotherapy website designs",
+    itemListElement: projects.map((project, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: {
+        "@type": "WebSite", name: project.name, url: projectUrl(project),
+        description: project.description,
+        image: ["", "-phone"].map(suffix => siteUrl + "/portfolio/" + project.slug + suffix + ".webp"),
+      },
+    })),
+  }, "CollectionPage");
 }
 
 export function serviceGraph(service: Service) {
-  const url = siteUrl + service.path;
-  return [
-    studio,
-    {
-      "@type": "Service", "@id": url + "#service", url,
-      name: service.heading, description: service.description,
-      provider: { "@id": studio["@id"] }, offers: offer(service),
-    },
-    breadcrumbs(url, service.heading),
-  ];
+  return pageGraph(servicePage(service), service.heading, serviceNode(service));
 }
 
 export function guideGraph(guide: Guide) {
-  const url = siteUrl + guide.path;
   const name = guide.headline.join(" ");
   const website = services.find(service => service.id === "website")!;
-  return [
-    studio,
-    {
-      "@type": "WebPage", "@id": url, url, name, inLanguage: "en-IN",
-      description: guide.description, publisher: { "@id": studio["@id"] },
-      image: siteUrl + "/guides/" + guide.id + ".jpg",
-      mainEntity: guide.id === "budget" ? {
-        "@type": "ItemList", name: "Website design prices",
-        itemListElement: services.map((service, index) => ({
-          "@type": "ListItem", position: index + 1,
-          item: { "@type": "Service", "@id": siteUrl + service.path + "#service", name: service.heading, offers: offer(service) },
-        })),
-      } : {
-        "@type": "Service", name, url, serviceType: "Website design",
-        provider: { "@id": studio["@id"] }, offers: offer(website),
-        audience: { "@type": "BusinessAudience", audienceType: guide.label },
-      },
-    },
-    breadcrumbs(url, name),
-  ];
+  return pageGraph(guidePage(guide), name, guide.id === "budget" ? {
+    "@type": "ItemList", name: "Website design prices",
+    itemListElement: services.map((service, i) => ({
+      "@type": "ListItem", position: i + 1, item: serviceNode(service),
+    })),
+  } : {
+    "@type": "Service", "@id": siteUrl + guide.path + "#service", name, url: siteUrl + guide.path,
+    serviceType: "Website design", provider: publisher, offers: offer(website),
+    audience: { "@type": "BusinessAudience", audienceType: guide.label },
+  });
+}
+
+export function plannerGraph() {
+  return pageGraph(planner, "Website brief template", {
+    "@type": "WebApplication", name: "Ghostmade website brief planner",
+    url: siteUrl + planner.path, operatingSystem: "Any", applicationCategory: "BusinessApplication",
+    description: planner.description, publisher,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
+  });
 }
 
 export function JsonLd({ graph }: { graph: object[] }) {

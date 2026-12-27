@@ -1,0 +1,123 @@
+[data-guide=business] {
+  --sheet:#fff7db; --print:#154832; --sky:#bce8ff; --grass:#bde0a0; --awning:#fa633f; --shade:#f4e1ad;
+  --shop:#fffdf3; --red:#ab351c;
+}
+[data-theme=night] [data-guide=business] {
+  --sheet:#143731; --print:#fff7e1; --sky:#173954; --grass:#28523c; --awning:#bc442a; --shade:#173129;
+  --shop:#11312b; --red:#ff976f
+}
+.market { position:relative; padding:clamp(4.9rem,7vw,7.2rem) var(--edge) clamp(4rem,7vw,7rem); background:url(/guides/grain.svg),var(--sheet) }
+.market-awning {
+  position:absolute; inset:0 0 auto; height:clamp(2.45rem,4.5vw,4.5rem); --stripe:clamp(3.5rem,6.25vw,7rem);
+  background:linear-gradient(transparent 57%,#4a270c18 66%,#62210a2e 69%,transparent 72%),linear-gradient(90deg,var(--awning) 0 50%,var(--shop) 50%) left / calc(2 * var(--stripe)) 100%;
+  mask:linear-gradient(#000 0 0) top/100% 76% no-repeat,radial-gradient(50% 100% at 50% 0%,#000 98%,transparent 100%) 0 100% / var(--stripe) 27% repeat-x;
+  box-shadow:inset 0 3px 6px #4a270c44;
+}
+.market-title { container-type:inline-size; position:relative; text-align:center; z-index:1 }
+.market-title h1,.market-map h2,.market-notice h2,.market-counter h2 { font:810 clamp(2.75rem,6.5vw,6.4rem)/1 var(--curvy); letter-spacing:-.062em }
+.market-title h1 { font-size:8.3cqw; white-space:nowrap; line-height:1.06; letter-spacing:-.075em }
+.market-title h1 br { display:none }
+.market-title em { margin-left:.23em; color:var(--red); display:inline-block; transform:skew(-8deg); font-style:normal; font-weight:665 }
+.market-flower { display:inline-block; width:.79em; vertical-align:baseline; margin-left:.16em; rotate:12deg; color:#fc7992; transition:rotate .96s var(--ease) }
+.market-flower:hover { rotate:141deg }
+.market-window { display:grid; grid-template-columns:42% 40%; justify-content:center; gap:9%; align-items:center; margin-top:clamp(1.5rem,2.65vw,2.7rem) }
+.market-copy { padding-left:5%; container-type:inline-size }
+.market-sign {
+  position:relative; display:inline-block; margin:1em 0 .85em .5rem; padding:.24em .92em .38em;
+  background:#15573c; color:#fff3bf; border-radius:.43em; outline:1px dashed #fff3bf88; outline-offset:-.18em;
+  transform:rotate(-6deg); transform-origin:50% -80%; font:680 clamp(1.8rem,8.05cqw,2.67rem)/1.2 var(--hand);
+  box-shadow:0 .12em #0d3c2a,0 .45em .6em -.23em #83492f5e; animation:market-swing 1.85s .3s ease-in-out 2;
+}
+.market-sign:before,.market-sign:after { content:""; position:absolute; left:50%; z-index:-1 }
+.market-sign:before { width:51%; height:1.1em; top:-.85em; translate:-50% 0; background:var(--print); clip-path:polygon(0 87%,50% 0,100% 87%,98% 91%,50% 7%,2% 91%) }
+.market-sign:after { top:-1em; translate:-50% 0; width:.24em; aspect-ratio:1; border-radius:50%; background:var(--print) }
+@keyframes market-swing { 44% { transform:rotate(6deg) } 81% { transform:rotate(-8deg) } }
+.market-copy p { font-size:clamp(1.15rem,5.15cqw,1.68rem); line-height:1.36; font-weight:550; letter-spacing:-.037em; max-width:29ch }
+.market-copy button,.market-counter button,.street-plans button {
+  font-weight:740; font-size:1.06rem; display:inline-flex; align-items:center; justify-content:center; gap:.65em; margin-top:1.75em;
+  letter-spacing:-.024em; padding:1em 1.5em; background:#17533d; color:#fffcea; border-radius:4em; box-shadow:0 .3em #062f20;
+}
+.market-copy button:hover,.market-counter button:hover,.street-plans button:hover { background:#1a6b48 }
+.market-copy small { display:block; margin-top:1.2em; font-size:1rem; font-weight:540; letter-spacing:-.018em }
+.market-copy a { display:inline-flex; align-items:center; font-weight:710; letter-spacing:-.025em; gap:.5em; margin-top:1.6rem; padding-block:.65em; color:var(--red) }
+.market-copy a:hover { text-decoration:underline; text-underline-offset:.2em }
+.market-window .guide-sample { border:1px solid #99590f38; box-shadow:0 1.6cqw 0 #eac781,0 3.8cqw 5.1cqw -1.75cqw #99560a61 }
+.market-window figcaption { margin-top:1.9rem }
+
+.market-map {
+  text-align:center; padding:clamp(4rem,7.8vw,7.5rem) var(--edge); background-color:var(--sky);
+  background-image:url(/guides/grain.svg),radial-gradient(ellipse 9% 3.6% at 8% 14%,#ffffff69 87%,transparent 88%),radial-gradient(ellipse 6% 5% at 14% 12.6%,#ffffff69 99%,transparent 100%),radial-gradient(ellipse 11% 5% at 94% 24%,#ffffff69 98%,transparent), linear-gradient(transparent 18%,var(--sheet) 49%,var(--grass) 49%);
+}
+.market-map > p { max-width:39ch; line-height:1.45; font-size:clamp(1.1rem,1.6vw,1.45rem); margin:1em auto 0; text-wrap:balance }
+.street-shops { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:relative; margin:clamp(3.8rem,6vw,6rem) auto 2rem }
+.street-shops picture { grid-area:1/1/2/-1; width:100%; pointer-events:none; filter:drop-shadow(0 .82rem .6rem #31140055) }
+.street-shops button { grid-row:1; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; position:relative; margin:0; font-weight:710 }
+.street-shops button:nth-of-type(1) { grid-column:1 }
+.street-shops button:nth-of-type(2) { grid-column:2 }
+.street-shops button:nth-of-type(3) { grid-column:3 }
+.street-shops button:nth-of-type(4) { grid-column:4 }
+.street-shops button span {
+  display:grid; place-items:center; width:clamp(2.4rem,4.8vw,4.55rem); aspect-ratio:1; translate:0 -54%; border-radius:50%; background:#fffcea;
+  color:#154832; font:730 clamp(1.35rem,2.34vw,2.2rem) var(--curvy); box-shadow:0 .34em .45em #10291636;
+  transition:translate .3s var(--spring),scale .44s var(--spring);
+}
+.street-shops button b { display:block; font-size:clamp(.9rem,1.52vw,1.4rem); letter-spacing:-.03em; border-radius:7em; padding:.55em 1.1em; translate:0 30%; color:#103725; background:#fffdee; box-shadow:0 .25em .5em #13261a26 }
+.street-shops button[aria-pressed=true] :is(span,b) { background:#a52b13; color:#fff7e7 }
+.street-shops button:hover span,.street-shops button:focus-visible span { translate:0 -70%; scale:1.075 }
+.street-plans { position:relative; display:grid; text-align:left; margin:clamp(2.2rem,4vw,3.65rem) auto 0; background:var(--shop); border-radius:1.45rem; box-shadow:0 .4rem #283f1b40 }
+.street-plans article { grid-area:1/1; padding:clamp(1.75rem,4vw,4rem); display:grid; grid-template-columns:53fr 40fr; gap:7%; animation:guide-ink .44s var(--ease) }
+.street-plans article[aria-hidden=true] { visibility:hidden; animation:none }
+.street-plans article > div+div { border-left:2px dashed var(--fine); padding-left:12% }
+.street-plans h3 { font:675 clamp(1.9rem,3.5vw,3.4rem)/1.05 var(--curvy); letter-spacing:-.048em; margin-bottom:.45em }
+.street-plans strong { font-size:clamp(1.27rem,1.75vw,1.68rem); line-height:1.2; letter-spacing:-.038em }
+.street-plans ul { display:flex; flex-wrap:wrap; gap:.5em; list-style:none; margin-top:1rem }
+.street-plans li { background:var(--shade); padding:.5em .78em; border-radius:1.5em; font-weight:620 }
+.street-plans button { font-size:1rem; margin-top:1.25rem; padding:.84em 1.32em }
+
+.market-notice { padding:clamp(4rem,8vw,8rem) var(--edge); text-align:center; background:url(/guides/grain.svg),var(--shade) }
+.market-notice h2 { font-size:clamp(2.05rem,5.3vw,5.15rem); display:flex; align-items:center; gap:.28em; justify-content:center; margin-bottom:1em }
+.market-notice .market-flower { flex-shrink:0; margin:0 }
+.market-notice > div { display:grid; grid-template-columns:repeat(3,1fr); gap:4% }
+.market-notice article { position:relative; text-align:left; background:#ffeda6 url(/guides/grain.svg); color:#253b27; padding:clamp(2.5rem,3.7vw,3.7rem) clamp(1.3rem,2.35vw,2.5rem) clamp(1.6rem,3vw,3rem); rotate:-3deg; box-shadow:0 .65rem .9rem -.4rem #58250e40; transition:rotate .4s var(--spring) }
+.market-notice article:before { content:""; position:absolute; top:1rem; left:50%; width:1.05rem; height:1.05rem; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffbd9b,#fc4d29 40%,#8f2005); box-shadow:.1rem .2rem .28rem #68250666 }
+.market-notice article:nth-child(2) { rotate:2.5deg; background-color:#ffc4c3 }
+.market-notice article:last-child { rotate:-1.6deg; background-color:#bcdfff }
+.market-notice article:hover { rotate:0deg }
+.market-notice h3 { font-size:clamp(1.28rem,1.85vw,1.82rem); line-height:1.14; letter-spacing:-.04em; margin-bottom:.7em }
+.market-notice p { font-size:clamp(1rem,1.25vw,1.18rem); line-height:1.5 }
+.market-counter { display:flex; justify-content:space-between; align-items:center; gap:2rem; padding:clamp(3.85rem,7vw,7rem) var(--edge) }
+.market-counter h2 { font-size:clamp(2.75rem,5.65vw,5.65rem) }
+.market-counter summary { display:flex; align-items:center; gap:.65em; padding-block:.7em; font-size:1.1rem; font-weight:680; margin-top:.66rem }
+.market-counter button { flex-shrink:0; margin:0; background:#ffcc45; color:#173424 }
+.market-counter button:hover { background:#febe42 }
+@media(max-width:61rem) {
+  .market-window { grid-template-columns:43% 46%; gap:6%; margin-top:1.4rem }
+  .market-copy { padding-left:0 }
+  .market-copy a { margin-top:1rem }
+  .market-notice > div { gap:2% }
+  .market-notice article { rotate:-1deg }
+  .street-plans li { font-size:.93rem }
+}
+@media(max-width:47rem) {
+  .market { padding-inline:max(var(--edge), (100% - 31rem) / 2) }
+  .market-title h1 { font-size:13.05cqw; line-height:.95 }
+  .market-title h1 br { display:block }
+  .market-title em { font-size:1.34em }
+  .market-title .market-flower { width:1.3em }
+  .market-window { grid-template-columns:1fr; gap:1.7rem; text-align:center; margin-top:1.35rem }
+  .market-sign { display:none }
+  .market-copy p { margin:auto; font-size:clamp(1.07rem,4.65vw,1.33rem); font-weight:510; text-wrap:balance }
+  .market-copy button { margin-top:1.4em }
+  .market-copy a { display:none }
+  .market-map { background-image:url(/guides/grain.svg),linear-gradient(transparent 16%,var(--grass) 60%) }
+  .street-shops { margin-inline:calc(-1 * var(--edge)); margin-bottom:4.35rem }
+  .street-shops button b { position:absolute; bottom:-.67em; translate:0 100%; font-size:clamp(.6rem,3.24vw,1rem); padding:.64em .3em; width:99%; letter-spacing:-.043em }
+  .street-shops button span { width:clamp(1.95rem,8vw,2.85rem); font-size:1.2rem }
+  .street-plans article { display:flex; flex-direction:column; padding:1.45rem; gap:1.3rem }
+  .street-plans article > div+div { border-left:0; border-top:2px dashed var(--fine); padding:1.3rem 0 0; margin-top:auto }
+  .street-plans p { font-size:1.03rem }
+  .market-notice h2 { font-size:7.55vw; margin-bottom:1.35em }
+  .market-notice > div { grid-template-columns:1fr; gap:1.6rem; max-width:29rem; margin:auto }
+  .market-notice article { padding-inline:1.65rem }
+  .market-counter { align-items:start; gap:1rem; flex-direction:column }
+}

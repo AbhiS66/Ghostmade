@@ -22,6 +22,19 @@
 .form-ghost{width:2.65rem;color:var(--orange);--eyes:#191917;transform:rotate(-8deg)}
 .privacy-modal p{font-size:1.05rem;letter-spacing:-.02em;color:var(--copy);margin:1.3rem 0}
 .privacy-modal .button{margin-top:.5rem}
+/* Keep the native scrollbar clear of the rounded shell and the close button. */
+.brief-modal{overflow:hidden;background:var(--paper);--brief-pad:2.25rem}
+.brief-modal .modal-content{
+  display:flex;flex-direction:column;max-height:inherit;min-height:0;
+  padding:0;overflow:hidden;border-radius:inherit;
+}
+.brief-modal .modal-top{position:relative;margin:0;flex:none;padding-inline:var(--brief-pad)}
+.brief-scroll{
+  min-height:0;overflow:auto;overscroll-behavior:none;scroll-padding-block:1rem;
+  margin:0 .5rem 1rem;
+  padding:0 calc(var(--brief-pad) - .5rem) calc(var(--brief-pad) - 1rem);
+  scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:var(--muted) transparent;
+}
 .brief-modal fieldset{border:none;min-width:0}
 .brief-modal label,.attached strong,.extra-block strong{
   display:block;margin-top:1.37rem;font-size:1rem;line-height:1.4;letter-spacing:-.025em;font-weight:670
@@ -68,6 +81,7 @@
   .close{right:1rem;top:1rem}
   .form-ghost{width:2.3rem}
   .modal h2{font-size:clamp(1.8rem,7vw,2.65rem)}
+  .brief-modal{--brief-pad:1.5rem}
   .brief-modal label{margin-top:1.12rem}
   .brief-modal textarea{height:7rem}
 }
@@ -87,6 +101,11 @@
   .budget{padding:.86rem}
   .budget>div{font-size:.95rem}
   .rolling-total{font-size:1.44rem}
+}
+@media(max-height:29rem){
+  .brief-modal .modal-top{padding-block:.65rem;min-height:3.6rem}
+  .brief-modal .form-ghost{width:2.28rem}
+  .brief-modal .close{top:.45rem}
 }
 @media(max-width:365px){
   .budget>div{flex-wrap:wrap}

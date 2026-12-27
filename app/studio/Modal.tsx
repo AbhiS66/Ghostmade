@@ -1,5 +1,6 @@
 "use client";
 
+import { effectPricing, includedEffects } from "@/lib/effects";
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { X, ChevronDown, Send, LoaderCircle } from "lucide-react";
 import { directions, type Direction, hourlyRate, rupees, concepts, plans, effects, type Effect, type Example, type Plan } from "./data";
@@ -16,7 +17,8 @@ export function Modal({close,children,label,className="",heading=<Ghost classNam
     const previously=document.activeElement;
     el.showModal();
     // A long dialog should always open on its title, not a field far down the page.
-    el.scrollTop=0;
+    const scroller = el.querySelector<HTMLElement>(".brief-scroll") ?? el;
+    scroller.scrollTop=0;
     return ()=>{
       el.close();
       if(previously instanceof HTMLElement && previously.isConnected)previously.focus({preventScroll:true});
@@ -36,7 +38,7 @@ export function Modal({close,children,label,className="",heading=<Ghost classNam
   </dialog>
 }
 
-export type BriefDefaults = { project?: string, capHours?: number };
+export type BriefDefaults = { project?: string, capHours?: number, onCapChange?: (hours: number) => void };
 
 type BriefProps = {
   defaults?: BriefDefaults,
@@ -154,6 +156,7 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
   }
   if(!open)return null;
   return <Modal close={dismiss} heading={receipt?null:undefined} label={receipt?"Brief received":free?"Get a free preview":"Start a project"} className="brief-modal">
+    <div className="brief-scroll">
     {receipt?
       <div className="done" role="status" tabIndex={-1} ref={eventRef}>
         <svg viewBox="0 0 70 70" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -179,7 +182,7 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
             <div>Example cap · {hours} {hours===1?"hour":"hours"}<RollingTotal hours={hours}/></div>
             <input type="range" name="hours" aria-label="Example hour limit" min="1" max="80" value={hours}
               aria-valuetext={hours+(hours===1?" hour at ":" hours at ")+rupees(hourlyRate)+" an hour, "+rupees(hours*hourlyRate)+" total"}
-              onChange={e=>setHours(e.target.valueAsNumber)}/>
+              onChange={e=>(defaults?.onCapChange ?? setHours)(e.target.valueAsNumber)}/>
             <label><input type="checkbox" checked={includeCap} onChange={e=>setCap(e.target.checked)}/>Suggest this cap in my brief</label>
           </div>}
           {stylePick&&<div className="attached"><strong>Design style</strong>
@@ -188,7 +191,7 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
           {reference&&<div className="attached"><strong>Style reference</strong>
             <button type="button" onClick={clearExample} aria-label={"Remove "+reference.name+" reference"}>{reference.name} <X size={16}/></button>
           </div>}
-          {extras.length>0&&<div className="extra-block"><strong>Premium extras · quoted separately</strong>
+          {extras.length>0&&<div className="extra-block"><strong aria-live="polite">{Math.min(extras.length, includedEffects)} of {includedEffects} included effects selected{extras.length > includedEffects && ` · ${extras.length - includedEffects} to quote`}</strong><p className="option-info">{effectPricing}</p>
             <div className="attached">{extras.map(id=>{
               const title=effects.find(e=>e.id===id)?.title;
               return <button key={id} type="button" aria-label={"Remove "+title} onClick={()=>toggle(id)}>{title} <X size={15}/></button>
@@ -212,6 +215,7 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
           <p className="privacy-line">We’ll use these details only to discuss your project.</p>
         </fieldset>
       </form>}
+    </div>
   </Modal>
 }
 

@@ -18,7 +18,7 @@ export function ServiceHero({ service }: { service: Omit<Service, "sections"> })
         <button className="button orange" onClick={() => start(service.id)}>{service.action}</button>
       </div>
       <button className="service-demo" onClick={() => setPreview(service.demo)}>
-        <MiniSite site={concept} />
+        <MiniSite site={concept} priority />
         <span>{service.demoLabel} <ArrowUpRight aria-hidden="true" /></span>
       </button>
     </div>

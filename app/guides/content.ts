@@ -144,15 +144,15 @@ const copy: Record<GuideId, GuideCopy> = {
     title: "Affordable Website Design in India from ₹999",
     description: "Estimate a website budget in rupees. Compare a ₹999 website, a ₹4,999 dashboard and capped custom work. See which costs to allow for after launch.",
     headline: ["Affordable", "web design"],
-    intro: "What will your website cost? Pick what you need and see the build price in rupees, including what you’ll need to budget for separately.",
-    tryIt: "Choose a plan to print your estimate",
+    intro: "Pick a build and check the receipt. A one-page portfolio and a four-page website both start at ₹999.",
+    tryIt: "Tap a key to change the receipt",
     project: "",
     outline: "What goes into a website budget?",
     steps: [
       ["₹999 for a public website", "One to four pages share a single design fee. A café with a menu and a map pays the same build price as a one-page portfolio. You supply the text and pictures. See the private preview first and pay only if you approve."],
       ["₹4,999 for a site and dashboard", "Choose one job the business needs to manage, such as updating menu prices behind a login. The price includes the interface, database and server logic for that workflow. This plan replaces the ₹999 build fee."],
       ["₹1,200 an hour for custom work", "A five-hour limit puts a ceiling of ₹6,000 on the agreed work. If it takes three hours you pay ₹3,600. We agree on the scope and cap together and check with you before extending it."],
-      ["Allow for running costs", "Connecting a domain you own is free. Check the registration and renewal prices with your registrar. We’ll discuss hosting and any recurring charges before you commit. Premium effects and ongoing edits are quoted separately."],
+      ["Allow for running costs", "Connecting a domain you own is free. Check the registration and renewal prices with your registrar. We’ll discuss hosting and any recurring charges before you commit. Ongoing edits are separate."],
     ],
     questions: [
       ["Is ₹999 a monthly subscription?", "₹999 is the build price for the whole 1–4 page site. Your domain and hosting can have their own renewal dates. Ask for both the first-year cost and the renewal cost before buying them."],

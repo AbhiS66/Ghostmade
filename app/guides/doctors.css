@@ -1,0 +1,127 @@
+[data-guide=doctors] {
+  --print:#0b2951; --sheet:#f6faff; --cobalt:#114ed9; --backlight:#dcecff;
+  background:radial-gradient(ellipse 58% 36rem at 94% 23rem,var(--backlight),transparent),var(--sheet);
+}
+[data-theme=night] [data-guide=doctors] { --print:#f2f6ff; --sheet:#0a1931; --cobalt:#a8ccff; --backlight:#153260 }
+[data-guide=doctors] .guide-bar { color:var(--cobalt) }
+.practice-cover {
+  margin:clamp(2.75rem,5vw,5rem) var(--edge) clamp(6rem,9vw,9rem);
+  display:grid; grid-template-columns:48fr 44fr; column-gap:8%;
+  position:relative; isolation:isolate;
+}
+.practice-cover:before {
+  content:""; position:absolute; width:81%; aspect-ratio:1; top:50%; left:77%; translate:-50% -50%; border-radius:50%;
+  background:repeating-radial-gradient(closest-side,transparent 0 calc(8% - 1px),color-mix(in srgb,var(--cobalt) 23%,transparent) 8%,transparent calc(8% + 1px));
+  mask:linear-gradient(90deg, transparent, #0008 32%); pointer-events:none; z-index:-1;
+}
+.practice-intro { container-type:inline-size; align-self:end }
+.practice-seal { display:flex; align-items:center; gap:.7em; text-transform:uppercase; color:var(--cobalt); letter-spacing:.13em; font-size:clamp(.73rem,1vw,.98rem); font-weight:690 }
+.practice-seal svg:first-child { width:2em; height:2em }
+.practice-intro h1,.practice-chart h2,.practice-interview h2,.practice-referral h2 { font:390 clamp(3rem,6.2vw,6.3rem)/1.02 var(--curvy); letter-spacing:-.031em; word-spacing:.03em }
+.practice-intro h1 { margin:.27em 0 .17em -.04em; font-size:16.65cqw; line-height:1; white-space:nowrap }
+.practice-intro h1 span,.practice-chart em,.practice-interview em,.practice-referral em { color:var(--cobalt); font-style:normal; display:inline-block; transform:skew(-8deg) }
+.practice-intro h1 span { display:block; font-size:1.46em }
+.practice-pulse { width:48%; color:var(--cobalt); overflow:visible; margin-left:.3em }
+.practice-pulse path { stroke:currentColor; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; animation:practice-trace 1.45s .15s var(--ease) backwards }
+.practice-pulse circle { fill:currentColor; transform-origin:center; transform-box:fill-box; animation:practice-spot 1.2s 1s ease-in-out 2 }
+@keyframes practice-trace { from { stroke-dashoffset:1 } }
+@keyframes practice-spot { 40% { scale:1.55 } }
+.practice-intro p { margin-top:.72em; font-size:clamp(1.15rem,3.85cqw,1.55rem); max-width:34ch; line-height:1.45 }
+.practice-cover .guide-art { grid-area:1/2/3; align-self:center }
+.practice-cover .guide-sample { box-shadow:0 0 0 7px #ffffffa1, 0 2.4rem 5rem -1.6rem #00277a52 }
+.practice-cover figcaption { color:var(--cobalt); margin-top:1.8rem; position:relative }
+.practice-invite { margin-top:clamp(1.6rem,2.95vw,2.9rem); align-self:start; display:flex; align-items:center; flex-wrap:wrap; gap:1.1rem 1.35rem }
+.practice-invite span { font-weight:590; font-size:.97rem; letter-spacing:-.025em; line-height:1.45 }
+.practice-invite button,.practice-referral button {
+  display:flex; align-items:center; justify-content:center; gap:.76em; background:var(--cobalt); color:var(--sheet);
+  padding:1.05em 1.55em; border-radius:1.25rem; letter-spacing:-.02em; font-weight:680; font-size:1.05rem;
+}
+.practice-invite button:hover,.practice-referral button:hover { box-shadow:0 .7em 1.8em -.8em #1e50db88 }
+.practice-chart {
+  background:#1548bd url(/guides/grain.svg); color:white; --cobalt:#d2e9ff; position:relative;
+  display:grid; grid-template-columns:31% 58%; align-items:start; gap:11%; padding:clamp(5rem,9vw,10rem) var(--edge);
+}
+.practice-chart:before { content:""; position:absolute; inset:0; background:linear-gradient(#cedfff20 1px, transparent 1px),linear-gradient(90deg,#cedfff20 1px,transparent 1px); background-size:2rem 2rem; mask:linear-gradient(140deg,transparent 24%,#000); pointer-events:none }
+.practice-chart header { position:sticky; top:13vh }
+.practice-chart h2 { margin:.5em 0 .37em }
+.practice-chart header p { line-height:1.55; max-width:34ch; font-size:clamp(1.07rem,1.52vw,1.35rem) }
+.practice-board {
+  position:relative; background:#092c85; padding:1.8rem clamp(1rem,2.1vw,2rem);
+  border-radius:1.5rem; box-shadow:inset 0 3px 2px #426dde,0 6px #051f64,0 2rem 4rem -1.25rem #00083999;
+  transform:rotate(1.4deg);
+}
+.practice-pad {
+  position:relative; background:url(/guides/grain.svg),#fffef6; color:#122d53;
+  padding:clamp(3.7rem,5.6vw,5.6rem) clamp(1.35rem,3.2vw,3.2rem) clamp(1.5rem,2.5vw,2.6rem);
+  border-radius:.2rem; box-shadow:0 3px 0 -1px #aaa79d,0 6px 0 -2px #ece8dc,0 .54rem 1.2rem -.35rem #0c153699;
+}
+.practice-pad img { width:75%; position:absolute; top:54%; left:-46%; transform:rotate(-80deg); filter:drop-shadow(-.75em .9em .32em #000a5075); pointer-events:none }
+.pad-clip { position:absolute; left:30%; top:-2.35rem; width:40%; height:4rem; background:linear-gradient(#f8faff,#a7b0c1 18%,#f1f5fb 52%,#8d98af); border:1px solid #8794a9; border-radius:.85em; box-shadow:0 .3em .4em #06154342,inset 0 .12em #ffffff }
+.pad-clip:after { content:""; position:absolute; inset:25% 10%; border-radius:.35rem; background:linear-gradient(#9da9c0,#f2f4f6); box-shadow:inset 0 .08em .18em #16275250,0 .1rem .1rem #fffa }
+.pad-label,.pad-end { display:flex; align-items:center; justify-content:space-between; gap:.85rem; flex-wrap:wrap }
+.pad-label { font-size:clamp(1.4rem,2.35vw,2rem); letter-spacing:-.04em; margin-bottom:.66em }
+.pad-label span,.pad-end span { font:600 clamp(1.25rem,2vw,1.7rem)/1 var(--hand); color:#1251bb; transform:rotate(-3deg) }
+.practice-pad label {
+  position:relative; border-top:1px solid #bacbde; display:flex; padding-block:1.3em; gap:1.15em;
+  font-size:clamp(1rem,1.21vw,1.14rem); line-height:1.54; letter-spacing:-.014em; cursor:pointer;
+}
+.practice-pad label svg { flex-shrink:0; color:#6683aa }
+.practice-pad label strong { display:block; font-size:1.27em; line-height:1.24; letter-spacing:-.032em; margin-bottom:.21em }
+.practice-pad label path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .45s var(--ease) }
+.practice-pad input:checked + svg path { stroke-dashoffset:0 }
+.practice-pad input:focus-visible + svg { outline:3px solid #0753c7; outline-offset:3px }
+.pad-end { border-top:1px solid #bacbde; padding-top:1.3rem }
+.pad-end a { display:flex; align-items:center; gap:.5rem; border-radius:3rem; padding:.75rem 1.2rem; background:#e6edff; color:#093caa; font-weight:710 }
+.pad-end a:hover { background:#c6daff }
+
+.practice-interview { margin:clamp(4.5rem,9vw,9rem) var(--edge) }
+.practice-interview h2 { text-align:center; margin:0 auto .72em }
+.practice-interview article { display:grid; grid-template-columns:10% 32% 1fr; gap:4%; border-top:1px solid var(--fine); padding:clamp(1.6rem,3.75vw,3.5rem) 2% }
+.practice-interview article > span { color:var(--cobalt); font:430 clamp(1.15rem,2.15vw,2.15rem) var(--curvy); letter-spacing:-.06em }
+.practice-interview h3 { font-size:clamp(1.45rem,2.24vw,2.2rem); line-height:1.17; font-weight:600; letter-spacing:-.042em }
+.practice-interview p { line-height:1.7; max-width:53ch }
+.practice-referral {
+  background:var(--backlight); display:flex; align-items:center; justify-content:space-between; gap:2.2rem;
+  padding:clamp(2rem,5vw,5rem); margin:0 var(--edge) clamp(4.5rem,7vw,7rem); border-radius:3rem;
+}
+.practice-referral h2 { font-size:clamp(2.3rem,4.85vw,4.6rem) }
+.practice-referral summary { display:flex; gap:.75em; align-items:center; font-size:1.1rem; margin-top:1.3em; font-weight:680; padding-block:.6em }
+.practice-referral button { flex-shrink:0 }
+@media(max-width:64rem) {
+  .practice-invite { gap:1rem }
+  .practice-invite button { font-size:1rem; padding:.9em 1.2em; border-radius:1rem }
+  .practice-invite span { font-size:.87rem }
+  .practice-chart { grid-template-columns:30% 60%; gap:10% }
+  .practice-chart h2 { font-size:5.1vw }
+  .practice-pad img { left:-45% }
+}
+@media(max-width:51rem) {
+  .practice-cover { width:min(88%,32rem); margin-inline:auto; grid-template-columns:1fr; margin-block:2rem 4.5rem }
+  .practice-cover:before { width:150%; top:65%; left:52% }
+  .practice-intro h1 { font-size:16.7cqw; white-space:normal; margin-bottom:.26em }
+  .practice-intro p { max-width:none; font-size:clamp(1.07rem,4.6vw,1.29rem) }
+  .practice-pulse { width:37%; margin-left:auto; margin-top:-1rem }
+  .practice-cover .guide-art { grid-area:auto; margin-top:2.3rem }
+  .practice-cover figcaption { margin-top:1.2rem }
+  .practice-invite { justify-content:center; text-align:center; gap:.88rem }
+  .practice-invite span { font-size:1rem }
+  .practice-invite span br { display:inline }
+  .practice-invite span { text-align:center }
+  .practice-chart { display:block; padding-block:4.4rem 5rem }
+  .practice-chart header { position:relative; top:0; max-width:30rem }
+  .practice-chart h2 { font-size:clamp(2.9rem,10vw,4rem) }
+  .practice-chart header p { max-width:35ch }
+  .practice-board { margin:clamp(6.25rem,20vw,10rem) auto 0; transform:none; max-width:36rem; padding:1.05rem .72rem 1.4rem }
+  .practice-pad img { width:72%; top:0; left:34%; transform:translateY(-99%) rotate(-8deg); z-index:1 }
+  .practice-pad { padding:3.2rem 1rem 1.5rem }
+  .pad-clip { height:2.9rem; top:-1.6rem }
+  .pad-label { font-size:1.32rem }
+  .practice-pad label { gap:.65em; padding-block:1em }
+  .practice-pad label svg { width:1.65em; height:1.65em }
+  .practice-pad label strong { font-size:1.16em }
+  .practice-interview article { grid-template-columns:auto 1fr; gap:1em; padding-inline:0 }
+  .practice-interview h2 { text-align:left }
+  .practice-interview p { grid-column:1/-1; font-size:1.05rem }
+  .practice-referral { align-items:start; flex-direction:column; padding:2rem 1.4rem; gap:1.2rem; border-radius:1.8rem }
+  .practice-referral button { padding-inline:1.15em; font-size:1rem }
+}

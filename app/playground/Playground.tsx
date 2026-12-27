@@ -1,5 +1,6 @@
 "use client";
 
+import { effectPricing } from "@/lib/effects";
 import { useState, useEffect, useRef, type ComponentType } from "react";
 import { Waves, PanelsTopLeft, Blend, CaseSensitive, Check, CheckCircle2, ClipboardList, Columns2, Flashlight, Layers3, Plus } from "lucide-react";
 import { effects, type Effect, type StartBrief } from "../studio/data";
@@ -105,7 +106,7 @@ export function Playground({extras,toggle,start}:{extras:Effect[],toggle:(id:Eff
       <div className="play-intro">
         <div>
           <h2 className="section-title" id="lab-name">The playground<span>.</span></h2>
-          <p>Can’t describe that thing you saw on a website? Try it here.<br className="desktop-break"/> Add your favourites to your brief. Premium effects are quoted separately.</p>
+          <p>Can’t describe that thing you saw on a website? Try it here.<br className="desktop-break"/> {effectPricing}</p>
         </div>
         <div className="play-scribble" aria-hidden="true">Go on, press stuff.
           <svg viewBox="0 0 78 61" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

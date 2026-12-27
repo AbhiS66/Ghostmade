@@ -1,0 +1,129 @@
+[data-guide=salons] {
+  --sheet:#230910; --print:#fff1e7; --blush:#ffb6c5; --rouge:#841334; --linen:#f6e7de;
+  background:radial-gradient(ellipse 56% 60rem at 86% 15rem,#77182a,transparent),var(--sheet);
+}
+[data-theme=night] [data-guide=salons] { --sheet:#120c0f; --linen:#251619; --rouge:#ffb8c9; background:var(--sheet) }
+[data-guide=salons] .guide-bar { border-bottom:1px solid #ffdbd452 }
+[data-guide=salons] .guide-bar nav a { font-size:.84rem; letter-spacing:.09em; text-transform:uppercase; font-weight:550 }
+.couture {
+  display:grid; grid-template-columns:50% 46%; column-gap:4%; align-items:center;
+  padding:clamp(2.5rem,4.55vw,4.6rem) var(--edge) clamp(2.7rem,5.5vw,6rem);
+}
+.couture-cover { container-type:inline-size }
+.folio { display:flex; gap:1.4em; align-items:center; text-transform:uppercase; font-size:clamp(.7rem,.94vw,.91rem); font-weight:560; letter-spacing:.17em }
+.folio i { width:4em; height:1px; background:currentColor }
+.couture-cover .folio { color:var(--blush) }
+.couture h1,.beauty-spread h2,.salon-interview h2,.salon-edit h2,.salon-signature button {
+  font:325 clamp(4rem,8.6vw,8rem)/.91 var(--curvy); letter-spacing:-.038em; word-spacing:.035em;
+}
+.couture h1 { margin:.15em 0 .2em -.025em; font-size:36.5cqw }
+.couture h1 em,.beauty-spread em,.salon-edit em,.salon-interview em,.salon-signature em { display:inline-block; font-style:normal; transform:skew(-10deg); font-weight:320 }
+.couture h1 em { display:block; color:var(--blush); margin-left:.22em; font-size:.66em }
+.couture p { margin-top:1.5em; font-size:clamp(1.08rem,3.6cqw,1.4rem); max-width:33ch; line-height:1.49; font-weight:420 }
+.couture-cover > div { margin-top:clamp(1.6rem,5cqw,2.2rem); display:flex; align-items:center; gap:1.7rem }
+.couture-cover button {
+  background:var(--blush); color:#32121e; font-weight:650; font-size:1.075rem; padding:1em 1.5em;
+  display:inline-flex; align-items:center; justify-content:space-between; gap:1.55em; letter-spacing:-.02em;
+}
+.couture-cover button:hover { background:var(--print) }
+.couture-cover > div span { font-size:.96rem; line-height:1.45; color:#ffe1db }
+.couture .guide-sample { border-radius:2px; box-shadow:0 0 0 1px #f6c2b122,0 3.5rem 6rem -1.7rem #0e0104bb }
+.couture .guide-art { grid-area:1/2; align-self:center }
+.couture figcaption { position:absolute; top:100%; width:100%; justify-content:flex-end; font:490 clamp(.89rem,2.9cqw,1.08rem) var(--display); color:#ffd0d8; letter-spacing:-.01em }
+.couture figcaption span { font-size:.76em; letter-spacing:.13em; text-transform:uppercase }
+.couture > a { justify-self:start; margin-top:1rem; min-height:2rem; transition:color .28s }
+.couture > a:hover { color:var(--blush) }
+.beauty-spread {
+  background:#100608; color:#fff1e6; min-height:min(53vw,53rem); isolation:isolate;
+  position:relative; display:flex; align-items:center; padding:clamp(4rem,7.5vw,7.5rem) var(--edge); overflow:clip;
+}
+.beauty-spread picture,.beauty-spread picture:after { position:absolute; inset:0; z-index:-1 }
+.beauty-spread picture:after { content:""; z-index:0; background:linear-gradient(90deg,#090105a6 20%,transparent 75%) }
+.beauty-spread img { width:100%; height:100%; object-fit:cover; object-position:58% 50% }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .beauty-spread img { animation:hair-pan linear both; animation-timeline:view(); animation-range:entry 0% exit 100% }
+  }
+}
+@keyframes hair-pan { from { transform:scale(1.16) translateY(-5%) } to { transform:scale(1.16) translateY(5%) } }
+.beauty-spread h2 { margin:.49em 0 .34em }
+.beauty-spread em { color:var(--blush); margin-left:.04em }
+.beauty-spread p { max-width:32ch; font-size:clamp(1.06rem,1.5vw,1.35rem); line-height:1.57 }
+
+.salon-feature { display:grid; grid-template-columns:48% 43%; gap:9%; align-items:center; background:var(--linen) url(/guides/grain.svg); color:var(--rouge); padding:clamp(5rem,9vw,9.5rem) var(--edge) }
+.salon-edit h2 { font-size:clamp(2.8rem,4.8vw,4.8rem); line-height:.99; margin:.63em 0 .8em }
+.stylist-notes article { border-top:1px solid; padding:1.25em 0; display:grid; grid-template-columns:29% 65%; gap:6% }
+.stylist-notes h3 { font-weight:680; line-height:1.14; letter-spacing:-.04em; font-size:clamp(1.15rem,1.55vw,1.45rem) }
+.stylist-notes p,.salon-interview p { font-size:clamp(1rem,1.21vw,1.16rem); line-height:1.63 }
+.contact-sheet { container-type:inline-size; transform:rotate(-2.4deg); padding:4.6% 4% 6.5%; background:#fffbf4; color:#2f1721; box-shadow:0 1.5rem 2.5rem -1rem #2c000e30,0 0 0 1px #30050c11 }
+.contact-sheet > div:first-child { display:flex; justify-content:space-between; font-size:clamp(.72rem,2.82cqw,.9rem); font-weight:620; letter-spacing:.09em; text-transform:uppercase; margin:0 .3rem 1.15rem }
+.salon-film { display:grid; grid-template-columns:repeat(3,1fr); background:#231318; padding:3% 2%; gap:2% }
+.salon-film button { position:relative }
+.salon-film img { width:100%; aspect-ratio:5/8; object-fit:cover; transition:filter .64s var(--ease) }
+.salon-film span { display:block; color:#ffb2ae; padding-top:.5em; font:.84rem var(--mono) }
+.salon-film button[aria-pressed=false] img { filter:grayscale(1) brightness(.8) }
+.salon-film button:hover img { filter:none }
+.salon-film button[aria-pressed=true]:before {
+  content:""; z-index:1; position:absolute; inset:4% -6% -2%; border:3px solid #ff4c3c; border-radius:50%; rotate:12deg;
+  animation:proof-mark .54s var(--ease); pointer-events:none;
+}
+@keyframes proof-mark { from { clip-path:inset(0 95% 100% 0) } to { clip-path:inset(0) } }
+.salon-letter { padding:8% 4% 0 }
+.salon-letter > div { animation:guide-ink .58s var(--ease) }
+.salon-letter h3 { font:440 9cqw var(--curvy); letter-spacing:-.06em }
+.salon-letter span { font-size:clamp(.87rem,3.4cqw,1.15rem); letter-spacing:-.02em }
+.salon-letter p { font:560 clamp(1.25rem,5.65cqw,1.92rem)/1.28 var(--hand); letter-spacing:-.02em; border-top:1px solid #38131f3d; margin-top:.9em; padding-top:.84em; color:#84223a; min-height:5em }
+
+.salon-interview { padding:clamp(4rem,8vw,8rem) var(--edge) }
+.salon-interview h2 { margin:.34em 0 .58em }
+.salon-interview em,.salon-signature em { color:var(--blush) }
+.salon-interview h2 svg { display:inline-block; width:.25em; color:var(--blush); vertical-align:top; margin-left:.12em }
+.salon-interview > div { display:grid; grid-template-columns:repeat(3,1fr); gap:0 5%; border-top:1px solid var(--fine); padding-top:2.36rem }
+.salon-interview article { display:grid; grid-template-rows:subgrid; grid-row:span 2; gap:1.15em; align-content:start }
+.salon-interview h3 { font:460 clamp(1.5rem,2.2vw,2.18rem)/1.1 var(--curvy); letter-spacing:-.036em }
+.salon-interview p { color:#f4d6d9 }
+.salon-signature { padding:0 var(--edge) clamp(4rem,7vw,7rem) }
+.salon-signature summary { display:inline-flex; align-items:center; gap:.9em; padding-block:.85em; font-size:1.1rem; letter-spacing:-.02em }
+.salon-signature details { padding-bottom:1.2rem; margin-bottom:2.4rem; border-bottom:1px solid var(--fine) }
+.salon-signature .guide-offer { margin-block:1.3rem }
+.salon-signature button { display:block; font-size:min(8.75vw,8.3rem); text-align:left }
+.salon-signature button svg { display:inline-block; width:.92em; height:.92em; stroke-width:1; vertical-align:middle; transition:transform .5s var(--ease) }
+.salon-signature button:hover svg { transform:translate(10%,-12%) }
+@media(max-width:63rem) {
+  .stylist-notes article { display:block }
+  .stylist-notes h3 { margin-bottom:.6em }
+  .couture-cover > div { gap:.92rem }
+  .couture-cover button { gap:.85em; font-size:1rem; padding:.85em 1.16em }
+  .couture-cover > div span { font-size:.85rem }
+  .salon-feature { grid-template-columns:46% 48%; gap:6%; align-items:start }
+  .contact-sheet { position:sticky; top:12vh; margin-top:4rem }
+}
+@media(max-width:46rem) {
+  .couture { grid-template-columns:1fr; padding:2.2rem max(var(--edge), (100% - 30rem) / 2) 4rem }
+  .couture h1 { font-size:36.5cqw }
+  .couture-cover > div { margin:1.3rem 0 1.95rem }
+  .couture .guide-art { grid-area:auto }
+  .couture figcaption { position:static; justify-content:flex-start }
+  .couture > a { display:none }
+  .beauty-spread { display:block; padding-top:55vw; padding-bottom:3.66rem }
+  .beauty-spread h2 { font-size:clamp(3.35rem,13vw,5.5rem) }
+  .beauty-spread picture { height:73vw; width:100% }
+  .beauty-spread picture:after { background:linear-gradient(transparent 44%,#100608 100%) }
+  .beauty-spread img { object-position:88% center }
+  .salon-feature,.salon-interview > div { display:block }
+  .salon-edit h2 { font-size:clamp(2.2rem,8.5vw,3.8rem) }
+  .salon-feature { padding-block:3.7rem 4.65rem }
+  .contact-sheet { max-width:29rem; margin:1.95rem auto 0; position:static }
+  .salon-interview article { display:block }
+  .salon-interview h2 { font-size:clamp(2.95rem,11vw,4.7rem) }
+  .salon-interview p { margin-top:.85rem }
+  .salon-interview article+article { margin-top:2.2rem }
+  .salon-signature button { font-size:12.7vw }
+}
+@media(max-width:23rem) {
+  [data-guide=salons] .guide-bar nav a { font-size:.7rem }
+  .couture-cover button { padding:.84em; font-size:.94rem }
+  .couture-cover > div span { font-size:.8rem }
+  .couture-cover > div { gap:.8rem }
+  .contact-sheet > div:first-child { font-size:.66rem }
+}

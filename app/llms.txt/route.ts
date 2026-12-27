@@ -1,3 +1,4 @@
+import { effectPricing } from "@/lib/effects";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { services } from "../services/content";
 import { projects } from "../portfolio/projects";
@@ -11,7 +12,7 @@ export function GET() {
 
 > Ghostmade is an independent web design and development studio. Prices are in Indian rupees (INR).
 
-The free private preview applies to the ₹999 website only. Pay if you approve the preview. Connecting an existing domain is free. New domain fees and premium interactive effects are separate.
+The free private preview applies to the ₹999 website only. Pay if you approve the preview. Connecting an existing domain is free. New domain fees are separate. ${effectPricing}
 
 ## Services
 
@@ -27,7 +28,7 @@ ${guides.map(g => `- [${g.headline.join(" ")}](${siteUrl}${g.path}): ${g.descrip
 - [Client portfolio](${siteUrl}/portfolio): Live business websites for ${projects.map(project => project.name).join(", ")}.
 - [Compare prices](${siteUrl}/#pricing): Package scope and exclusions.
 - [Interactive website concepts](${siteUrl}/#work): Sample designs. The demos do not take live orders or bookings.
-- [Playground](${siteUrl}/#playground): Optional effects you can add to a brief for a separate quote.
+- [Playground](${siteUrl}/#playground): Explore the included effects and add favourites to your brief.
 - [Common questions](${siteUrl}/#faq): Preview, domain, hosting and billing details.
 - [Project enquiries](${siteUrl}/#contact): Send a project brief or email ${salesEmail}.
 

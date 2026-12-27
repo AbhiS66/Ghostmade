@@ -213,3 +213,37 @@
   .portfolio h1 { font-size: 14.9vw }
   .project-choice button { font-size: 1.04rem }
 }
+
+.project-notes { width:min(87%,80rem); margin:clamp(5rem,8vw,8rem) auto }
+.project-notes header { display:flex; align-items:end; justify-content:space-between; gap:2.5rem; margin-bottom:clamp(2.5rem,5vw,5rem) }
+.project-notes .section-title { font-size:clamp(2.5rem,4.75vw,4.6rem); letter-spacing:-.053em; flex-shrink:0 }
+.project-notes .section-title span { color:var(--orange) }
+.project-notes p { color:var(--copy); line-height:1.57; font-size:clamp(1.02rem,1.32vw,1.2rem); max-width:60ch }
+.project-notes header p { max-width:36ch }
+.project-notes article { display:grid; grid-template-columns:25% 1fr auto; gap:5%; border-top:1px solid var(--line); padding-block:clamp(2rem,4vw,4rem); align-items:start }
+.project-notes h3 { font-size:clamp(1.2rem,1.64vw,1.5rem); letter-spacing:-.04em; line-height:1.16 }
+.project-notes h3:before { content:""; display:block; margin:.2rem 0 .9rem; width:1.5em; height:.5em; transform:skew(-22deg); background:var(--project) }
+.project-notes h4 { font-size:clamp(1.52rem,2.15vw,2.16rem); letter-spacing:-.04em; line-height:1.09; margin:0 0 .56em; text-wrap:balance }
+.project-notes a { display:inline-flex; gap:.2em; min-height:2.7rem; align-items:center; letter-spacing:-.025em }
+.project-notes a:hover { text-decoration:underline; text-underline-offset:.23em }
+.project-notes article > a { font-weight:710; background:color-mix(in srgb,var(--project) 40%,var(--paper)); border-radius:3em; padding:.7rem 1.25rem }
+.project-notes footer { border-top:1px solid var(--line); padding-top:2rem; display:flex; flex-wrap:wrap; gap:1rem 2.5rem; font-size:1.15rem; font-weight:680 }
+.project-notes footer a { gap:.45em }
+@media(max-width:59rem){
+  .project-notes header { flex-direction:column; align-items:start; gap:1.5rem }
+  .project-notes header p { max-width:47ch }
+  .project-notes article { grid-template-columns:1fr 2fr; gap:1rem 6% }
+  .project-notes article > div+div { grid-area:1/2/3/3 }
+  .project-notes article > a { justify-self:start }
+}
+@media(max-width:43rem){
+  .project-notes { width:min(90%,36rem); margin-block:2rem 4rem }
+  .project-notes .section-title { font-size:clamp(1.88rem,8vw,2.8rem) }
+  .project-notes article { grid-template-columns:1fr auto; align-items:center }
+  .project-notes article > div+div { grid-area:2/1/3/3 }
+  .project-notes article > a { font-size:.92rem; padding-inline:.86rem }
+  .project-notes footer { font-size:1.04rem; gap:.6rem }
+}
+@media(max-width:23rem){
+  .project-notes article { display:flex; flex-direction:column; align-items:start }
+}

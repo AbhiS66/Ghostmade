@@ -1,3 +1,4 @@
+import { includedEffects } from "./effects";
 import { concepts, directions, effects, plans } from "@/app/studio/data";
 
 type Draft = {
@@ -31,6 +32,7 @@ export function briefText(fields: BriefFields) {
     `Plan: ${fields.plan}`,
     fields.capHours && `Requested cap: ${fields.capHours} h`,
     fields.example && `Design reference: ${fields.example}`,
-    fields.extras.length > 0 && `Extras: ${fields.extras.join(", ")}`,
+    fields.extras.length > 0 && `Playground effects: ${fields.extras.join(", ")}`,
+    fields.extras.length > includedEffects && `Effects above the included ${includedEffects} to quote: ${fields.extras.length - includedEffects}`,
   ].filter(Boolean).join("\n") + "\n\nProject description:\n" + fields.project;
 }

@@ -1,0 +1,154 @@
+.blueprint {
+  --blue:#1043b9; --chalk:#fffefa; --grid:#fff2; --measure:#bfd8ff; --rule:#dee9ff70; --page: min(88%,78rem);
+  color:var(--chalk); --eyes:var(--blue); background-color:var(--blue);
+  background-image:url(/guides/grain.svg),linear-gradient(var(--grid) .5px,transparent .5px),linear-gradient(90deg,var(--grid) .5px,transparent .5px);
+  background-size:auto,2.05rem 2.05rem,2.05rem 2.05rem; overflow:clip;
+}
+[data-theme=night] .blueprint { --blue:#0b235b; --grid:#ffffff16 }
+.blueprint > header,.blueprint > main,.blueprint > footer { width:var(--page); margin-inline:auto }
+.blueprint > header { display:flex; align-items:center; gap:1.75rem; padding-block:1.25rem; border-bottom:1px solid var(--rule) }
+.blueprint .logo { margin-right:auto }
+.blueprint > header > a:not(.logo) { font-weight:620; padding-block:.7rem; letter-spacing:-.02em }
+.blueprint > header a:hover:not(.logo) { text-decoration:underline; text-underline-offset:.2em }
+.blueprint .theme:hover { background:#fff2 }
+.blueprint .modal { color:var(--ink); --eyes:var(--paper) }
+.blueprint :is(a,button,input,textarea):focus-visible { outline:3px solid #ffdc65; outline-offset:4px }
+.blueprint dialog :is(a,button,input,textarea):focus-visible { outline-color:#1654d1 }
+.draft-title { position:relative; padding:clamp(3.2rem,5vw,5rem) 0; isolation:isolate }
+.draft-title > span,.blueprint-number,.project-letter h3 {
+  text-transform:uppercase; font:680 clamp(.75rem,1.1vw,1rem)/1.3 ui-monospace,monospace; letter-spacing:.105em;
+}
+.draft-title > span { display:inline-block; padding:.48em .92em; border:1px solid; border-radius:.36em; color:#ffea6a }
+.draft-title h1 {
+  margin:.2em 0 .22em -.03em; font-weight:780; font-size:clamp(4.35rem,9.8vw,9.65rem); line-height:.91; letter-spacing:-.069em;
+}
+.draft-title h1 em { font:590 1.07em/.99 var(--hand); color:#ffeb73; letter-spacing:-.056em; display:inline-block; rotate:-5deg; margin-left:.78em }
+.draft-title p { font-size:clamp(1.1rem,1.64vw,1.45rem); max-width:46ch; line-height:1.5 }
+.plan-flight { position:absolute; top:18%; width:35%; right:1%; z-index:-1; color:#d5e6ff; overflow:visible }
+.plan-flight g { animation:paper-flight 1s var(--ease) backwards; filter:drop-shadow(0 1.1rem .4rem #0a298f55) }
+@keyframes paper-flight { from { translate:-2.4rem 3rem; opacity:0 } }
+
+.drawing-board { display:grid; grid-template-columns:41% 51%; gap:8%; align-items:start; padding-block:clamp(2.25rem,4.6vw,4rem) clamp(4rem,8vw,8rem); position:relative }
+.drawing-board:before,.draft-key:before {
+  content:""; position:absolute; left:0; top:0; width:100%; height:.8rem; border-top:1px solid var(--measure);
+  background:repeating-linear-gradient(90deg,var(--measure) 0 1px,transparent 1px .72rem) top/100% .4rem no-repeat,
+    repeating-linear-gradient(90deg,var(--measure) 0 1px,transparent 1px 3.6rem);
+}
+.worksheet { min-width:0 }
+.worksheet h2,.worksheet > label,.worksheet legend { font-size:clamp(1.14rem,1.58vw,1.45rem); font-weight:650; line-height:1.25; letter-spacing:-.031em }
+.worksheet small { font-weight:500; font-size:.87rem; letter-spacing:0; color:#d4e7ff; margin-left:.55em }
+.worksheet nav { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.1rem }
+.worksheet nav a {
+  border:1px solid var(--rule); border-radius:3rem; padding:.7rem 1.03rem; font-weight:590; line-height:1.22; letter-spacing:-.016em;
+  scroll-margin-top:8rem;
+}
+.worksheet nav a:hover { border-color:white }
+.worksheet nav [aria-current=true] { color:#0d388a; background:#ffea70; border-color:transparent }
+.worksheet > label,.worksheet fieldset { display:block; margin-top:2rem }
+.worksheet textarea,.worksheet input:not([type]) {
+  width:100%; display:block; resize:vertical; padding:.83rem .96rem; border:1px solid #bcd2ff; background:#031f653d;
+  border-radius:.55rem; font-size:1.03rem; font-weight:465; line-height:1.44; margin-top:.79rem; letter-spacing:-.01em;
+}
+.worksheet :is(textarea,input)::placeholder { color:#c9dfff }
+.worksheet fieldset { border:0; min-width:0 }
+.worksheet legend { margin-bottom:.85rem; padding:0 }
+.worksheet fieldset label { display:flex; align-items:center; gap:.73rem; min-height:2.8rem; padding:.5rem .4rem; font-size:1.025rem; line-height:1.3; font-weight:540; cursor:pointer; letter-spacing:-.015em; border-radius:.5rem }
+.worksheet fieldset label:hover { background:#fff1 }
+.worksheet fieldset input { flex-shrink:0; width:1.25rem; height:1.25rem; accent-color:#ffdf57; margin:0; cursor:pointer }
+.worksheet fieldset input:disabled { opacity:1; cursor:default }
+.worksheet fieldset label:has(:disabled) { cursor:default }
+.worksheet .blueprint-pages { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+.worksheet .blueprint-pages label { background:#031f653d; padding:.7rem; border:1px dashed var(--rule) }
+.worksheet .blueprint-pages label:has(:checked) { border:1px solid #fff8; background:#ffffff16 }
+.blueprint-pages small { font-size:.78rem; margin:0 }
+.worksheet > p,.paper-dock > small { display:block; font-size:.94rem; line-height:1.43; color:#d5e8ff; margin-top:.8rem }
+
+.paper-dock { min-width:0; align-self:start }
+.project-letter {
+  background:url(/guides/grain.svg),#fffbef; color:#222a44; color-scheme:light;
+  padding:clamp(1.8rem,3.9vw,3.65rem); position:relative; overflow-wrap:anywhere;
+  box-shadow:0 .3rem 0 -.1rem #e0d7cb,0 .53rem 0 -.2rem #fff7e3,0 1.95rem 2.5rem -.8rem #00125465; border-radius:.36rem;
+}
+.project-letter:before {
+  content:""; position:absolute; left:30%; top:-.9rem; width:40%; height:2.5rem; rotate:1deg;
+  background:repeating-linear-gradient(90deg,#edd97cbf 0 3px,#f5df87bf 3px 5px); mask:linear-gradient(#000 0 0) center/calc(100% - .79rem) 100% no-repeat,conic-gradient(from 45deg at left,#000 90deg,transparent 0) 0 0/.46rem .65rem repeat-y,conic-gradient(from 225deg at right,#000 90deg,transparent 0) 100% 0/.46rem .65rem repeat-y;
+}
+.blueprint-number { display:flex; gap:1rem; justify-content:space-between; font-size:.79rem; padding-bottom:1.2em; border-bottom:1.4px solid }
+.blueprint-number span { white-space:nowrap }
+.project-letter h2 { font:540 clamp(2.3rem,3.7vw,3.6rem)/1 var(--curvy); margin:.48em 0 .31em; letter-spacing:-.04em }
+.project-letter h3 { color:#16449a; border-bottom:1px solid #a8b3ce; padding-bottom:.44em; font-size:.83rem; margin:2.1em 0 .8em }
+.project-letter :is(p,li) { font-size:clamp(1rem,1.2vw,1.12rem); line-height:1.48; letter-spacing:-.015em }
+.project-letter ol { padding-left:1.25em }
+.project-letter li+li { margin-top:.51rem }
+.project-letter li::marker { color:#1043b9; font-weight:600 }
+.project-letter .letter-extra { white-space:pre-line; margin-top:.7em }
+.letter-check { position:absolute; bottom:-.34em; right:.28em; stroke-width:3; width:1.55em; height:1.55em; color:#fa5b24; font-size:2.7rem; rotate:-12deg; filter:drop-shadow(0 2px #fffbef) }
+.planner-files { display:flex; justify-content:center; align-items:center; gap:.92rem 2rem; margin:1.85rem auto 1.45rem; flex-wrap:wrap }
+.planner-files :is(a,button),.plan-cost button {
+  display:inline-flex; align-items:center; gap:.6em; font-weight:670; letter-spacing:-.02em; min-height:2.75rem;
+}
+.planner-files :is(a,button):hover { text-decoration:underline; text-underline-offset:.22em }
+.planner-files svg { width:1.18em }
+.plan-cost { padding:1.22rem; border:1px solid var(--rule); background:#071f69b3; border-radius:.8rem; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:1.2rem }
+.plan-cost p { font-size:1rem; margin:0 }
+.plan-cost strong { display:block; max-width:25ch; font-size:1.127em }
+.plan-cost button { color:#122542; background:#ffe456; padding:.8em 1.24em; border-radius:3em }
+.plan-cost button:hover { background:#fff7a4 }
+
+.draft-key { display:grid; grid-template-columns:38% 54%; gap:8%; padding-block:clamp(3.5rem,7vw,7rem); position:relative }
+.draft-key h2,.blueprint > footer h2 { font-size:clamp(2.38rem,4.35vw,4.4rem); letter-spacing:-.055em; line-height:1.02; text-wrap:balance }
+.draft-key h3 { font-size:clamp(1.4rem,2vw,2rem); margin-bottom:.55em; line-height:1.2; letter-spacing:-.036em }
+.draft-key p+h3 { margin-top:1.7em }
+.draft-key p { line-height:1.56; font-weight:450 }
+.draft-key a { text-decoration:underline; color:#ffea71; text-underline-offset:.2em }
+.blueprint > footer { padding-block:3.3rem; border-top:1px solid var(--rule) }
+.blueprint > footer h2 { font-size:clamp(1.65rem,3vw,2.8rem) }
+.blueprint > footer nav { display:flex; gap:.55em 1.5em; flex-wrap:wrap; margin-top:1.5rem }
+.blueprint > footer a { display:inline-flex; min-height:2.75rem; align-items:center; font-weight:620; gap:.24em }
+.blueprint > footer a:hover { color:#ffeb65 }
+@media(max-width:68rem){
+  .blueprint { --page:91% }
+  .drawing-board { grid-template-columns:44% 51%; gap:5% }
+  .blueprint-pages small { display:none }
+  .worksheet nav a { padding:.78rem .8rem; font-size:.94rem }
+}
+@media(max-width:51rem){
+  .blueprint { --page:min(90%,34rem) }
+  .blueprint > header { gap:.85em; padding-block:.9rem }
+  .draft-title h1 { font-size:clamp(2.8rem,12.2vw,4.8rem); margin-block:.35em .4em }
+  .plan-flight { width:34%; top:48%; right:-2% }
+  .draft-title p { font-size:1.08rem }
+  .drawing-board,.draft-key { grid-template-columns:minmax(0,1fr); gap:2.3rem }
+  .worksheet > label,.worksheet fieldset { margin-top:1.55rem }
+  .worksheet .blueprint-pages label { font-size:.97rem }
+  .draft-key p { font-size:1.06rem }
+  .planner-files { gap:.45rem 1.22em }
+}
+@media(max-width:30rem){
+  .blueprint .logo { font-size:1.21rem }
+  .blueprint > header { gap:.35rem; font-size:.9rem }
+  .blueprint > header .theme { width:2.4rem }
+  .plan-flight { top:43%; width:32% }
+  .project-letter { padding:2.12rem 1.25rem }
+  .blueprint-number { font-size:.7rem }
+  .blueprint .worksheet .blueprint-pages { grid-template-columns:1fr }
+  .blueprint-pages small { display:inline }
+  .planner-files { font-size:.936rem }
+}
+@media(max-width:22rem) {
+  .plan-flight { display:none }
+  .blueprint > header > a:not(.logo) { font-size:.82rem; text-align:center }
+  .blueprint > header { gap:.23rem }
+  .plan-cost button { padding-inline:.8rem; font-size:.91rem }
+}
+@media print {
+  html:has(.blueprint),.blueprint { --page:100%; background:white; color:black; color-scheme:light; overflow:visible }
+  .blueprint :is(header,footer,.draft-title,.draft-key,.worksheet,dialog),.paper-dock > :not(.project-letter) { display:none }
+  .blueprint .drawing-board { display:block; padding:0 }
+  .blueprint .drawing-board:before,.project-letter:before,.letter-check { display:none }
+  .project-letter { padding:1cm; background:white; box-shadow:none; color:#161616 }
+  .project-letter h2 { font-size:22pt }
+  .project-letter :is(h2,h3) { break-after:avoid }
+  .project-letter h3 { margin-top:1.25em }
+  .project-letter :is(p,li) { font-size:11pt; line-height:1.42; break-inside:avoid }
+}

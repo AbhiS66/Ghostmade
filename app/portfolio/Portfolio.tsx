@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { Header } from "../studio/Hero";
 import { Spark } from "../studio/marks";
 import { useProject } from "../studio/useProject";
@@ -20,7 +21,8 @@ export function Portfolio() {
   return <>
     <a className="skip" href="#portfolio">Skip to client work</a>
     <Header start={start} saved={extras.length} portfolio />
-    <main id="portfolio" className="portfolio" style={{ "--project": project.colour } as CSSProperties}>
+    <main id="portfolio">
+    <div className="portfolio" style={{ "--project": project.colour } as CSSProperties}>
       <h1>Client <span>work<span>.</span>
         <svg aria-hidden="true" viewBox="0 0 272 27" fill="none">
           <path d="M5 22Q100 -2 265 9Q189 7 114 21" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
@@ -64,6 +66,28 @@ export function Portfolio() {
         <Spark className="station-glint" />
         <Viewer project={project} step={step} />
       </div>
+    </div>
+    <section className="project-notes" aria-labelledby="case-title">
+      <header>
+        <h2 className="section-title" id="case-title">Three clinics.<br/>Three first questions<span>.</span></h2>
+        <p>How we designed physiotherapy websites for three Mumbai practices, starting with what patients need to know before they call.</p>
+      </header>
+      {projects.map((item, i) => <article key={item.slug} id={item.slug} style={{ "--project": item.colour } as CSSProperties}>
+        <div>
+          <h3>{item.name}</h3>
+          <a href={projectUrl(item)} target="_blank" rel="noopener noreferrer">{item.domain}<ArrowUpRight size={16} aria-hidden="true"/></a>
+        </div>
+        <div><h4>{item.question}</h4><p>{item.decision}</p></div>
+        <a href="#portfolio" aria-label={"Preview " + item.name} onClick={() => {
+          setSelected(i);
+          choices.current[i]?.focus({ preventScroll: true });
+        }}>Preview <ArrowUp aria-hidden="true" size={18}/></a>
+      </article>)}
+      <footer>
+        <Link href="/website-for-physiotherapists">Plan a physiotherapy website <ArrowUpRight aria-hidden="true"/></Link>
+        <Link href="/website-brief-template">Create a website brief <ArrowUpRight aria-hidden="true"/></Link>
+      </footer>
+    </section>
     </main>
     {dialogs}
   </>;

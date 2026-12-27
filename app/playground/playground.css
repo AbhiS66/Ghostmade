@@ -6,10 +6,11 @@
 [data-theme=night] .playground{background:#10100f}
 .play-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.2rem}
 .play-intro .section-title span{color:#ff642a}
-.play-intro p{color:#d0cfc8;margin-top:1.3rem;font-size:clamp(1.05rem,1.38vw,1.4rem);line-height:1.48}
+.play-intro p{max-width:56ch;color:#d0cfc8;margin-top:1.3rem;font-size:clamp(1.05rem,1.38vw,1.4rem);line-height:1.48}
 .play-scribble{
+  white-space:nowrap;
   color:#ff7846;font-family:var(--hand);font-weight:600;letter-spacing:-.02em;
-  font-size:clamp(1.5rem,2.5vw,2.5rem);transform:rotate(6deg);margin:0 3% .4rem 0;
+  font-size:clamp(1.5rem,2.5vw,2.5rem);transform:rotate(6deg);margin:0 3% .4rem 2em;
 }
 .play-scribble svg{width:2.1em;position:absolute;right:98%;top:74%}
 .instrument{
