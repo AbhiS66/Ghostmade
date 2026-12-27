@@ -68,6 +68,9 @@ export default async function GuidePage(props: Props) {
     </main>
     <footer className="guide-footer">
       <nav aria-label="More website guides">
+        <Link href={"/website-brief-template" + (id === "budget" ? "" : "#" + id)} prefetch={false}>
+          Free website brief template <ArrowUpRight aria-hidden="true" size={19}/>
+        </Link>
         {guide.related.map(other => {
           const next = guides.find(g => g.id === other)!;
           return <Link key={other} href={next.path} prefetch={false}>

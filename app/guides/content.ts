@@ -141,8 +141,8 @@ const copy: Record<GuideId, GuideCopy> = {
     related: ["restaurants", "salons", "budget"],
   },
   budget: {
-    title: "Affordable Website Design in India from ₹999",
-    description: "Estimate a website budget in rupees. Compare a ₹999 website, a ₹4,999 dashboard and capped custom work. See which costs to allow for after launch.",
+    title: "Website Cost Calculator India | Web Design from ₹999",
+    description: "Calculate your first-year website cost and annual renewals in rupees. Compare a ₹999 site, a ₹4,999 dashboard and custom development with an hourly cap.",
     headline: ["Affordable", "web design"],
     intro: "Pick a build and check the receipt. A one-page portfolio and a four-page website both start at ₹999.",
     tryIt: "Tap a key to change the receipt",

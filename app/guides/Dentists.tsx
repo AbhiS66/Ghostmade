@@ -18,7 +18,7 @@ export function Dentists({ guide, example }: Edition) {
   return <>
     <section className="grin-cover">
       <div className="grin-head">
-        <h1>Websites<br/><span>for <Grin/><Spark/></span><br/><em>dentists.</em></h1>
+        <h1>Websites<br/> <span>for <Grin/><Spark/></span><br/> <em>dentists.</em></h1>
         <p>{guide.intro}</p>
         <div>
           <Preview>Get a free preview <ArrowUpRight aria-hidden="true" /></Preview>

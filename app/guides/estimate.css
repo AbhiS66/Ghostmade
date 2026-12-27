@@ -192,6 +192,21 @@
   .ledger article h3 svg { width:.8em; height:.8em }
   .budget-stub p { font-size:1.025rem }
 }
+.year-book { margin:clamp(3rem,7vw,7rem) var(--edge) 0; display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,6rem); align-items:center }
+.year-book h2 { font-size:clamp(2.2rem,4vw,4rem); line-height:1; letter-spacing:-.052em }
+.year-book p { margin-top:1em }
+.year-sheet { background:var(--print); color:var(--sheet); border-radius:1.25rem; padding:clamp(1.2rem,3vw,3rem); font-variant-numeric:tabular-nums }
+.year-sheet a { display:inline-block; text-decoration:underline; text-underline-offset:.25em; font-weight:680; padding:.35rem 0 }
+.year-sheet fieldset { display:grid; min-width:0; grid-template-columns:1fr 1fr; gap:1rem; border:0; margin:1.45rem 0 }
+.year-sheet label { display:grid; gap:.45em; font-size:.95rem; min-width:0 }
+.year-sheet label span { display:flex; align-items:center; gap:.45em; border:1px solid; border-radius:.45em; padding:.7em; min-width:0 }
+.year-sheet input { min-width:0; width:100%; border:0; padding:0; background:none; font:600 1.1rem/1.3 var(--mono) }
+.year-sheet input::placeholder { color:inherit; opacity:.8 }
+.year-sheet [role=status] { border-block:1px dashed; padding-block:.7rem }
+.year-sheet p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2em; margin:0; font-size:clamp(1rem,1.65vw,1.4rem) }
+.year-sheet small { display:block; margin-top:1.25rem; line-height:1.5 }
+@media(max-width:55rem) { .year-book { grid-template-columns:1fr } }
+@media(max-width:29rem) { .year-sheet fieldset { grid-template-columns:1fr } }
 @media print {
   html:has(.budget-print), html .guide-page[data-guide=budget] { background:white; color:black; color-scheme:light; --eyes:white }
   [data-guide=budget] > :not(main),[data-guide=budget] > main > :not(.budget-print) { display:none }

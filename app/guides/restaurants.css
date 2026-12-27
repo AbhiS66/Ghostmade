@@ -89,6 +89,7 @@
 .table-talk summary { font-size:clamp(1.16rem,1.72vw,1.52rem); font-weight:680; letter-spacing:-.04em; padding-block:1em; display:flex; align-items:center; justify-content:space-between; gap:.8em }
 .table-talk details > :is(p,div) { margin-bottom:1.55em }
 .last-call { position:relative; display:grid; grid-template-columns:41% 48%; align-items:center; gap:11%; padding:clamp(3.5rem,6vw,6rem) var(--edge); overflow:clip }
+.last-call picture { display:contents }
 .last-call img { width:114%; max-width:none; filter:drop-shadow(.5rem 1rem .5rem #38030055); rotate:-13deg; transition:rotate 1.8s var(--ease) }
 .last-call:hover img { rotate:22deg }
 .last-call h2 { margin-top:0 }

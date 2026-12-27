@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "../studio/marks";
 import { ThemeSwitch } from "../studio/Hero";
-import { JsonLd, pageMetadata, plannerGraph } from "../seo";
+import { JsonLd, pageMetadata, toolGraph } from "../seo";
 import { planner } from "../search";
 import { directory } from "../guides/directory";
 import { Planner } from "./Planner";
@@ -24,7 +24,7 @@ function Plane() {
 
 export default function BriefTemplate() {
   return <div className="blueprint">
-    <JsonLd graph={plannerGraph()} />
+    <JsonLd graph={toolGraph(planner, "Website brief template")} />
     <a className="skip" href="#worksheet">Skip to the brief builder</a>
     <header>
       <Logo href="/" />
@@ -49,7 +49,7 @@ export default function BriefTemplate() {
           <h3>A page list with a job for each page</h3>
           <p>Start with the question a visitor asks. A restaurant’s menu answers what’s available. Its visit page answers where to park. Combine pages when both questions fit comfortably on one screen.</p>
           <h3>Who does what after the click</h3>
-          <p>A link can open a conversation. A <Link href="/services/website-dashboard">booking dashboard</Link> can store the request and let staff approve it. Describe what needs to be saved, who can see it and who confirms it.</p>
+          <p>A <Link href="/whatsapp-link-generator">WhatsApp link</Link> can open a conversation. A <Link href="/services/website-dashboard">booking dashboard</Link> can store the request and let staff approve it. Describe what needs to be saved, who can see it and who confirms it.</p>
           <h3>Materials, budget and a launch check</h3>
           <p>List the photos and copy you have, what’s missing and who signs off. Use the <Link href="/affordable-website-design">website cost calculator</Link> to check the build price and allow for renewals.</p>
         </div>

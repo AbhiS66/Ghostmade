@@ -16,7 +16,7 @@ export function Business({ guide, example }: Edition) {
     <section className="market">
       <div className="market-awning" aria-hidden="true" />
       <div className="market-title">
-        <h1>Small business<br/><em>websites</em><Flower /></h1>
+        <h1>Small business<br/> <em>websites</em><Flower /></h1>
       </div>
       <div className="market-window">
         <div className="market-copy">

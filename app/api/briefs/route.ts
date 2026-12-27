@@ -1,10 +1,26 @@
 import { and, count, eq, gt } from "drizzle-orm";
 import { z } from "zod";
 import { briefFields, type BriefFields } from "@/lib/brief";
+import { directory } from "@/app/guides/directory";
+import { resources } from "@/app/search";
 import { allowEmailAttempt, sendBrief } from "./mail";
 import { getDb } from "@/db";
 import { projectBriefs } from "@/db/schema";
-import { plans, concepts, effects, directions } from "@/app/studio/data";
+import { plans, servicePlans, concepts, effects, directions } from "@/app/studio/data";
+
+// A submission page helps us see which guides produce enquiries. Never log raw referrers.
+const publicPaths = new Set(["/", "/portfolio", ...resources.map(p => p.path),
+  ...directory.map(g => "/" + g.slug), ...servicePlans.map(p => "/services/" + p.slug)]);
+
+function submittedFrom(request: Request) {
+  const referrer = request.headers.get("referer");
+  if (!referrer) return "unknown";
+  try {
+    const page = new URL(referrer);
+    if (page.host === request.headers.get("host") && publicPaths.has(page.pathname)) return page.pathname;
+  } catch { /* A referrer is optional. */ }
+  return "unknown";
+}
 
 const schema = z.object({
   id: z.string().uuid(),
@@ -62,7 +78,10 @@ export async function POST(request: Request) {
   const fields = briefFields(result.data);
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const db = getDb();
-  if (!apiKey && !db) return unavailable();
+  if (!apiKey && !db) {
+    console.error("Brief delivery unavailable: no email or storage configured");
+    return unavailable();
+  }
 
   let status = 201;
   if (db) {
@@ -83,10 +102,13 @@ export async function POST(request: Request) {
       // Retry after an interrupted send even if the database write succeeded.
       // Resend deduplicates identical requests with the same brief ID.
       if (await sendBrief(apiKey, id, fields) === "conflict") return conflict();
-    } catch {
+    } catch (error) {
+      // Keep delivery diagnostics in server logs without exposing provider details to the browser.
+      console.error("Brief email delivery failed", error instanceof Error ? error.name : "Unknown error");
       return unavailable();
     }
   }
+  console.info("Brief accepted", { page: submittedFrom(request), plan: result.data.plan, reference: id.slice(0, 8).toUpperCase() });
   return response(status);
 }
 

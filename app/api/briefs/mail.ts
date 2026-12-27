@@ -30,6 +30,7 @@ export async function sendBrief(apiKey: string, id: string, fields: BriefFields)
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      "User-Agent": "Ghostmade/1.0 (https://www.ghostmade.in)",
       "Idempotency-Key": `ghostmade-brief/${id}`,
     },
     body: JSON.stringify({
@@ -41,10 +42,10 @@ export async function sendBrief(apiKey: string, id: string, fields: BriefFields)
     }),
     signal: AbortSignal.timeout(8000),
   });
-  const data = await result.json() as { id?: string; name?: string };
-  if (result.status === 409 && data.name === "invalid_idempotent_request") return "conflict";
-  if (!result.ok || !data.id) {
-    console.error("Brief email rejected", result.status, data.name);
+  const data = await result.json().catch(() => null) as { id?: string; name?: string } | null;
+  if (result.status === 409 && data?.name === "invalid_idempotent_request") return "conflict";
+  if (!result.ok || !data?.id) {
+    console.error("Brief email rejected", result.status, typeof data?.name === "string" && /^[a-z_]{1,60}$/.test(data.name) ? data.name : "unrecognized response");
     throw new Error("Email could not be confirmed.");
   }
   return "accepted";

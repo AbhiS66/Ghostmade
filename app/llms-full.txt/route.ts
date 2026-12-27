@@ -2,6 +2,7 @@ import { effectPricing } from "@/lib/effects";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { projects, projectUrl } from "../portfolio/projects";
 import { services } from "../services/content";
+import { resources } from "../search";
 import { guides } from "../guides/content";
 
 export const dynamic = "force-static";
@@ -17,6 +18,7 @@ export function GET() {
       service.intro,
       ...service.sections.map(([q, a]) => `### ${q}\n\n${a}`),
     ]),
+    ...resources.map(page => `## [${page.title.split(" | ")[0]}](${siteUrl}${page.path})\n\n${page.description}`),
     "## Website planning guides",
     "The interactive examples use illustrative details and prices. Only the projects in Client websites represent live client work.",
     ...guides.flatMap(guide => [

@@ -70,7 +70,7 @@ export function Portfolio() {
     <section className="project-notes" aria-labelledby="case-title">
       <header>
         <h2 className="section-title" id="case-title">Three clinics.<br/>Three first questions<span>.</span></h2>
-        <p>How we designed physiotherapy websites for three Mumbai practices, starting with what patients need to know before they call.</p>
+        <p>Explore three <Link href="/website-design-mumbai">Mumbai website design projects</Link>. Each practice wanted to answer a different question before a patient picked up the phone.</p>
       </header>
       {projects.map((item, i) => <article key={item.slug} id={item.slug} style={{ "--project": item.colour } as CSSProperties}>
         <div>

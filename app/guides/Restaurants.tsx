@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Utensils, Plus } from "lucide-react";
 import { Preview } from "./GuideStudio";
@@ -25,6 +26,7 @@ export function Restaurants({ guide, example }: Edition) {
         <span>From the kitchen</span>
         <h2>One order,<br/><em>to go.</em></h2>
         <p>Try a pickup request. Your guests choose a dish and time, then send the details on WhatsApp. Your kitchen confirms the order.</p>
+        <Link href="/whatsapp-link-generator">Make a WhatsApp pickup link <ArrowUpRight size={17} aria-hidden="true" /></Link><br/>
         <a href="#courses">See the full site plan <ArrowDown size={17} aria-hidden="true" /></a>
       </div>
       <Ticket />
@@ -45,7 +47,10 @@ export function Restaurants({ guide, example }: Edition) {
       </div>
     </section>
     <aside className="last-call">
-      <Image src="/guides/pasta.webp" width={840} height={840} alt="" unoptimized />
+      <picture>
+        <source media="(max-width: 560px)" type="image/avif" srcSet="/guides/pasta-sm.avif" />
+        <Image src="/guides/pasta.webp" width={840} height={840} alt="" unoptimized />
+      </picture>
       <div><h2>Send us<br/>your menu.</h2>
         <p>Start with a few favourites, your hours and a location.</p>
         <Preview>Preview my site <ArrowUpRight aria-hidden="true" /></Preview>

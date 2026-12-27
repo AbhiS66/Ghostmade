@@ -56,7 +56,9 @@ function Estimate({ plan, hours, setPlan, setHours }: {
   </div>;
 }
 
-function PrintedEstimate({ guide, plan, hours }: { guide: Guide; plan: Plan; hours: number }) {
+const costLabels = ["First year domain", "First year hosting", "Domain renewal", "Hosting renewal"];
+
+function PrintedEstimate({ guide, plan, hours, annual }: { guide: Guide; plan: Plan; hours: number; annual: string }) {
   const custom = plan.id === "custom";
   const line = guide.steps[servicePlans.indexOf(plan)];
   return <section className="budget-print">
@@ -65,6 +67,7 @@ function PrintedEstimate({ guide, plan, hours }: { guide: Guide; plan: Plan; hou
     <p>{plan.label} · {rupees(plan.amount)}{custom && " × " + hours + (hours === 1 ? " hour" : " hours")}</p>
     <strong>{custom ? "Maximum" : "Build price"} {rupees(plan.amount * (custom ? hours : 1))}</strong>
     <p>{custom ? "You pay for the time worked up to your agreed cap. We’ll confirm the scope and the limit with you before starting." : line[1]}</p>
+    {annual && <p>{annual}</p>}
     <p>{effectPricing}</p>
     <p>{guide.steps[3][1]}</p>
     <p>Indicative estimate in INR. For a written quote, email {salesEmail}.</p>
@@ -74,6 +77,12 @@ function PrintedEstimate({ guide, plan, hours }: { guide: Guide; plan: Plan; hou
 export function Budget({ guide }: { guide: Guide }) {
   const [plan, setPlan] = useState<Plan>(servicePlans[0]);
   const [hours, setHours] = useState(5);
+  const [costs, setCosts] = useState(() => costLabels.map(() => ""));
+  const build = plan.amount * (plan.id === "custom" ? hours : 1);
+  const firstYear = build + Number(costs[0]) + Number(costs[1]);
+  const renewal = Number(costs[2]) + Number(costs[3]);
+  const annual = costs.some(Boolean) ? "Your inputs · " + costLabels.map((label, i) => label + " " + rupees(Number(costs[i]))).join(", ") +
+    ". Year one including build " + rupees(firstYear) + ". Annual renewal " + rupees(renewal) + ". Blank fields count as zero." : "";
   const { start, dialogs } = useProject(plan.id, {
     capHours: plan.id === "custom" ? hours : undefined,
     onCapChange: plan.id === "custom" ? setHours : undefined,
@@ -85,8 +94,8 @@ export function Budget({ guide }: { guide: Guide }) {
   return <>
     <section className="budget-hero">
       <div className="budget-head">
-        <div className="budget-label">Affordable web design <i/> INR</div>
-        <h1>Website<br/><span>pricing<em>.</em>
+        <div className="budget-label">Website cost calculator <i/> INR</div>
+        <h1>Website<br/> <span>pricing<em>.</em>
           <svg viewBox="0 0 409 33" fill="none" aria-hidden="true">
             <path pathLength="1" stroke="currentColor" strokeLinecap="round" strokeWidth="7" d="M6 25C110 6 296-1 396 8Q233 11 144 27"/>
           </svg>
@@ -104,7 +113,7 @@ export function Budget({ guide }: { guide: Guide }) {
           </button>
         </div>
         <p>Domain registration and hosting are separate.</p>
-        <a href="#plan">See the breakdown <ArrowDown size={17} aria-hidden="true" /></a>
+        <a href="#annual-cost">Add annual costs <ArrowDown size={17} aria-hidden="true" /></a>
       </div>
     </section>
 
@@ -128,6 +137,31 @@ export function Budget({ guide }: { guide: Guide }) {
       </div>
     </section>
 
+    <section className="year-book" id="annual-cost">
+      <div>
+        <h2>What will the website cost each year?</h2>
+        <p>Use your provider’s prices in whole rupees, including tax. Enter the full 12 months of hosting. Leave out any fees you’ve already paid. Blank fields count as ₹0.</p>
+        <p>For example, a ₹999 build with a ₹700 domain and ₹1,800 hosting costs ₹3,499 in year one. If the domain renews at ₹1,000 and hosting stays the same, the next year costs ₹2,800. These sample fees illustrate the maths.</p>
+      </div>
+      <div className="year-sheet">
+        <a href="#estimate">{plans[plan.id].key} {plan.id === "custom" ? "cap" : "build"} · {rupees(build)} · Change</a>
+        <fieldset>
+          <legend className="sr-only">Your domain and hosting prices in rupees</legend>
+          {costLabels.map((label,i) => <label key={label}>{label}
+            <span>₹<input type="text" inputMode="numeric" placeholder="0" value={costs[i]}
+              onChange={e => {
+                const value = e.target.value.replace(/[₹,\s]/g,"");
+                if (/^\d{0,8}$/.test(value)) setCosts(previous => previous.map((cost,index) => index === i ? value : cost));
+              }}/></span>
+          </label>)}
+        </fieldset>
+        <div role="status">
+          <p>Year one{plan.id === "custom" ? " at cap" : ""} <strong>{rupees(firstYear)}</strong></p>
+          <p>Yearly renewal <strong>{rupees(renewal)}</strong></p>
+        </div>
+        <small>Includes only the selected build and the fees you enter. Ongoing edits are separate.</small>
+      </div>
+    </section>
     <section className="budget-notes">
       <h2>Before you pay</h2>
       {guide.questions.map(([q, a]) => <details key={q}>
@@ -142,7 +176,7 @@ export function Budget({ guide }: { guide: Guide }) {
       </div>
       {action}
     </aside>
-    <PrintedEstimate guide={guide} plan={plan} hours={hours} />
+    <PrintedEstimate guide={guide} plan={plan} hours={hours} annual={annual} />
     {dialogs}
   </>;
 }

@@ -13,7 +13,7 @@ type ServiceCopy = {
 
 const copy: Record<typeof servicePlans[number]["id"], ServiceCopy> = {
   website: {
-    title: "Custom 1–4 Page Website Design for ₹999",
+    title: "₹999 Website Design Package | 1–4 Custom Pages",
     heading: "Custom 1–4 page websites",
     description: "Get a custom 1–4 page website for ₹999. See a private preview before paying, with mobile layouts, maps and WhatsApp links included.",
     intro: "Give customers one place to see your work, find your shop and get in touch. Preview the whole site before you decide to pay.",
@@ -28,10 +28,10 @@ const copy: Record<typeof servicePlans[number]["id"], ServiceCopy> = {
     ],
   },
   dashboard: {
-    title: "Website with a Booking or Stock Dashboard for ₹4,999",
-    heading: "Website with a dashboard",
+    title: "Website with Admin Panel from ₹4,999 in India",
+    heading: "Website with an admin panel",
     description: "Manage bookings or stock with a custom website and private dashboard for ₹4,999. Includes a database, login and one workflow. Try a booking demo.",
-    intro: "Put one everyday job online. Let customers request a booking or give your team a place to keep stock figures up to date.",
+    intro: "A private dashboard lets your team approve booking requests or update stock. Choose one workflow and try it from both sides.",
     demo: "ridge",
     demoLabel: "Try both sides of a booking",
     sections: [

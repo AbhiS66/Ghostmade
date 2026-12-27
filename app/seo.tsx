@@ -3,7 +3,7 @@ import { salesEmail, siteUrl } from "@/lib/site";
 import { services, type Service } from "./services/content";
 import type { Guide } from "./guides/content";
 import { projects, projectUrl } from "./portfolio/projects";
-import { guidePage, home, planner, portfolio, servicePage, type SearchPage } from "./search";
+import { guidePage, home, mumbai, portfolio, servicePage, type SearchPage } from "./search";
 
 export function pageMetadata({ path, title, description, image, imageAlt }: SearchPage): Metadata {
   const url = siteUrl + path;
@@ -23,6 +23,8 @@ const studio = {
   url: siteUrl + "/",
   logo: siteUrl + "/icon-512.png",
   email: salesEmail,
+  description: "Independent website design and custom software development for businesses in India.",
+  areaServed: { "@type": "Country", name: "India" },
 };
 
 const publisher = { "@id": studio["@id"] };
@@ -45,7 +47,7 @@ function serviceNode(service: Service) {
   const url = siteUrl + service.path;
   return {
     "@type": "Service", "@id": url + "#service", url,
-    name: service.heading, description: service.description, provider: publisher, offers: offer(service),
+    name: service.heading, description: service.description, areaServed: { "@type": "Country", name: "India" }, provider: publisher, offers: offer(service),
   };
 }
 
@@ -116,11 +118,20 @@ export function guideGraph(guide: Guide) {
   });
 }
 
-export function plannerGraph() {
-  return pageGraph(planner, "Website brief template", {
-    "@type": "WebApplication", name: "Ghostmade website brief planner",
-    url: siteUrl + planner.path, operatingSystem: "Any", applicationCategory: "BusinessApplication",
-    description: planner.description, publisher,
+export function mumbaiGraph() {
+  return pageGraph(mumbai, "Website design in Mumbai", {
+    "@type": "Service", "@id": siteUrl + mumbai.path + "#service", url: siteUrl + mumbai.path,
+    name: "Website design for Mumbai businesses", provider: publisher, serviceType: "Website design",
+    areaServed: { "@type": "City", name: "Mumbai", containedInPlace: { "@type": "Country", name: "India" } },
+    offers: offer(services.find(service => service.id === "website")!),
+  });
+}
+
+export function toolGraph(page: SearchPage, name: string) {
+  return pageGraph(page, name, {
+    "@type": "WebApplication", name,
+    url: siteUrl + page.path, operatingSystem: "Any", applicationCategory: "BusinessApplication",
+    description: page.description, publisher,
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
   });
 }

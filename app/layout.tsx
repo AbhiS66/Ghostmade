@@ -9,6 +9,7 @@ import "./studio/concepts.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Ghostmade",
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
   icons: {
     icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
     apple: { url: "/icon-180.png", sizes: "180x180" },

@@ -18,7 +18,7 @@ export function Physio({ guide, example }: Edition) {
     <section className="track-start">
       <Lanes />
       <div className="track-title">
-        <span className="track-mark"><i/> Physiotherapy clinic design</span>
+        <span className="track-mark"><i/> Physiotherapy website design</span>
         <h1>Physio <em>websites</em></h1>
         <p>{guide.intro}</p>
         <div>
@@ -35,7 +35,7 @@ export function Physio({ guide, example }: Edition) {
         <h2>Live in Mumbai<span>.</span></h2>
         <Link href="/portfolio">Full portfolio <ArrowUpRight aria-hidden="true" /></Link>
       </header>
-      <p>Three physiotherapy websites we built for local practices.</p>
+      <p>Explore three clinic sites or see how we <Link href="/website-design-mumbai" style={{ textDecoration: "underline", textUnderlineOffset: ".2em" }}>design websites for Mumbai businesses</Link>.</p>
       <Clinics />
     </section>
 
@@ -51,18 +51,18 @@ export function Physio({ guide, example }: Edition) {
     </section>
 
     <section className="track-finish">
+      <div className="track-bib">
+        <span className="track-mark"><i/> Physiotherapy</span>
+        <strong>₹999</strong>
+        <p>See your clinic site before you pay.</p>
+        <Preview className="track-start-button">Start my preview <ArrowUpRight aria-hidden="true" /></Preview>
+      </div>
       <div>
         <h2>Clinic Q&amp;A</h2>
         {guide.questions.map(([q,a]) => <details key={q}>
           <summary>{q}<Plus aria-hidden="true"/></summary><p>{a}</p>
         </details>)}
         <details><summary>What does the build include?<Plus aria-hidden="true"/></summary><Offer /></details>
-      </div>
-      <div className="track-bib">
-        <span className="track-mark"><i/> Physiotherapy</span>
-        <strong>₹999</strong>
-        <p>See your clinic site before you pay.</p>
-        <Preview className="track-start-button">Start my preview <ArrowUpRight aria-hidden="true" /></Preview>
       </div>
     </section>
   </>;

@@ -48,6 +48,8 @@ export default async function ServicePage(props: Props) {
     <footer>
       <a className="text-link" href={"mailto:"+salesEmail}>{salesEmail}</a>
       <nav aria-label="Other services">
+        <Link href="/website-brief-template">Write a website brief <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        {service.id === "website" && <Link href="/website-design-mumbai">Mumbai client examples <ArrowUpRight size={18} aria-hidden="true" /></Link>}
         <Link href="/#businesses">Browse industries <ArrowUpRight size={18} aria-hidden="true" /></Link>
         <Link href="/affordable-website-design">Cost calculator <ArrowUpRight size={18} aria-hidden="true" /></Link>
         {services.filter(other => other.id !== service.id).map(other =>

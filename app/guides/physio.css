@@ -26,7 +26,7 @@
 @keyframes sprint { from { translate:-.35em; opacity:0; text-shadow: -.1em 0 #d1fb4460,-.25em 0 #d1fb4430 } }
 .track-title p { font-size:clamp(1.08rem,3.65cqw,1.45rem); line-height:1.43; max-width:36ch; font-weight:480 }
 .track-title > div { display:flex; align-items:center; gap:1rem 1.8rem; margin-block:clamp(1.55rem,5cqw,2.3rem) 1rem; flex-wrap:wrap }
-.track-start-button,.track-title a,.track-clients a:not(.clinic-screen a) {
+.track-start-button,.track-title a,.track-clients header a,.track-report a {
   display:inline-flex; align-items:center; gap:.6em; font-weight:740; letter-spacing:-.025em; min-height:2.75rem;
 }
 .track-start-button { font-size:1.07rem; background:var(--speed); color:#0a2314; padding:1em 1.8em 1em 1.45em; border-radius:.35rem; clip-path:polygon(0 0,100% 0,93% 100%,0 100%) }
@@ -58,8 +58,8 @@
 .track-report p { min-height:4.6em; font-size:clamp(1rem,1.24vw,1.15rem) }
 .track-report a { margin-top:.7rem; overflow-wrap:anywhere }
 .clinic-screen { grid-area:1/2/3/3; display:grid }
-.clinic-screen a { grid-area:1/1; position:relative; padding-bottom:5%; perspective:1100px; visibility:hidden }
-.clinic-screen a[data-chosen=true] { visibility:visible }
+.clinic-screen a { grid-area:1/1; position:relative; padding-bottom:5%; perspective:1100px; display:none }
+.clinic-screen a[data-chosen=true] { display:block }
 .clinic-screen img { width:92%; border-radius:1.1vw; border:.32vw solid #111d18; box-shadow:0 1.7rem 2.8rem -1.5rem #081b1580; transition:transform .55s var(--ease) }
 .clinic-screen img+img { position:absolute; width:25%; right:0; bottom:0; border-radius:14% / 7%; box-shadow:0 .8rem 1.75rem #0c231e55 }
 .clinic-screen [data-chosen=true] img { animation:relay-screen .7s var(--ease) backwards }
@@ -75,14 +75,14 @@
 .track-plan li span { font:400 clamp(2.9rem,5.7vw,5.6rem)/1 var(--narrow); transform:skew(-8deg); color:transparent; -webkit-text-stroke:.025em #132719; transition:color .33s,translate .55s var(--ease) }
 .track-plan li:hover span { color:#132719; translate:12% }
 .track-plan h3 { font-size:clamp(1.65rem,2.95vw,2.8rem); letter-spacing:-.048em; line-height:1.06 }
-.track-finish { display:grid; align-items:center; grid-template-columns:52% 37%; gap:11%; position:relative }
+.track-finish { display:grid; align-items:start; grid-template-columns:52% 37%; gap:11%; position:relative }
 .track-finish:before { content:""; position:absolute; inset:0 0 auto; height:2rem; background:conic-gradient(var(--speed) 25%,transparent 25% 50%,var(--speed) 50% 75%,transparent 75%) 0 0/2rem 2rem }
 .track-finish h2 { margin-bottom:.52em }
 .track-finish details { border-top:1px solid var(--fine) }
 .track-finish summary { display:flex; align-items:center; justify-content:space-between; gap:1.3em; font-weight:650; letter-spacing:-.025em; font-size:clamp(1.1rem,1.45vw,1.4rem); padding-block:1.05em }
 .track-finish summary svg { color:var(--speed) }
 .track-finish details > :is(p,div) { margin-bottom:1.3rem; color:#e1eddc }
-.track-bib { color:#10291f; padding:10% 5%; text-align:center; background:url(/guides/grain.svg),#f9fbeb; transform:rotate(4deg); border-block:.82em solid #ff6432; box-shadow:0 1.5em 2em #0003 }
+.track-bib { grid-area:1/2; color:#10291f; padding:10% 5%; text-align:center; background:url(/guides/grain.svg),#f9fbeb; transform:rotate(4deg); border-block:.82em solid #ff6432; box-shadow:0 1.5em 2em #0003 }
 .track-bib .track-mark { justify-content:center }
 .track-bib strong { display:block; font-size:clamp(4.5rem,8.7vw,8rem); letter-spacing:-.065em; font-weight:900; line-height:1.2 }
 .track-bib .track-start-button { margin-top:1.4rem; background:#112e20; color:var(--speed) }
@@ -119,6 +119,6 @@
   .track-plan li p { grid-column:1/-1 }
   .track-plan li span { color:#132719 }
   .track-finish { padding-top:5.5rem }
-  .track-bib { width:min(94%,24rem); margin:auto; padding:2.5rem 1rem }
+  .track-bib { grid-area:auto; width:min(94%,24rem); margin:0 auto 1rem; padding:2.5rem 1rem }
   .track-plan p,.track-finish p { font-size:1.04rem }
 }

@@ -12,15 +12,15 @@ export type SearchPage = {
 
 export const home: SearchPage = {
   path: "/",
-  title: "Website Design from ₹999 & Custom Software | Ghostmade",
-  description: "Get a custom 1–4 page website for ₹999. Preview it free and pay only if you approve. Explore Ghostmade’s ₹4,999 dashboards and custom software services in India.",
+  title: "Website Design in India from ₹999 | Ghostmade",
+  description: "Get a custom 1–4 page business website for ₹999. See live Mumbai clinic sites, try a booking dashboard and preview your website free before you pay.",
   image: "/images/share.jpg",
   imageAlt: "Ghostmade website design and development studio",
 };
 
 export const portfolio: SearchPage = {
   path: "/portfolio",
-  title: "Web Design Portfolio | Three Mumbai Clinics | Ghostmade",
+  title: "Physiotherapy Website Examples | 3 Mumbai Clinics | Ghostmade",
   description: "Compare desktop and mobile websites for My Rehab Physio, PhysioNOW and Adapt Physiotherapy. See how each clinic handles locations, home visits and enquiries.",
   image: "/images/portfolio.jpg",
   imageAlt: "A Ghostmade portfolio preview on a vintage desktop monitor",
@@ -33,6 +33,24 @@ export const planner: SearchPage = {
   image: "/images/website-brief.jpg",
   imageAlt: "An example website project brief beside the Ghostmade planning worksheet",
 };
+
+export const mumbai: SearchPage = {
+  path: "/website-design-mumbai",
+  title: "Website Design in Mumbai for Small Businesses | Ghostmade",
+  description: "Compare three Mumbai clinic websites and plan a shop, multi-branch or home service site. Get a private preview of a 1–4 page website for ₹999 before paying.",
+  image: "/images/website-design-mumbai.jpg",
+  imageAlt: "A Mumbai local train beside Ghostmade’s website design guide",
+};
+
+export const whatsapp: SearchPage = {
+  path: "/whatsapp-link-generator",
+  title: "Free WhatsApp Link & QR Code Generator for India | Ghostmade",
+  description: "Turn a +91 mobile number into a WhatsApp chat link with a prefilled message. Copy the wa.me link or download a QR code for your menu, shop or clinic. No signup.",
+  image: "/images/whatsapp-link-generator.jpg",
+  imageAlt: "Ghostmade’s WhatsApp link maker with a business enquiry and a QR card",
+};
+
+export const resources = [mumbai, planner, whatsapp];
 
 const guideImages: Record<GuideId, string> = {
   physio: "A runner in motion above a clinic and home visit selector",

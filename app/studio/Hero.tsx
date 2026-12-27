@@ -245,7 +245,7 @@ export function Hero({start,like}:{start:StartBrief,like:(style:Direction)=>void
     <div className="poster-wrap">
     <Artboard look={look} choose={next=>{like(next);setLook(next)}}><Mascot pixel={look==="arcade"}/></Artboard>
     <div className="hero-copy">
-      <p>A custom 1–4 page website.<br/>See it first. Pay only if you love it.</p>
+      <p>A custom 1–4 page business website.<br/> See it first. Pay only if you love it.</p>
       <div className="hero-buttons">
         <button className="button orange" onClick={()=>start("website")}>
           <Eye className="eye" size={22} aria-hidden="true" />Get a free preview

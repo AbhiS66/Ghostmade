@@ -4,17 +4,18 @@ import assert from "node:assert/strict";
 // Read the HTML a crawler gets, without running client-side JavaScript.
 const port = Number(process.env.PORT ?? 5173);
 assert.ok(Number.isInteger(port) && port > 0 && port <= 65535);
-const local = "http://127.0.0.1:" + port;
 const canonical = "https://www.ghostmade.in";
+const base = process.env.GHOSTMADE_LIVE === "1" ? canonical : "http://127.0.0.1:" + port;
 const expected = [
-  "/", "/portfolio", "/services/website-design", "/services/website-dashboard", "/services/custom-software",
+  "/", "/portfolio", "/website-brief-template", "/website-design-mumbai", "/whatsapp-link-generator", "/services/website-design", "/services/website-dashboard", "/services/custom-software",
   "/website-for-physiotherapists", "/website-for-doctors", "/website-for-dentists", "/website-for-restaurants",
   "/website-for-salons", "/website-for-small-businesses", "/affordable-website-design",
 ];
 
 async function read(path) {
-  const response = await fetch(local + path, { redirect: "manual" });
+  const response = await fetch(base + path, { redirect: "manual" });
   assert.equal(response.status, 200, path);
+  assert.doesNotMatch(response.headers.get("x-robots-tag") ?? "", /\b(noindex|none)\b/i, path);
   return response.text();
 }
 
@@ -27,6 +28,15 @@ test("The sitemap and public text files point to the same canonical pages", asyn
     ["/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"].map(read)
   );
   const locations = Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  const pictures = [...map.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m => m[1]);
+  assert.ok(pictures.length >= locations.length);
+  for (const image of new Set(pictures)) {
+    const url = new URL(image);
+    assert.equal(url.origin, canonical);
+    const response = await fetch(base + url.pathname, { method: "HEAD", redirect: "manual" });
+    assert.equal(response.status, 200, image);
+    assert.match(response.headers.get("content-type"), /^image\//);
+  }
   assert.equal(locations.length, new Set(locations).size);
   assert.deepEqual(locations.sort(), expected.map(path => canonical + path).sort());
   assert.ok(robots.includes("Sitemap: " + canonical + "/sitemap.xml"));
@@ -50,6 +60,7 @@ test("Each page has a unique title and description, one heading, structured data
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = meta("description");
     const image = meta("og:image");
+    assert.doesNotMatch(meta("robots") ?? "", /\b(noindex|none)\b/i, path);
     assert.ok(title && !titles.has(title), path + " title");
     assert.ok(description && !descriptions.has(description), path + " description");
     assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, path);
@@ -59,7 +70,7 @@ test("Each page has a unique title and description, one heading, structured data
     assert.equal(meta("og:title"), title);
     assert.ok(image?.startsWith(canonical + "/") && !images.has(image), path + " image");
     assert.equal(meta("twitter:image"), image);
-    const response = await fetch(local + new URL(image).pathname, { method: "HEAD", redirect: "manual" });
+    const response = await fetch(base + new URL(image).pathname, { method: "HEAD", redirect: "manual" });
     assert.equal(response.status, 200, image);
     assert.match(response.headers.get("content-type"), /^image\//);
     const json = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)?.[1];
@@ -85,7 +96,7 @@ test("Each page has a unique title and description, one heading, structured data
 
 test("Unknown pages are not indexed as landing pages", async () => {
   for (const path of ["/website-for-missing-example", "/services/missing-example"]) {
-    const response = await fetch(local + path, { redirect: "manual" });
+    const response = await fetch(base + path, { redirect: "manual" });
     assert.equal(response.status, 404, path);
   }
 });

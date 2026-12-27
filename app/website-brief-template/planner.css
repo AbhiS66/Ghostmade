@@ -20,7 +20,7 @@
 }
 .draft-title > span { display:inline-block; padding:.48em .92em; border:1px solid; border-radius:.36em; color:#ffea6a }
 .draft-title h1 {
-  margin:.2em 0 .22em -.03em; font-weight:780; font-size:clamp(4.35rem,9.8vw,9.65rem); line-height:.91; letter-spacing:-.069em;
+  margin:.2em 0 .22em -.03em; font-weight:780; font-size:clamp(4.35rem,9.8vw,9.65rem); line-height:.91; letter-spacing:-.052em;
 }
 .draft-title h1 em { font:590 1.07em/.99 var(--hand); color:#ffeb73; letter-spacing:-.056em; display:inline-block; rotate:-5deg; margin-left:.78em }
 .draft-title p { font-size:clamp(1.1rem,1.64vw,1.45rem); max-width:46ch; line-height:1.5 }

@@ -212,7 +212,9 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
           <button type="submit" className="button orange">
             {pending?<><LoaderCircle className="spinner" size={21} aria-hidden="true"/>Sending brief…</>:<>{free?"Request my preview":"Send my brief"}<Send size={18} aria-hidden="true"/></>}
           </button>
-          <p className="privacy-line">We’ll use these details only to discuss your project.</p>
+          <p className="privacy-line">We’ll use these details to discuss your project.<br/>
+            Prefer email? <a href={"mailto:" + salesEmail}>{salesEmail}</a>
+          </p>
         </fieldset>
       </form>}
     </div>
@@ -222,7 +224,7 @@ export function Brief({defaults,stylePick,clearStyle,open,close,plan,choose,exam
 export function Privacy({close}:{close:()=>void}) {
   return <Modal label="Privacy" close={close} className="privacy-modal">
     <h2>Privacy</h2>
-    <p>When you send a brief, we store your email, project details, selected plan, any design references and the time of your request. We use them to discuss your project. Please leave passwords and sensitive information out of your message.</p>
+    <p>When you send a brief, we store your email, project details, selected plan, any design references and the time of your request. We use them to discuss your project. We log the submitting page, plan and brief reference to see which pages lead to enquiries. Please leave passwords and sensitive information out of your message.</p>
     <p>Briefs go to the studio’s sales inbox. We use Resend for email delivery and may keep a copy in our project database. To update or delete a brief, email <a href={"mailto:"+salesEmail}>{salesEmail}</a> with your reference.</p>
     <p>Your theme and pet preferences stay in this browser. Saved effects stay for this tab’s session. The concept demos and print maker work on your device and don’t place orders or make real bookings.</p>
     <button className="button ink" onClick={close}>Got it</button>

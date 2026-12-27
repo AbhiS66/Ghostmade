@@ -2,6 +2,7 @@ import { effectPricing } from "@/lib/effects";
 import { salesEmail, siteUrl } from "@/lib/site";
 import { services } from "../services/content";
 import { projects } from "../portfolio/projects";
+import { resources } from "../search";
 import { guides } from "../guides/content";
 
 export const dynamic = "force-static";
@@ -17,6 +18,10 @@ The free private preview applies to the ₹999 website only. Pay if you approve 
 ## Services
 
 ${links.join("\n")}
+
+## Local work and free tools
+
+${resources.map(page => `- [${page.title.split(" | ")[0]}](${siteUrl}${page.path}): ${page.description}`).join("\n")}
 
 ## Website planning guides
 
